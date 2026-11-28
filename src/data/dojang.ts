@@ -38,3 +38,12 @@ export function textCorea(hangul: string, fonetica: string): string {
   if (hangul && fonetica) return `${hangul} (${fonetica})`;
   return hangul || fonetica;
 }
+
+// Grups del diccionari (camp "tipus" del vocabulari), en l'ordre en què es mostren
+export const GRUPS_VOCABULARI = [
+  { tipus: 'dojang', nom: 'Al dojang' },
+  { tipus: 'tecnica', nom: 'Tècniques' },
+  { tipus: 'nivell', nom: 'Nivells' },
+  { tipus: 'direccio', nom: 'Direccions' },
+  { tipus: 'cos', nom: 'Parts del cos' },
+];

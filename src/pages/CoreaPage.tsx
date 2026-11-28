@@ -1,6 +1,83 @@
-import { IonContent, IonHeader, IonPage, IonText, IonTitle, IonToolbar } from '@ionic/react';
+import {
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardTitle,
+  IonCol,
+  IonContent,
+  IonGrid,
+  IonHeader,
+  IonItem,
+  IonItemDivider,
+  IonItemGroup,
+  IonLabel,
+  IonList,
+  IonPage,
+  IonRow,
+  IonText,
+  IonTitle,
+  IonToggle,
+  IonToolbar,
+} from '@ionic/react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+
+import EstatCarrega from '../components/EstatCarrega';
+import { GRUPS_VOCABULARI, textCorea } from '../data/dojang';
+import { fetchNombres, fetchVocabulari } from '../services/dojangService';
+import type { Nombre, Paraula } from '../types/dojang';
 
 export default function CoreaPage(): React.JSX.Element {
+  const [nombres, setNombres] = useState<Nombre[]>([]);
+  const [vocabulari, setVocabulari] = useState<Paraula[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  // Mode repàs: claus de les files destapades ("nombre-3", "paraula-7"), per als números i el diccionari
+  const [modeRepas, setModeRepas] = useState(false);
+  const [revelades, setRevelades] = useState<string[]>([]);
+
+  const loadCorea = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const [dadesNombres, dadesVocabulari] = await Promise.all([fetchNombres(), fetchVocabulari()]);
+      setNombres(dadesNombres);
+      setVocabulari(dadesVocabulari);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "No s'ha pogut carregar el coreà.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadCorea();
+  }, [loadCorea]);
+
+  // Paraules agrupades per tipus; els grups sense paraules no surten
+  const grups = useMemo(
+    () =>
+      GRUPS_VOCABULARI.map((grup) => ({
+        ...grup,
+        paraules: vocabulari.filter((paraula) => paraula.tipus === grup.tipus),
+      })).filter((grup) => grup.paraules.length > 0),
+    [vocabulari],
+  );
+
+  function canviarModeRepas(actiu: boolean) {
+    setModeRepas(actiu);
+    setRevelades([]);
+  }
+
+  function toggleRevelada(clau: string) {
+    if (!modeRepas) return;
+    setRevelades((prev) => (prev.includes(clau) ? prev.filter((item) => item !== clau) : [...prev, clau]));
+  }
+
+  function esVisible(clau: string) {
+    return !modeRepas || revelades.includes(clau);
+  }
+
   return (
     <IonPage>
       <IonHeader>
@@ -9,9 +86,90 @@ export default function CoreaPage(): React.JSX.Element {
         </IonToolbar>
       </IonHeader>
       <IonContent className="ion-padding">
-        <IonText color="medium">
-          <p>Aquí hi haurà els números i el diccionari.</p>
-        </IonText>
+        <EstatCarrega
+          loading={loading}
+          error={error}
+          textCarregant="Carregant el coreà…"
+          onRetry={() => void loadCorea()}
+        />
+
+        {!loading && !error && (
+          <>
+            <IonList>
+              <IonItem lines="none">
+                <IonToggle checked={modeRepas} onIonChange={(event) => canviarModeRepas(event.detail.checked)}>
+                  Mode repàs
+                </IonToggle>
+              </IonItem>
+            </IonList>
+            {modeRepas && (
+              <IonText color="medium">
+                <p>Toca una targeta per veure&apos;n la traducció.</p>
+              </IonText>
+            )}
+
+            <IonCard>
+              <IonCardHeader>
+                <IonCardTitle>Compta fins a 10</IonCardTitle>
+              </IonCardHeader>
+              <IonCardContent>
+                <IonGrid>
+                  <IonRow>
+                    <IonCol size="2">
+                      <strong>Nº</strong>
+                    </IonCol>
+                    <IonCol>
+                      <strong>Coreà propi</strong>
+                    </IonCol>
+                    <IonCol>
+                      <strong>Sino-coreà</strong>
+                    </IonCol>
+                  </IonRow>
+                  {nombres.map((nombre) => {
+                    const clau = `nombre-${nombre.id}`;
+                    const visible = esVisible(clau);
+                    return (
+                      <IonRow key={nombre.id} onClick={() => toggleRevelada(clau)}>
+                        <IonCol size="2">{nombre.valor}</IonCol>
+                        <IonCol>{visible ? textCorea(nombre.coreaHangul, nombre.coreaFonetica) : '?'}</IonCol>
+                        <IonCol>{visible ? textCorea(nombre.sinoHangul, nombre.sinoFonetica) : '?'}</IonCol>
+                      </IonRow>
+                    );
+                  })}
+                </IonGrid>
+              </IonCardContent>
+            </IonCard>
+
+            <IonCard>
+              <IonCardHeader>
+                <IonCardTitle>Diccionari</IonCardTitle>
+              </IonCardHeader>
+              <IonList>
+                {grups.map((grup) => (
+                  <IonItemGroup key={grup.tipus}>
+                    <IonItemDivider>
+                      <IonLabel>{grup.nom}</IonLabel>
+                    </IonItemDivider>
+                    {grup.paraules.map((paraula) => {
+                      const clau = `paraula-${paraula.id}`;
+                      const visible = esVisible(clau);
+                      const corea = textCorea(paraula.hangul, paraula.fonetica);
+                      return (
+                        <IonItem key={paraula.id} button={modeRepas} onClick={() => toggleRevelada(clau)}>
+                          <IonLabel>
+                            <h2>{paraula.nom}</h2>
+                            {visible && corea && <p>{corea}</p>}
+                            {visible && paraula.significat && <p>{paraula.significat}</p>}
+                          </IonLabel>
+                        </IonItem>
+                      );
+                    })}
+                  </IonItemGroup>
+                ))}
+              </IonList>
+            </IonCard>
+          </>
+        )}
       </IonContent>
     </IonPage>
   );

@@ -9,16 +9,15 @@ import {
   IonCardTitle,
   IonContent,
   IonHeader,
-  IonIcon,
   IonPage,
   IonTitle,
   IonToast,
   IonToolbar,
 } from '@ionic/react';
-import { checkmarkCircleOutline, closeCircleOutline } from 'ionicons/icons';
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
+import BotoDomino from '../components/BotoDomino';
 import EstatCarrega from '../components/EstatCarrega';
 import { nomGrau, textCorea } from '../data/dojang';
 import { fetchCategories, fetchTecnica } from '../services/dojangService';
@@ -113,17 +112,7 @@ export default function TecnicaDetallPage({
           </IonCard>
         )}
 
-        {!loading && !error && tecnica && (
-          <IonButton
-            expand="block"
-            color={dominada ? 'medium' : 'success'}
-            fill={dominada ? 'outline' : 'solid'}
-            onClick={toggleDominada}
-          >
-            <IonIcon slot="start" icon={dominada ? closeCircleOutline : checkmarkCircleOutline} />
-            {dominada ? 'Ja no la domino' : 'La domino'}
-          </IonButton>
-        )}
+        {!loading && !error && tecnica && <BotoDomino dominada={dominada} onClick={toggleDominada} />}
 
         <IonToast
           isOpen={missatgeToast !== ''}

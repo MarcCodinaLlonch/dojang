@@ -11,7 +11,7 @@
 | 4 | Cercar sense resultats | Missatge "no s'ha trobat res" | ☑ (F3) |
 | 5 | Mode avió i obrir l'app | Avís sense connexió, l'app no peta, dades desades visibles | ☐ |
 | 6 | Treure internet a mitja càrrega | Error visible + reintentar | ☑ (F3) |
-| 7 | Recuperar connexió | L'avís desapareix / es pot tornar a cercar | ☐ |
+| 7 | Recuperar connexió | L'avís desapareix / es pot tornar a cercar | ☐ (reintentar OK a F5; l'avís és de la F7) |
 | 8 | Denegar permís de càmera | Missatge clar, l'app continua | ☐ |
 | 9 | Cancel·lar la càmera | Sense error | ☐ |
 | 10 | Denegar permís i tornar-ho a provar | Explica com activar-lo | ☐ |
@@ -32,6 +32,10 @@
 - Sense internet: mode avió al mòbil; a l'emulador, botó de xarxa o `Extended controls → Cellular`.
 - Revocar permisos: Ajustos → Aplicacions → [app] → Permisos.
 - Esborrar dades: Ajustos → Aplicacions → [app] → Emmagatzematge → Esborrar dades.
+- Navegador: DevTools → Network → **Offline** + **Disable cache**, i **sense refrescar** (si es refresca, Chrome mostra el dinosaure perquè `ionic serve` tampoc respon). Sense "Disable cache", els JSON de GitHub Pages es poden servir de la memòria cau (uns 10 minuts).
+- Emulador des de la terminal (`adb` és a `%LOCALAPPDATA%\Android\Sdk\platform-tools\`):
+  - Buidar la memòria cau (no esborra les dominades): `adb shell am force-stop cat.dojang.app` i després `adb shell pm trim-caches 999G`.
+  - Mode avió: `adb shell cmd connectivity airplane-mode enable` / `disable`.
 
 ## Registre de bugs
 | Data | Bug | Causa | Solució | Estat |

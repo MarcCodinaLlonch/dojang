@@ -4,9 +4,9 @@
 > Regla: cap fase es comença sense que el seu pla estigui escrit aquí i aprovat per l'usuari.
 
 ## Estat actual
-- Fase: **5 — Poomsaes i Coreà** (Fases 0–4 tancades el 28/11, per davant del calendari)
+- Fase: **6 — Inici** (Fases 0–5 tancades el 28/11, per davant del calendari)
 - Última sessió: 2 (28/11)
-- Proper pas: proposar el pla de la Fase 5 (pàgines Poomsaes i Coreà, amb loading/error i Mode repàs a Coreà) i esperar l'aprovació.
+- Proper pas: proposar el pla de la Fase 6 (desplegable de cinturó, requisits, progrés i navegació a Tècniques filtrat) i esperar l'aprovació.
 
 ## Fases
 | # | Fase | Objectiu | Validació | Estat |
@@ -16,7 +16,7 @@
 | 2 | Estructura base | Netejar plantilla, 4 tabs, rutes, pàgines buides, servei + tipus | Navegació completa sense errors | ☑ |
 | 3 | Tècniques | Llistat + loading/error/buit + cerca + filtres (categoria, grau) + detall `/tecniques/:id` | Flux cerca → detall → enrere | ☑ |
 | 4 | Persistència i estudi | "La domino" a `localStorage` + filtre "Només les que no domino" + Mode repàs | Tancar i reobrir conserva l'estat | ☑ |
-| 5 | Poomsaes i Coreà | Les dues pàgines amb loading/error i Mode repàs a Coreà | Provat online i offline | ☐ |
+| 5 | Poomsaes i Coreà | Les dues pàgines amb loading/error i Mode repàs a Coreà | Provat online i offline | ☑ |
 | 6 | Inici | Desplegable de cinturó + requisits + progrés + navegació a Tècniques filtrat | Flux principal complet | ☐ |
 | 7 | Natives | Network → provar al mòbil → Haptics → provar → Càmera + fotos → provar | Cada plugin provat al dispositiu | ☐ |
 | 8 | Errors i permisos | Tot `docs/07-errors-i-proves.md`, AndroidManifest | Totes les proves OK | ☐ |
@@ -71,6 +71,14 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 ### Sessió 2 — 2026-11-28
 - Pla aprovat: Fase 3. Tasques: `EstatCarrega`, `TecnicaItem`, icones de categoria, `TecniquesPage` amb cerca i filtres, `TecnicaDetallPage`, docs. Decisions: grau acumulatiu, icones provisionals, filtres a la pàgina.
 - Pla aprovat: Fase 4. Dominades a `App.tsx` + `localStorage` · "La domino" al detall amb `IonToast` (A-a) · ✓ al llistat · "Només les que no domino" · Mode repàs: tocar una fila només revela (B-a).
+- Pla aprovat: Fase 5. Poomsaes dominades a `App.tsx` · `PoomsaesPage` en targetes · `CoreaPage` amb números en `IonGrid` (A-a) i diccionari per grups · Mode repàs als números i al diccionari (B-a).
+- Fet (Fase 5):
+  - `App.tsx`: helpers comuns `llegirIds`, `desarIds` i `toggleId` per a les dues llistes · `poomsaesDominades` (clau `dojang-poomsaes-dominades`).
+  - `components/BotoDomino.tsx` (nou, no era al pla): el botó "La domino" compartit pel detall i per Poomsaes, per no repetir codi.
+  - `PoomsaesPage`: 9 targetes (coreà, nom amb ✓, significat, `BotoDomino` + toast).
+  - `CoreaPage`: Mode repàs · "Compta fins a 10" en `IonGrid` (Nº | coreà propi | sino-coreà; "?" en repàs) · diccionari en 5 grups (`GRUPS_VOCABULARI` a `data/dojang.ts`).
+  - Docs: `moduls/poomsaes.md` i `moduls/corea.md` (nous), `persistencia.md`, `tecnica-detall.md`, `07` (com simular errors a l'emulador amb `adb`).
+  - **Validat per l'usuari** al navegador i a l'emulador, també sense connexió (error + reintentar).
 - Fet (Fase 4):
   - `App.tsx`: `tecniquesDominades` amb lectura mandrosa de `localStorage` (clau `dojang-tecniques-dominades`, dades malmeses → `[]`), desat amb `useEffect` dins `try/catch`, i `toggleTecnicaDominada(id)` per props.
   - Detall: botó "La domino" / "Ja no la domino" i toast "Marcada com a dominada" / "Treta de les dominades".
@@ -96,6 +104,8 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 - Problemes / notes:
   - `eslint-plugin-react-hooks` v7 marca el patró de càrrega de classe com a error, fins i tot amb el `setState` després de l'`await`. Resolt desactivant la regla (sense canviar el patró).
   - El nom "Chagui" de la categoria venia de `db.json`, no del codi: els textos de l'API es corregeixen a `../dojang-api/` i s'han de publicar.
+  - Prova offline al navegador: refrescar amb DevTools Offline mostra el dinosaure de Chrome, perquè `ionic serve` tampoc no respon. Cal provar-ho sense refrescar i amb "Disable cache": GitHub Pages deixa guardar els JSON uns 10 minuts i, si no, es continuen veient les dades.
+  - L'emulador té Android en anglès i l'usuari no trobava el menú d'aplicacions: s'ha fet amb `adb` des de la terminal (veure `07`).
   - Prova 17: semblava que el Mode repàs no anava amb una categoria concreta, però era que aquelles tècniques encara no tenien dades. Resolt amb el text "Encara no hi ha la traducció" i omplint l'API.
 
 ### Sessió 1 — 2026-11-28

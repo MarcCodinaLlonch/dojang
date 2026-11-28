@@ -34,11 +34,12 @@ import './theme/variables.css';
 setupIonicReact();
 
 const CLAU_TECNIQUES_DOMINADES = 'dojang-tecniques-dominades';
+const CLAU_POOMSAES_DOMINADES = 'dojang-poomsaes-dominades';
 
-// Llegeix les dominades desades; si les dades estan malmeses, comença de zero
-function llegirTecniquesDominades(): number[] {
+// Llegeix una llista d'ids desada; si les dades estan malmeses, comença de zero
+function llegirIds(clau: string): number[] {
   try {
-    const saved = localStorage.getItem(CLAU_TECNIQUES_DOMINADES);
+    const saved = localStorage.getItem(clau);
     const ids: unknown = saved ? JSON.parse(saved) : [];
     return Array.isArray(ids) ? ids.filter((id): id is number => typeof id === 'number') : [];
   } catch {
@@ -46,20 +47,38 @@ function llegirTecniquesDominades(): number[] {
   }
 }
 
+function desarIds(clau: string, ids: number[]) {
+  try {
+    localStorage.setItem(clau, JSON.stringify(ids));
+  } catch {
+    // Si no es pot desar (sense espai), l'app continua amb l'estat en memòria
+  }
+}
+
+// Afegeix l'id si no hi és i el treu si hi és
+function toggleId(ids: number[], id: number): number[] {
+  return ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id];
+}
+
 const App: React.FC = () => {
-  // Estat compartit per Tècniques, el detall i (Fase 6) Inici
-  const [tecniquesDominades, setTecniquesDominades] = useState<number[]>(llegirTecniquesDominades);
+  // Estat compartit per Tècniques, el detall, Poomsaes i (Fase 6) Inici
+  const [tecniquesDominades, setTecniquesDominades] = useState(() => llegirIds(CLAU_TECNIQUES_DOMINADES));
+  const [poomsaesDominades, setPoomsaesDominades] = useState(() => llegirIds(CLAU_POOMSAES_DOMINADES));
 
   useEffect(() => {
-    try {
-      localStorage.setItem(CLAU_TECNIQUES_DOMINADES, JSON.stringify(tecniquesDominades));
-    } catch {
-      // Si no es pot desar (sense espai), l'app continua amb l'estat en memòria
-    }
+    desarIds(CLAU_TECNIQUES_DOMINADES, tecniquesDominades);
   }, [tecniquesDominades]);
 
+  useEffect(() => {
+    desarIds(CLAU_POOMSAES_DOMINADES, poomsaesDominades);
+  }, [poomsaesDominades]);
+
   function toggleTecnicaDominada(id: number) {
-    setTecniquesDominades((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+    setTecniquesDominades((prev) => toggleId(prev, id));
+  }
+
+  function togglePoomsaeDominada(id: number) {
+    setPoomsaesDominades((prev) => toggleId(prev, id));
   }
 
   return (
@@ -75,7 +94,10 @@ const App: React.FC = () => {
                 <TecnicaDetallPage tecniquesDominades={tecniquesDominades} onToggleDominada={toggleTecnicaDominada} />
               }
             />
-            <Route path="/poomsaes" element={<PoomsaesPage />} />
+            <Route
+              path="/poomsaes"
+              element={<PoomsaesPage poomsaesDominades={poomsaesDominades} onToggleDominada={togglePoomsaeDominada} />}
+            />
             <Route path="/corea" element={<CoreaPage />} />
             <Route path="/" element={<Navigate to="/inici" replace />} />
           </IonRouterOutlet>

@@ -6,7 +6,7 @@
 
 ## Què fa
 - Targeta amb la categoria i l'examen ("Sogui · 1r Dan"), el nom RFET, el coreà "한글 (fonètica)" i la traducció. Les línies buides no surten.
-- Botó **La domino** (verd) / **Ja no la domino** (gris, contorn). En tocar-lo, `IonToast` d'1,5 s: "Marcada com a dominada" / "Treta de les dominades".
+- Botó **La domino** (verd) / **Ja no la domino** (gris, contorn), component `components/BotoDomino.tsx` (compartit amb Poomsaes des de la Fase 5). En tocar-lo, `IonToast` d'1,5 s: "Marcada com a dominada" / "Treta de les dominades".
 - El títol de la barra és el nom de la tècnica. Botó "Enrere" (`defaultHref="/tecniques"`).
 
 ## Dades i estat
