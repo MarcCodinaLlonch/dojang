@@ -2,7 +2,7 @@
 
 - Ruta: `/tecniques`
 - Fitxers: `src/pages/TecniquesPage.tsx`, `src/components/TecnicaItem.tsx`, `src/components/EstatCarrega.tsx`, `src/data/dojang.ts`
-- Estat: Fase 3 validada · Fase 4 (dominades i Mode repàs) feta, pendent de validar
+- Estat: validat al navegador i a l'emulador (Fases 3 i 4)
 
 ## Què fa
 - Llista totes les tècniques. Cada fila (`TecnicaItem`) té la icona de la categoria, el nom RFET, el coreà "한글 (fonètica)" i la traducció; les línies buides no surten. Tocar-la obre `/tecniques/:id`.

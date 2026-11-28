@@ -15,13 +15,13 @@
 | 8 | Denegar permís de càmera | Missatge clar, l'app continua | ☐ |
 | 9 | Cancel·lar la càmera | Sense error | ☐ |
 | 10 | Denegar permís i tornar-ho a provar | Explica com activar-lo | ☐ |
-| 11 | Tancar i reobrir l'app | Les dades desades es mantenen | ☐ |
+| 11 | Tancar i reobrir l'app | Les dades desades es mantenen | ☑ (F4) |
 | 12 | Girar / pantalla petita | Res tallat | ☐ |
 | 13 | Revisar permisos a Ajustos d'Android | Només els necessaris | ☐ |
 | 14 | Inici: triar cinturó → tocar una categoria | Tècniques amb els filtres aplicats i visibles | ☐ |
 | 15 | Treure filtres a Tècniques | Torna la llista completa | ☑ (F3) |
-| 16 | "Només les que no domino" amb tot dominat | Estat buit amb missatge | ☐ |
-| 17 | Mode repàs: tocar una targeta | Mostra/amaga traducció i fonètica | ☐ |
+| 16 | "Només les que no domino" amb tot dominat | Estat buit amb missatge | ☑ (F4) |
+| 17 | Mode repàs: tocar una targeta | Mostra/amaga traducció i fonètica | ☑ (F4) |
 | 18 | Marcar "La domino" | Vibra, toast, el progrés d'Inici s'actualitza | ☐ |
 | 19 | Vídeo amb connexió / sense connexió | S'obre YouTube / botó desactivat amb explicació | ☐ |
 | 20 | Tècnica sense hangul o sense vídeo | No surt ni "undefined" ni parèntesis buits ni botó trencat | ☑ (F3) |

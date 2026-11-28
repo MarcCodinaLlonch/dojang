@@ -4,18 +4,9 @@
 > Regla: cap fase es comença sense que el seu pla estigui escrit aquí i aprovat per l'usuari.
 
 ## Estat actual
-- Fase: **4 — Persistència i estudi** (Fases 0–3 tancades el 28/11, per davant del calendari)
+- Fase: **5 — Poomsaes i Coreà** (Fases 0–4 tancades el 28/11, per davant del calendari)
 - Última sessió: 2 (28/11)
-- Proper pas: Fase 4 validada (proves 11, 16 i 17) · afegit "Encara no hi ha la traducció" (a) i omplertes les 84 tècniques a l'API (b) → l'usuari publica l'API i fa una ullada al Mode repàs → tancar la Fase 4.
-
-## Pla aprovat · Fase 4 (sessió 2) — implementat, pendent de validar · A: `IonToast` · B: amb el Mode repàs activat, tocar una fila només revela (no obre el detall)
-1. **Estat compartit a `App.tsx`** (patró TaskFlow): `tecniquesDominades: number[]`, amb lectura mandrosa de `localStorage` (clau `dojang-tecniques-dominades`; `JSON.parse` dins `try/catch`) i `useEffect` que desa quan canvia. Funció `toggleTecnicaDominada(id)`. Es passa per props a `TecniquesPage` i `TecnicaDetallPage`.
-2. **Detall**: botó "La domino" / "Ja no la domino" + confirmació (pendent de decidir el toast). La vibració és de la Fase 7.
-3. **`TecnicaItem`**: icona `checkmarkCircle` (verda) a la dreta si la tècnica està dominada.
-4. **`TecniquesPage`**: `IonToggle` "Només les que no domino" (entra al `useMemo` i a "Treure filtres") · `IonToggle` "Mode repàs".
-5. **Mode repàs** (`useState` a la pàgina, no es desa): les files només mostren el nom RFET; en tocar-ne una, es mostren o s'amaguen el coreà i la traducció; text d'ajuda "Toca una targeta per veure'n la traducció".
-6. Docs: `moduls/tecniques.md`, `moduls/tecnica-detall.md`, `moduls/persistencia.md` (nou) · seguiment.
-- Validació: proves 11 (tancar i reobrir), 16 (tot dominat → estat buit) i 17 (Mode repàs) de `07` · navegador i emulador.
+- Proper pas: proposar el pla de la Fase 5 (pàgines Poomsaes i Coreà, amb loading/error i Mode repàs a Coreà) i esperar l'aprovació.
 
 ## Fases
 | # | Fase | Objectiu | Validació | Estat |
@@ -24,7 +15,7 @@
 | 1 | API i definició | Repositori `dojang-api` publicat a GitHub Pages amb dades mínimes (10 tècniques, 3 poomsaes, 1r Dan, números, 10 paraules). Revisar docs `01`–`05` | URL de l'API respon al navegador del mòbil | ☑ |
 | 2 | Estructura base | Netejar plantilla, 4 tabs, rutes, pàgines buides, servei + tipus | Navegació completa sense errors | ☑ |
 | 3 | Tècniques | Llistat + loading/error/buit + cerca + filtres (categoria, grau) + detall `/tecniques/:id` | Flux cerca → detall → enrere | ☑ |
-| 4 | Persistència i estudi | "La domino" a `localStorage` + filtre "Només les que no domino" + Mode repàs | Tancar i reobrir conserva l'estat | ☐ |
+| 4 | Persistència i estudi | "La domino" a `localStorage` + filtre "Només les que no domino" + Mode repàs | Tancar i reobrir conserva l'estat | ☑ |
 | 5 | Poomsaes i Coreà | Les dues pàgines amb loading/error i Mode repàs a Coreà | Provat online i offline | ☐ |
 | 6 | Inici | Desplegable de cinturó + requisits + progrés + navegació a Tècniques filtrat | Flux principal complet | ☐ |
 | 7 | Natives | Network → provar al mòbil → Haptics → provar → Càmera + fotos → provar | Cada plugin provat al dispositiu | ☐ |
@@ -79,7 +70,16 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 <!-- Afegir a dalt de tot la sessió més recent -->
 ### Sessió 2 — 2026-11-28
 - Pla aprovat: Fase 3. Tasques: `EstatCarrega`, `TecnicaItem`, icones de categoria, `TecniquesPage` amb cerca i filtres, `TecnicaDetallPage`, docs. Decisions: grau acumulatiu, icones provisionals, filtres a la pàgina.
-- Fet:
+- Pla aprovat: Fase 4. Dominades a `App.tsx` + `localStorage` · "La domino" al detall amb `IonToast` (A-a) · ✓ al llistat · "Només les que no domino" · Mode repàs: tocar una fila només revela (B-a).
+- Fet (Fase 4):
+  - `App.tsx`: `tecniquesDominades` amb lectura mandrosa de `localStorage` (clau `dojang-tecniques-dominades`, dades malmeses → `[]`), desat amb `useEffect` dins `try/catch`, i `toggleTecnicaDominada(id)` per props.
+  - Detall: botó "La domino" / "Ja no la domino" i toast "Marcada com a dominada" / "Treta de les dominades".
+  - `TecnicaItem`: ✓ verda si està dominada · Mode repàs (només el nom; un toc mostra o amaga) · "Encara no hi ha la traducció" si es destapa una fila sense dades.
+  - `TecniquesPage`: interruptors "Només les que no domino" (també el treu "Treure filtres") i "Mode repàs" amb el text d'ajuda.
+  - API: omplertes les **73 tècniques que faltaven** (hangul, fonètica i traducció, criteri Kukkiwon) → ara les 84 tenen dades. Publicat per l'usuari.
+  - Docs: `moduls/persistencia.md` (nou), `tecniques.md`, `tecnica-detall.md`, `05-ux.md`.
+  - **Validat per l'usuari**: proves 11, 16 i 17 (navegador i emulador).
+- Fet (Fase 3):
   - `src/data/dojang.ts`: icones de categoria, `GRAUS`, `nomGrau()` i `textCorea()`. Al pla era `data/categories.ts`, però conté més coses.
   - `components/EstatCarrega.tsx` (loading/error/reintent) i `components/TecnicaItem.tsx`.
   - `TecniquesPage`: tècniques i categories en paral·lel · cerca (nom, hangul, fonètica, traducció) · filtres Categoria i Examen · comptador · "Treure filtres" · estat buit · fora el botó provisional.
@@ -91,11 +91,12 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
   - **Validat per l'usuari** al navegador i a l'emulador (flux, cerca, filtres, buit, 404, sense connexió amb el mode avió i reintent).
 - Pendent:
   - ~~Correu al professor~~ → fet: l'API pròpia és vàlida.
-  - Revisar el coreà de Sogui · omplir la resta de tècniques a `db.json`.
+  - Revisió final del coreà i les traduccions de les 84 tècniques (fase de disseny), sobretot les de Pum i les traduccions llargues (Bande/Baro).
   - Icones de categoria: es mantenen fins a la fase de disseny; l'usuari dirà si cal canviar-les.
 - Problemes / notes:
   - `eslint-plugin-react-hooks` v7 marca el patró de càrrega de classe com a error, fins i tot amb el `setState` després de l'`await`. Resolt desactivant la regla (sense canviar el patró).
   - El nom "Chagui" de la categoria venia de `db.json`, no del codi: els textos de l'API es corregeixen a `../dojang-api/` i s'han de publicar.
+  - Prova 17: semblava que el Mode repàs no anava amb una categoria concreta, però era que aquelles tècniques encara no tenien dades. Resolt amb el text "Encara no hi ha la traducció" i omplint l'API.
 
 ### Sessió 1 — 2026-11-28
 - Pla aprovat: Bloc A (tancar la Fase 0) · Bloc B (Fase 1: revisar i publicar l'API) · Fase 2 (estructura base, 7 tasques).

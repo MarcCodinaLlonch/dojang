@@ -2,7 +2,7 @@
 
 - Ruta: `/tecniques/:id`
 - Fitxers: `src/pages/TecnicaDetallPage.tsx`, `src/components/EstatCarrega.tsx`, `src/data/dojang.ts`
-- Estat: Fase 3 validada · Fase 4 ("La domino") feta, pendent de validar
+- Estat: validat al navegador i a l'emulador (Fases 3 i 4)
 
 ## Què fa
 - Targeta amb la categoria i l'examen ("Sogui · 1r Dan"), el nom RFET, el coreà "한글 (fonètica)" i la traducció. Les línies buides no surten.

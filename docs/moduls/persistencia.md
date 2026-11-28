@@ -2,7 +2,7 @@
 
 - Ruta: — (estat global a `App.tsx`)
 - Fitxers: `src/App.tsx`
-- Estat: fet (Fase 4), pendent de validar
+- Estat: validat al navegador i a l'emulador (Fase 4)
 
 ## Què fa
 Guarda quines tècniques domina l'usuari i ho manté encara que es tanqui l'app.
