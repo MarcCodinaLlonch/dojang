@@ -6,7 +6,16 @@
 ## Estat actual
 - Fase: **4 — Persistència i estudi** (Fases 0–3 tancades el 28/11, per davant del calendari)
 - Última sessió: 2 (28/11)
-- Proper pas: proposar el pla de la Fase 4 ("La domino" a `localStorage`, filtre "Només les que no domino" i Mode repàs) i esperar l'aprovació.
+- Proper pas: Fase 4 validada (proves 11, 16 i 17) · afegit "Encara no hi ha la traducció" (a) i omplertes les 84 tècniques a l'API (b) → l'usuari publica l'API i fa una ullada al Mode repàs → tancar la Fase 4.
+
+## Pla aprovat · Fase 4 (sessió 2) — implementat, pendent de validar · A: `IonToast` · B: amb el Mode repàs activat, tocar una fila només revela (no obre el detall)
+1. **Estat compartit a `App.tsx`** (patró TaskFlow): `tecniquesDominades: number[]`, amb lectura mandrosa de `localStorage` (clau `dojang-tecniques-dominades`; `JSON.parse` dins `try/catch`) i `useEffect` que desa quan canvia. Funció `toggleTecnicaDominada(id)`. Es passa per props a `TecniquesPage` i `TecnicaDetallPage`.
+2. **Detall**: botó "La domino" / "Ja no la domino" + confirmació (pendent de decidir el toast). La vibració és de la Fase 7.
+3. **`TecnicaItem`**: icona `checkmarkCircle` (verda) a la dreta si la tècnica està dominada.
+4. **`TecniquesPage`**: `IonToggle` "Només les que no domino" (entra al `useMemo` i a "Treure filtres") · `IonToggle` "Mode repàs".
+5. **Mode repàs** (`useState` a la pàgina, no es desa): les files només mostren el nom RFET; en tocar-ne una, es mostren o s'amaguen el coreà i la traducció; text d'ajuda "Toca una targeta per veure'n la traducció".
+6. Docs: `moduls/tecniques.md`, `moduls/tecnica-detall.md`, `moduls/persistencia.md` (nou) · seguiment.
+- Validació: proves 11 (tancar i reobrir), 16 (tot dominat → estat buit) i 17 (Mode repàs) de `07` · navegador i emulador.
 
 ## Fases
 | # | Fase | Objectiu | Validació | Estat |
@@ -60,10 +69,10 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 | 28/11 | Desactivada la regla `react-hooks/set-state-in-effect` a `eslint.config.js` | Marca com a error el patró de càrrega de classe (`useCallback` + `useEffect`) |
 
 ## Pendents
-- [ ] Enviar correu al professor per confirmar que una API pròpia penjada és vàlida (text redactat a la sessió 1).
-- [ ] Revisar l'esborrany del coreà de les 11 tècniques de Sogui.
+- [x] Correu al professor: l'API pròpia és vàlida (confirmat a la sessió 2).
+- [ ] Revisió final de contingut (fase de disseny): coreà, traduccions i noms de `db.json` (l'usuari amb el seu professor) i icones de categoria. Mentrestant, l'agent omple les dades amb el criteri del Kukkiwon (p. ex. 앞굽이/뒷굽이 sense 서기).
 - [ ] Preguntar al professor de taekwondo el programa de gups.
-- [ ] Completar hangul, fonètica, traducció i vídeos a `../dojang-api/db.json`.
+- [ ] Completar els vídeos a `../dojang-api/db.json` (el coreà i la traducció de les 84 tècniques ja estan omplerts, pendents de la revisió final).
 - [ ] Afegir els gups del club a `cinturons`.
 
 ## Registre de sessions
@@ -81,9 +90,9 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
   - Docs: `moduls/tecniques.md` i `moduls/tecnica-detall.md` (nous), `servei-api.md`, `navegacio.md`, `02-arquitectura.md`, proves 3, 4, 6, 15, 20 i 22 marcades a `07`.
   - **Validat per l'usuari** al navegador i a l'emulador (flux, cerca, filtres, buit, 404, sense connexió amb el mode avió i reintent).
 - Pendent:
-  - Enviar el correu al professor sobre l'API (si encara no s'ha fet).
+  - ~~Correu al professor~~ → fet: l'API pròpia és vàlida.
   - Revisar el coreà de Sogui · omplir la resta de tècniques a `db.json`.
-  - Decidir si es canvien les icones de categoria (provisionals).
+  - Icones de categoria: es mantenen fins a la fase de disseny; l'usuari dirà si cal canviar-les.
 - Problemes / notes:
   - `eslint-plugin-react-hooks` v7 marca el patró de càrrega de classe com a error, fins i tot amb el `setState` després de l'`await`. Resolt desactivant la regla (sense canviar el patró).
   - El nom "Chagui" de la categoria venia de `db.json`, no del codi: els textos de l'API es corregeixen a `../dojang-api/` i s'han de publicar.

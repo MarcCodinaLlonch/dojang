@@ -4,7 +4,7 @@
 - **Dojang API**: API pròpia, pública, de només lectura i **sense claus**. Repositori a part `dojang-api`, publicat amb **GitHub Pages** (veure `../dojang-api/README.md`).
 - Font de les dades: programa oficial d'examen de Dan de la RFET (WT). Gups: segons el club.
 - GitHub Pages serveix amb CORS obert → n'hi ha prou amb `fetch` (sense `CapacitorHttp`).
-- ⚠️ Confirmar per correu amb el professor que una API pròpia penjada és vàlida.
+- ✅ El professor ha confirmat que una API pròpia penjada és vàlida (sessió 2).
 
 ## Endpoints
 Base: `https://marccodinallonch.github.io/dojang-api/api/` (constant `API_URL` al servei).

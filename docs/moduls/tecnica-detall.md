@@ -2,16 +2,18 @@
 
 - Ruta: `/tecniques/:id`
 - Fitxers: `src/pages/TecnicaDetallPage.tsx`, `src/components/EstatCarrega.tsx`, `src/data/dojang.ts`
-- Estat: validat al navegador i a l'emulador (Fase 3)
+- Estat: Fase 3 validada · Fase 4 ("La domino") feta, pendent de validar
 
 ## Què fa
 - Targeta amb la categoria i l'examen ("Sogui · 1r Dan"), el nom RFET, el coreà "한글 (fonètica)" i la traducció. Les línies buides no surten.
+- Botó **La domino** (verd) / **Ja no la domino** (gris, contorn). En tocar-lo, `IonToast` d'1,5 s: "Marcada com a dominada" / "Treta de les dominades".
 - El títol de la barra és el nom de la tècnica. Botó "Enrere" (`defaultHref="/tecniques"`).
 
 ## Dades i estat
 - Font de dades: API, `fetchTecnica(id)` + `fetchCategories()` en paral·lel (calen per mostrar el nom de la categoria).
 - `useParams()` → `id` → `Number(id)`.
-- `useState`: `tecnica`, `categories`, `loading` (comença a `true`), `error`.
+- `useState`: `tecnica`, `categories`, `loading` (comença a `true`), `error`, `missatgeToast`.
+- Props: `tecniquesDominades` i `onToggleDominada` (de `App.tsx`, veure `persistencia.md`).
 - `useEffect`: carrega quan canvia l'id.
 
 ## Estats de la UI
@@ -21,4 +23,5 @@
 - Id que no existeix (`/tecniques/9999`): l'API respon 404 → el mateix missatge.
 
 ## Decisions i notes
-- Fase 4: botó "La domino" / "Ja no la domino". Fase 7: foto (Càmera), vibració (Haptics) i botó de vídeo (només si `video` no és buit; desactivat sense connexió).
+- Fase 4 · `IonToast` (component d'Ionic, no vist a classe) aprovat per l'usuari per a la confirmació.
+- Fase 7: foto (Càmera), vibració (Haptics) i botó de vídeo (només si `video` no és buit; desactivat sense connexió).

@@ -10,6 +10,7 @@ import {
   IonSelectOption,
   IonText,
   IonTitle,
+  IonToggle,
   IonToolbar,
 } from '@ionic/react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -23,7 +24,11 @@ import type { Categoria, Tecnica } from '../types/dojang';
 const TOTES = 'totes';
 const TOTS_ELS_GRAUS = 0;
 
-export default function TecniquesPage(): React.JSX.Element {
+interface TecniquesPageProps {
+  tecniquesDominades: number[];
+}
+
+export default function TecniquesPage({ tecniquesDominades }: TecniquesPageProps): React.JSX.Element {
   const [tecniques, setTecniques] = useState<Tecnica[]>([]);
   const [categories, setCategories] = useState<Categoria[]>([]);
   // true d'entrada: així no es veu l'estat buit abans de la primera càrrega
@@ -33,6 +38,11 @@ export default function TecniquesPage(): React.JSX.Element {
   const [query, setQuery] = useState('');
   const [categoria, setCategoria] = useState(TOTES);
   const [grau, setGrau] = useState(TOTS_ELS_GRAUS);
+  const [nomesNoDominades, setNomesNoDominades] = useState(false);
+
+  // Mode repàs: no es desa; "revelades" són les files que l'usuari ha tocat per veure'n la traducció
+  const [modeRepas, setModeRepas] = useState(false);
+  const [revelades, setRevelades] = useState<number[]>([]);
 
   const loadTecniques = useCallback(async () => {
     setLoading(true);
@@ -53,7 +63,7 @@ export default function TecniquesPage(): React.JSX.Element {
     void loadTecniques();
   }, [loadTecniques]);
 
-  const filtresActius = query.trim() !== '' || categoria !== TOTES || grau !== TOTS_ELS_GRAUS;
+  const filtresActius = query.trim() !== '' || categoria !== TOTES || grau !== TOTS_ELS_GRAUS || nomesNoDominades;
 
   const tecniquesFiltrades = useMemo(() => {
     const text = query.trim().toLowerCase();
@@ -62,16 +72,27 @@ export default function TecniquesPage(): React.JSX.Element {
         (categoria === TOTES || tecnica.categoria === categoria) &&
         // El grau és acumulatiu: a l'examen de 2n Dan entren també les de 1r
         (grau === TOTS_ELS_GRAUS || tecnica.grau <= grau) &&
+        (!nomesNoDominades || !tecniquesDominades.includes(tecnica.id)) &&
         [tecnica.nom, tecnica.hangul, tecnica.fonetica, tecnica.traduccio].some((camp) =>
           camp.toLowerCase().includes(text),
         ),
     );
-  }, [tecniques, query, categoria, grau]);
+  }, [tecniques, query, categoria, grau, nomesNoDominades, tecniquesDominades]);
 
   function treureFiltres() {
     setQuery('');
     setCategoria(TOTES);
     setGrau(TOTS_ELS_GRAUS);
+    setNomesNoDominades(false);
+  }
+
+  function canviarModeRepas(actiu: boolean) {
+    setModeRepas(actiu);
+    setRevelades([]);
+  }
+
+  function toggleRevelada(id: number) {
+    setRevelades((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
   }
 
   return (
@@ -127,12 +148,26 @@ export default function TecniquesPage(): React.JSX.Element {
                   ))}
                 </IonSelect>
               </IonItem>
+              <IonItem>
+                <IonToggle
+                  checked={nomesNoDominades}
+                  onIonChange={(event) => setNomesNoDominades(event.detail.checked)}
+                >
+                  Només les que no domino
+                </IonToggle>
+              </IonItem>
+              <IonItem lines="none">
+                <IonToggle checked={modeRepas} onIonChange={(event) => canviarModeRepas(event.detail.checked)}>
+                  Mode repàs
+                </IonToggle>
+              </IonItem>
             </IonList>
 
             <IonText color="medium">
               <p>
                 {tecniquesFiltrades.length} de {tecniques.length} tècniques
               </p>
+              {modeRepas && <p>Toca una targeta per veure&apos;n la traducció.</p>}
             </IonText>
             {filtresActius && (
               <IonButton expand="block" color="medium" fill="outline" onClick={treureFiltres}>
@@ -147,7 +182,14 @@ export default function TecniquesPage(): React.JSX.Element {
             ) : (
               <IonList>
                 {tecniquesFiltrades.map((tecnica) => (
-                  <TecnicaItem key={tecnica.id} tecnica={tecnica} />
+                  <TecnicaItem
+                    key={tecnica.id}
+                    tecnica={tecnica}
+                    dominada={tecniquesDominades.includes(tecnica.id)}
+                    modeRepas={modeRepas}
+                    revelada={revelades.includes(tecnica.id)}
+                    onToggleRevelada={() => toggleRevelada(tecnica.id)}
+                  />
                 ))}
               </IonList>
             )}

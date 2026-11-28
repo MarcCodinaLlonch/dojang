@@ -9,10 +9,13 @@ import {
   IonCardTitle,
   IonContent,
   IonHeader,
+  IonIcon,
   IonPage,
   IonTitle,
+  IonToast,
   IonToolbar,
 } from '@ionic/react';
+import { checkmarkCircleOutline, closeCircleOutline } from 'ionicons/icons';
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
@@ -21,14 +24,24 @@ import { nomGrau, textCorea } from '../data/dojang';
 import { fetchCategories, fetchTecnica } from '../services/dojangService';
 import type { Categoria, Tecnica } from '../types/dojang';
 
-export default function TecnicaDetallPage(): React.JSX.Element {
+interface TecnicaDetallPageProps {
+  tecniquesDominades: number[];
+  onToggleDominada: (id: number) => void;
+}
+
+export default function TecnicaDetallPage({
+  tecniquesDominades,
+  onToggleDominada,
+}: TecnicaDetallPageProps): React.JSX.Element {
   const { id } = useParams();
   const tecnicaId = Number(id);
+  const dominada = tecniquesDominades.includes(tecnicaId);
 
   const [tecnica, setTecnica] = useState<Tecnica | null>(null);
   const [categories, setCategories] = useState<Categoria[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [missatgeToast, setMissatgeToast] = useState('');
 
   const loadTecnica = useCallback(async () => {
     setLoading(true);
@@ -54,6 +67,11 @@ export default function TecnicaDetallPage(): React.JSX.Element {
 
   const nomCategoria = categories.find((item) => item.id === tecnica?.categoria)?.nom ?? tecnica?.categoria;
   const corea = tecnica ? textCorea(tecnica.hangul, tecnica.fonetica) : '';
+
+  function toggleDominada() {
+    onToggleDominada(tecnicaId);
+    setMissatgeToast(dominada ? 'Treta de les dominades' : 'Marcada com a dominada');
+  }
 
   return (
     <IonPage>
@@ -94,6 +112,25 @@ export default function TecnicaDetallPage(): React.JSX.Element {
             </IonCardContent>
           </IonCard>
         )}
+
+        {!loading && !error && tecnica && (
+          <IonButton
+            expand="block"
+            color={dominada ? 'medium' : 'success'}
+            fill={dominada ? 'outline' : 'solid'}
+            onClick={toggleDominada}
+          >
+            <IonIcon slot="start" icon={dominada ? closeCircleOutline : checkmarkCircleOutline} />
+            {dominada ? 'Ja no la domino' : 'La domino'}
+          </IonButton>
+        )}
+
+        <IonToast
+          isOpen={missatgeToast !== ''}
+          message={missatgeToast}
+          duration={1500}
+          onDidDismiss={() => setMissatgeToast('')}
+        />
       </IonContent>
     </IonPage>
   );
