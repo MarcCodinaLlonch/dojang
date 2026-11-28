@@ -2,7 +2,7 @@
 
 - Ruta: — (no és una pantalla)
 - Fitxers: `src/services/dojangService.ts`, `src/types/dojang.ts`
-- Estat: fet (Fase 2). Encara no el fa servir cap pàgina; s'hi connecta a la Fase 3
+- Estat: fet (Fase 2, 28/11). Compila i passa el lint, però encara no el fa servir cap pàgina: es provarà de debò a la Fase 3
 
 ## Què fa
 - `API_URL` = `https://marccodinallonch.github.io/dojang-api/api/`

@@ -2,7 +2,7 @@
 
 - Ruta: `/inici`, `/tecniques`, `/tecniques/:id`, `/poomsaes`, `/corea` (`/` → `/inici`)
 - Fitxers: `src/App.tsx`, `src/pages/IniciPage.tsx`, `TecniquesPage.tsx`, `TecnicaDetallPage.tsx`, `PoomsaesPage.tsx`, `CoreaPage.tsx`
-- Estat: fet (Fase 2), pendent de validar a l'emulador
+- Estat: validat al navegador i a l'emulador (Fase 2, 28/11)
 
 ## Què fa
 `IonTabs` amb 4 pestanyes, igual que RenfeLiveMap:
