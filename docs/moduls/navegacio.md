@@ -17,10 +17,10 @@
 El detall `/tecniques/:id` llegeix l'`id` amb `useParams()` i té un `IonBackButton` amb `defaultHref="/tecniques"`, perquè l'usuari pugui tornar enrere encara que hi hagi arribat directament.
 
 ## Dades i estat
-- De moment cap. A partir de la Fase 4, l'estat compartit (dominades, cinturó, `online`) viurà a `App.tsx` i es passarà per props.
+- `App.tsx` guarda l'estat compartit i el passa per props a les rutes: tècniques i poomsaes dominades (Fases 4 i 5, veure `persistencia.md`). A la Fase 6 s'hi afegiran el cinturó i els filtres de Tècniques, i a la Fase 7, `online`.
 
 ## Estats de la UI
-- Les pàgines només tenen capçalera i un text provisional ("Aquí hi haurà…").
+- Tècniques, el detall, Poomsaes i Coreà ja tenen contingut (Fases 3–5). Inici encara té el text provisional ("Aquí hi haurà…") fins a la Fase 6.
 
 ## Decisions i notes
 - Fase 3 · Tret el botó provisional "Veure la tècnica 1": ara s'arriba al detall des del llistat de Tècniques.

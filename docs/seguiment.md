@@ -58,6 +58,14 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 | 28/11 | Icones de categoria provisionals a `data/dojang.ts`, juntament amb `GRAUS`, `nomGrau()` i `textCorea()` | Un sol fitxer de constants i ajudes compartides |
 | 28/11 | Filtres de Tècniques amb `useState` a la pàgina fins a la Fase 6 | No avançar-se: es pujaran a `App.tsx` quan Inici els necessiti |
 | 28/11 | Desactivada la regla `react-hooks/set-state-in-effect` a `eslint.config.js` | Marca com a error el patró de càrrega de classe (`useCallback` + `useEffect`) |
+| 28/11 | Confirmació de "La domino" amb `IonToast` | Ho demana `05-ux.md`; és un component d'Ionic, sense dependències noves |
+| 28/11 | En Mode repàs, tocar una fila només destapa (no obre el detall) | Més fàcil d'entendre |
+| 28/11 | "Encara no hi ha la traducció" en destapar una fila sense dades | Que el toc sempre respongui |
+| 28/11 | L'agent omple les dades de l'API amb el criteri del Kukkiwon; l'usuari ho revisa tot a la fase de disseny | L'usuari prefereix avançar i revisar el contingut al final |
+| 28/11 | Persistència amb helpers comuns (`llegirIds`, `desarIds`, `toggleId`) i una clau per llista | Sense codi repetit entre tècniques i poomsaes |
+| 28/11 | `components/BotoDomino.tsx` compartit pel detall i per Poomsaes | Sense codi repetit |
+| 28/11 | "Compta fins a 10" amb `IonGrid` de 3 columnes | Es llegeix com una taula sense CSS propi |
+| 28/11 | El Mode repàs de Coreà afecta els números i el diccionari | Es pot repassar tot el que entra a l'examen |
 
 ## Pendents
 - [x] Correu al professor: l'API pròpia és vàlida (confirmat a la sessió 2).
@@ -69,6 +77,7 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 ## Registre de sessions
 <!-- Afegir a dalt de tot la sessió més recent -->
 ### Sessió 2 — 2026-11-28
+- Resum: **Fases 3, 4 i 5 tancades** i validades per l'usuari al navegador i a l'emulador.
 - Pla aprovat: Fase 3. Tasques: `EstatCarrega`, `TecnicaItem`, icones de categoria, `TecniquesPage` amb cerca i filtres, `TecnicaDetallPage`, docs. Decisions: grau acumulatiu, icones provisionals, filtres a la pàgina.
 - Pla aprovat: Fase 4. Dominades a `App.tsx` + `localStorage` · "La domino" al detall amb `IonToast` (A-a) · ✓ al llistat · "Només les que no domino" · Mode repàs: tocar una fila només revela (B-a).
 - Pla aprovat: Fase 5. Poomsaes dominades a `App.tsx` · `PoomsaesPage` en targetes · `CoreaPage` amb números en `IonGrid` (A-a) i diccionari per grups · Mode repàs als números i al diccionari (B-a).
@@ -99,8 +108,10 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
   - **Validat per l'usuari** al navegador i a l'emulador (flux, cerca, filtres, buit, 404, sense connexió amb el mode avió i reintent).
 - Pendent:
   - ~~Correu al professor~~ → fet: l'API pròpia és vàlida.
+  - Fase 6 (Inici): pujar els filtres de Tècniques a `App.tsx` perquè Inici els pugui aplicar.
   - Revisió final del coreà i les traduccions de les 84 tècniques (fase de disseny), sobretot les de Pum i les traduccions llargues (Bande/Baro).
   - Icones de categoria: es mantenen fins a la fase de disseny; l'usuari dirà si cal canviar-les.
+  - Prova 7 de `07`: falta l'avís de connexió (Fase 7).
 - Problemes / notes:
   - `eslint-plugin-react-hooks` v7 marca el patró de càrrega de classe com a error, fins i tot amb el `setState` després de l'`await`. Resolt desactivant la regla (sense canviar el patró).
   - El nom "Chagui" de la categoria venia de `db.json`, no del codi: els textos de l'API es corregeixen a `../dojang-api/` i s'han de publicar.
