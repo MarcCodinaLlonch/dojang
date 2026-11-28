@@ -1,0 +1,40 @@
+import {
+  accessibilityOutline,
+  arrowUpOutline,
+  flashOutline,
+  handLeftOutline,
+  helpCircleOutline,
+  shieldOutline,
+  sparklesOutline,
+} from 'ionicons/icons';
+
+// Icona de cada categoria de l'API (per id). Provisionals: es poden canviar
+const ICONES_CATEGORIA: Record<string, string> = {
+  sogui: accessibilityOutline,
+  maki: shieldOutline,
+  'gong-kiok': handLeftOutline,
+  pum: sparklesOutline,
+  'bal-kisul': flashOutline,
+  tuio: arrowUpOutline,
+};
+
+// Graus que cobreix l'app (fins a 2n Dan)
+export const GRAUS = [
+  { valor: 1, nom: '1r Dan' },
+  { valor: 2, nom: '2n Dan' },
+];
+
+export function iconaCategoria(id: string): string {
+  // Si l'API afegeix una categoria nova, no es queda sense icona
+  return ICONES_CATEGORIA[id] ?? helpCircleOutline;
+}
+
+export function nomGrau(grau: number): string {
+  return GRAUS.find((item) => item.valor === grau)?.nom ?? `Grau ${grau}`;
+}
+
+// "한글 (fonètica)" sense parèntesis buits si falta algun camp
+export function textCorea(hangul: string, fonetica: string): string {
+  if (hangul && fonetica) return `${hangul} (${fonetica})`;
+  return hangul || fonetica;
+}

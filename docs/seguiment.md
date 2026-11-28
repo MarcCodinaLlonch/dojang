@@ -4,9 +4,9 @@
 > Regla: cap fase es comença sense que el seu pla estigui escrit aquí i aprovat per l'usuari.
 
 ## Estat actual
-- Fase: **3 — Tècniques** (Fases 0, 1 i 2 tancades el 28/11, per davant del calendari)
-- Última sessió: 1 (28/11)
-- Proper pas: proposar el pla de la Fase 3 (llistat de tècniques amb loading/error/buit, cerca, filtres i detall) i esperar l'aprovació.
+- Fase: **4 — Persistència i estudi** (Fases 0–3 tancades el 28/11, per davant del calendari)
+- Última sessió: 2 (28/11)
+- Proper pas: proposar el pla de la Fase 4 ("La domino" a `localStorage`, filtre "Només les que no domino" i Mode repàs) i esperar l'aprovació.
 
 ## Fases
 | # | Fase | Objectiu | Validació | Estat |
@@ -14,7 +14,7 @@
 | 0 | Preparació | Entorn, projecte base, repo GitHub, docs, arquitectura revisada | App base al mòbil/emulador | ☑ |
 | 1 | API i definició | Repositori `dojang-api` publicat a GitHub Pages amb dades mínimes (10 tècniques, 3 poomsaes, 1r Dan, números, 10 paraules). Revisar docs `01`–`05` | URL de l'API respon al navegador del mòbil | ☑ |
 | 2 | Estructura base | Netejar plantilla, 4 tabs, rutes, pàgines buides, servei + tipus | Navegació completa sense errors | ☑ |
-| 3 | Tècniques | Llistat + loading/error/buit + cerca + filtres (categoria, grau) + detall `/tecniques/:id` | Flux cerca → detall → enrere | ☐ |
+| 3 | Tècniques | Llistat + loading/error/buit + cerca + filtres (categoria, grau) + detall `/tecniques/:id` | Flux cerca → detall → enrere | ☑ |
 | 4 | Persistència i estudi | "La domino" a `localStorage` + filtre "Només les que no domino" + Mode repàs | Tancar i reobrir conserva l'estat | ☐ |
 | 5 | Poomsaes i Coreà | Les dues pàgines amb loading/error i Mode repàs a Coreà | Provat online i offline | ☐ |
 | 6 | Inici | Desplegable de cinturó + requisits + progrés + navegació a Tècniques filtrat | Flux principal complet | ☐ |
@@ -54,6 +54,10 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 | 28/11 | Icones de les tabs: `homeOutline`, `bodyOutline`, `footstepsOutline`, `languageOutline` | Aprovades per l'usuari |
 | 28/11 | Les pàgines porten `: React.JSX.Element` | L'ESLint de la plantilla ho exigeix |
 | 28/11 | Es manté l'`id` de categoria `bal-kisul` | No afecta el funcionament |
+| 28/11 | Filtre de grau acumulatiu ("2n Dan" = grau ≤ 2), amb l'etiqueta "Examen" | És el que entra a cada examen |
+| 28/11 | Icones de categoria provisionals a `data/dojang.ts`, juntament amb `GRAUS`, `nomGrau()` i `textCorea()` | Un sol fitxer de constants i ajudes compartides |
+| 28/11 | Filtres de Tècniques amb `useState` a la pàgina fins a la Fase 6 | No avançar-se: es pujaran a `App.tsx` quan Inici els necessiti |
+| 28/11 | Desactivada la regla `react-hooks/set-state-in-effect` a `eslint.config.js` | Marca com a error el patró de càrrega de classe (`useCallback` + `useEffect`) |
 
 ## Pendents
 - [ ] Enviar correu al professor per confirmar que una API pròpia penjada és vàlida (text redactat a la sessió 1).
@@ -64,6 +68,26 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 
 ## Registre de sessions
 <!-- Afegir a dalt de tot la sessió més recent -->
+### Sessió 2 — 2026-11-28
+- Pla aprovat: Fase 3. Tasques: `EstatCarrega`, `TecnicaItem`, icones de categoria, `TecniquesPage` amb cerca i filtres, `TecnicaDetallPage`, docs. Decisions: grau acumulatiu, icones provisionals, filtres a la pàgina.
+- Fet:
+  - `src/data/dojang.ts`: icones de categoria, `GRAUS`, `nomGrau()` i `textCorea()`. Al pla era `data/categories.ts`, però conté més coses.
+  - `components/EstatCarrega.tsx` (loading/error/reintent) i `components/TecnicaItem.tsx`.
+  - `TecniquesPage`: tècniques i categories en paral·lel · cerca (nom, hangul, fonètica, traducció) · filtres Categoria i Examen · comptador · "Treure filtres" · estat buit · fora el botó provisional.
+  - `TecnicaDetallPage`: targeta amb categoria · examen, nom, coreà i traducció · id invàlid o 404 → "…: no existeix." + "Torna a Tècniques".
+  - Servei: missatge propi per al 404.
+  - `eslint.config.js`: desactivada `react-hooks/set-state-in-effect` (opció a de l'usuari).
+  - API: categoria `bal-kisul` reanomenada a **Bal Kisul** (발기술, balgisul, "Tècniques de peu"); l'usuari ho ha publicat.
+  - Docs: `moduls/tecniques.md` i `moduls/tecnica-detall.md` (nous), `servei-api.md`, `navegacio.md`, `02-arquitectura.md`, proves 3, 4, 6, 15, 20 i 22 marcades a `07`.
+  - **Validat per l'usuari** al navegador i a l'emulador (flux, cerca, filtres, buit, 404, sense connexió amb el mode avió i reintent).
+- Pendent:
+  - Enviar el correu al professor sobre l'API (si encara no s'ha fet).
+  - Revisar el coreà de Sogui · omplir la resta de tècniques a `db.json`.
+  - Decidir si es canvien les icones de categoria (provisionals).
+- Problemes / notes:
+  - `eslint-plugin-react-hooks` v7 marca el patró de càrrega de classe com a error, fins i tot amb el `setState` després de l'`await`. Resolt desactivant la regla (sense canviar el patró).
+  - El nom "Chagui" de la categoria venia de `db.json`, no del codi: els textos de l'API es corregeixen a `../dojang-api/` i s'han de publicar.
+
 ### Sessió 1 — 2026-11-28
 - Pla aprovat: Bloc A (tancar la Fase 0) · Bloc B (Fase 1: revisar i publicar l'API) · Fase 2 (estructura base, 7 tasques).
 - Fet:

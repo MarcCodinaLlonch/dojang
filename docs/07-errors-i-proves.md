@@ -7,10 +7,10 @@
 |---|---|---|---|
 | 1 | Obrir l'app per primer cop | Obre sense tancar-se, pantalla inicial clara | ☐ |
 | 2 | Navegar per totes les tabs i tornar enrere des de cada detall | Mai quedar atrapat | ☐ |
-| 3 | Cercar amb resultats | Loading → llista | ☐ |
-| 4 | Cercar sense resultats | Missatge "no s'ha trobat res" | ☐ |
+| 3 | Cercar amb resultats | Loading → llista | ☑ (F3) |
+| 4 | Cercar sense resultats | Missatge "no s'ha trobat res" | ☑ (F3) |
 | 5 | Mode avió i obrir l'app | Avís sense connexió, l'app no peta, dades desades visibles | ☐ |
-| 6 | Treure internet a mitja càrrega | Error visible + reintentar | ☐ |
+| 6 | Treure internet a mitja càrrega | Error visible + reintentar | ☑ (F3) |
 | 7 | Recuperar connexió | L'avís desapareix / es pot tornar a cercar | ☐ |
 | 8 | Denegar permís de càmera | Missatge clar, l'app continua | ☐ |
 | 9 | Cancel·lar la càmera | Sense error | ☐ |
@@ -19,14 +19,14 @@
 | 12 | Girar / pantalla petita | Res tallat | ☐ |
 | 13 | Revisar permisos a Ajustos d'Android | Només els necessaris | ☐ |
 | 14 | Inici: triar cinturó → tocar una categoria | Tècniques amb els filtres aplicats i visibles | ☐ |
-| 15 | Treure filtres a Tècniques | Torna la llista completa | ☐ |
+| 15 | Treure filtres a Tècniques | Torna la llista completa | ☑ (F3) |
 | 16 | "Només les que no domino" amb tot dominat | Estat buit amb missatge | ☐ |
 | 17 | Mode repàs: tocar una targeta | Mostra/amaga traducció i fonètica | ☐ |
 | 18 | Marcar "La domino" | Vibra, toast, el progrés d'Inici s'actualitza | ☐ |
 | 19 | Vídeo amb connexió / sense connexió | S'obre YouTube / botó desactivat amb explicació | ☐ |
-| 20 | Tècnica sense hangul o sense vídeo | No surt ni "undefined" ni parèntesis buits ni botó trencat | ☐ |
+| 20 | Tècnica sense hangul o sense vídeo | No surt ni "undefined" ni parèntesis buits ni botó trencat | ☑ (F3) |
 | 21 | Fer moltes fotos fins a omplir l'espai | Missatge clar, l'app no peta | ☐ |
-| 22 | Obrir un detall amb un id que no existeix (`/tecniques/9999`) | Missatge d'error + tornar | ☐ |
+| 22 | Obrir un detall amb un id que no existeix (`/tecniques/9999`) | Missatge d'error + tornar | ☑ (F3) |
 
 ## Com simular errors
 - Sense internet: mode avió al mòbil; a l'emulador, botó de xarxa o `Extended controls → Cellular`.

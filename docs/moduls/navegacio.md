@@ -23,5 +23,5 @@ El detall `/tecniques/:id` llegeix l'`id` amb `useParams()` i té un `IonBackBut
 - Les pàgines només tenen capçalera i un text provisional ("Aquí hi haurà…").
 
 ## Decisions i notes
-- Fase 2 · `TecniquesPage` té un botó **provisional**, "Veure la tècnica 1", per provar la ruta de detall a l'emulador. A la Fase 3 el substitueix el llistat.
+- Fase 3 · Tret el botó provisional "Veure la tècnica 1": ara s'arriba al detall des del llistat de Tècniques.
 - Fase 2 · Al `App.tsx` només hi ha els CSS d'Ionic que importa RenfeLiveMap; sense la paleta fosca.

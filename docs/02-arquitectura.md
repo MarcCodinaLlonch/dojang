@@ -101,6 +101,9 @@ useEffect(() => {
 }, [loadItems]);
 ```
 - Crides asíncrones des dels events amb `onClick={() => void loadItems()}`.
+- La regla `react-hooks/set-state-in-effect` (plugin v7 de la plantilla) està desactivada a `eslint.config.js`, perquè marca aquest patró de classe com a error (decisió del 28/11).
+- Nosaltres comencem amb `useState(true)` per a `loading` quan la pàgina carrega en obrir-se; així no es veu l'estat buit abans de la primera càrrega.
+- Loading i error comuns a totes les pàgines: component `components/EstatCarrega.tsx`.
 - Loading: `IonSpinner name="crescent"` (dins el botó a classe) i botó `disabled={loading}`.
 - **Diferència amb classe**: RenfeLiveMap, si falla l'API, mostra dades mock. Nosaltres **no**: mostrem l'error i un botó "Torna-ho a provar" (l'enunciat penalitza les dades hardcoded i vol errors visibles).
 

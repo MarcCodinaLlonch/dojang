@@ -11,6 +11,8 @@ async function getJson<T>(path: string, errorMessage: string): Promise<T> {
     // fetch només falla així quan no hi ha xarxa o el servidor no respon
     throw new Error(`${errorMessage}. Comprova la connexió i torna-ho a provar.`);
   }
+  // GitHub Pages respon 404 quan el fitxer (p. ex. un id de tècnica) no existeix
+  if (response.status === 404) throw new Error(`${errorMessage}: no existeix.`);
   if (!response.ok) throw new Error(`${errorMessage} (HTTP ${response.status}).`);
   return response.json() as Promise<T>;
 }

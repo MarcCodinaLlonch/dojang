@@ -1,8 +1,59 @@
-import { IonBackButton, IonButtons, IonContent, IonHeader, IonPage, IonText, IonTitle, IonToolbar } from '@ionic/react';
+import {
+  IonBackButton,
+  IonButton,
+  IonButtons,
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardSubtitle,
+  IonCardTitle,
+  IonContent,
+  IonHeader,
+  IonPage,
+  IonTitle,
+  IonToolbar,
+} from '@ionic/react';
+import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
+
+import EstatCarrega from '../components/EstatCarrega';
+import { nomGrau, textCorea } from '../data/dojang';
+import { fetchCategories, fetchTecnica } from '../services/dojangService';
+import type { Categoria, Tecnica } from '../types/dojang';
 
 export default function TecnicaDetallPage(): React.JSX.Element {
   const { id } = useParams();
+  const tecnicaId = Number(id);
+
+  const [tecnica, setTecnica] = useState<Tecnica | null>(null);
+  const [categories, setCategories] = useState<Categoria[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const loadTecnica = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      // Un id que no és un número enter (p. ex. /tecniques/abc) no cal demanar-lo a l'API
+      if (!Number.isInteger(tecnicaId) || tecnicaId <= 0) {
+        throw new Error("No s'ha pogut carregar la tècnica: no existeix.");
+      }
+      const [dadesTecnica, dadesCategories] = await Promise.all([fetchTecnica(tecnicaId), fetchCategories()]);
+      setTecnica(dadesTecnica);
+      setCategories(dadesCategories);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "No s'ha pogut carregar la tècnica.");
+    } finally {
+      setLoading(false);
+    }
+  }, [tecnicaId]);
+
+  useEffect(() => {
+    void loadTecnica();
+  }, [loadTecnica]);
+
+  const nomCategoria = categories.find((item) => item.id === tecnica?.categoria)?.nom ?? tecnica?.categoria;
+  const corea = tecnica ? textCorea(tecnica.hangul, tecnica.fonetica) : '';
 
   return (
     <IonPage>
@@ -11,13 +62,38 @@ export default function TecnicaDetallPage(): React.JSX.Element {
           <IonButtons slot="start">
             <IonBackButton defaultHref="/tecniques" text="Enrere" />
           </IonButtons>
-          <IonTitle>Tècnica</IonTitle>
+          <IonTitle>{tecnica?.nom ?? 'Tècnica'}</IonTitle>
         </IonToolbar>
       </IonHeader>
       <IonContent className="ion-padding">
-        <IonText color="medium">
-          <p>Aquí hi haurà el detall de la tècnica {id}.</p>
-        </IonText>
+        <EstatCarrega
+          loading={loading}
+          error={error}
+          textCarregant="Carregant la tècnica…"
+          onRetry={() => void loadTecnica()}
+        />
+
+        {/* Si falla, sempre hi ha una sortida cap al catàleg */}
+        {error && (
+          <IonButton className="ion-margin-top" expand="block" color="medium" fill="outline" routerLink="/tecniques">
+            Torna a Tècniques
+          </IonButton>
+        )}
+
+        {!loading && !error && tecnica && (
+          <IonCard>
+            <IonCardHeader>
+              <IonCardSubtitle>
+                {nomCategoria} · {nomGrau(tecnica.grau)}
+              </IonCardSubtitle>
+              <IonCardTitle>{tecnica.nom}</IonCardTitle>
+            </IonCardHeader>
+            <IonCardContent>
+              {corea && <p>{corea}</p>}
+              {tecnica.traduccio && <p>{tecnica.traduccio}</p>}
+            </IonCardContent>
+          </IonCard>
+        )}
       </IonContent>
     </IonPage>
   );

@@ -13,5 +13,9 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      // El patró de càrrega de classe (docs/02-arquitectura.md) crida setState dins useEffect
+      'react-hooks/set-state-in-effect': 'off',
+    },
   },
 ]);
