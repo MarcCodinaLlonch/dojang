@@ -1,0 +1,45 @@
+# 01 · Idea del projecte
+
+> Estat: **DEFINITIVA** (28/11/2026). Abast tancat: tot el que no surt aquí queda fora.
+
+## Resum
+- **Nom**: Dojang
+- **Descripció (README)**: Dojang és la teva llibreta de taekwondo de butxaca. Consulta les tècniques i poomsaes del programa oficial d'examen de la RFET, aprèn què volen dir els noms en coreà i repassa el que entra al teu proper examen de gup o de Dan.
+- **Usuari**: practicant de taekwondo WT que prepara un examen.
+- **Necessitats que resol**: saber què entra a cada grau, consultar-ho al dojang des del mòbil, repassar-ho i portar el control del que ja domines.
+
+## Pantalles (4 pestanyes + 1 detall)
+```
+Tabs
+├── Inici          /inici           → el meu examen
+├── Tècniques      /tecniques       → catàleg
+│   └── Detall     /tecniques/:id
+├── Poomsaes       /poomsaes        → llistat en targetes
+└── Coreà          /corea           → números + diccionari
+```
+
+| Pantalla | Què fa |
+|---|---|
+| **Inici** | Desplegable per triar el cinturó objectiu. Mostra els seus requisits, les poomsaes que es demanen i el progrés per categoria ("Maki: 12/18"). Tocar una categoria porta a Tècniques amb aquest filtre i aquest grau ja aplicats |
+| **Tècniques** | Cerca + filtres (categoria, grau, **només les que no domino**) + interruptor **Mode repàs** |
+| **Detall de tècnica** | Nom, hangul, pronunciació, traducció, "La domino", la meva foto, enllaç al vídeo |
+| **Poomsaes** | Una targeta per poomsae: nom, hangul, pronunciació, significat, "La domino", enllaç al vídeo |
+| **Coreà** | "Compta fins a 10" (els dos sistemes) + diccionari de paraules, amb **Mode repàs** |
+
+**Mode repàs**: les targetes només mostren el nom en coreà. En tocar-ne una, es mostren la traducció i la pronunciació. És un sol estat (`useState`) controlat amb un `IonToggle`, com a RenfeLiveMap.
+
+## Flux principal
+Inici → tries "1r Dan" → veus "Maki 3/18" → toques Maki → Tècniques filtrat per Maki + 1r Dan → actives "Només les que no domino" i "Mode repàs" → repasses → obres una tècnica → "La domino" (vibra) + foto → tornes enrere i el progrés s'ha actualitzat.
+
+## Funcionalitats natives
+1. **Càmera**: al detall d'una tècnica, foto pròpia fent-la.
+2. **Haptics**: vibració en marcar "La domino".
+3. **Network**: avís sense connexió; enllaços de vídeo desactivats amb explicació; el que està desat continua funcionant.
+
+**Persistència** (`localStorage`): cinturó objectiu, tècniques i poomsaes dominades, fotos.
+
+## Imatges
+Icona d'ionicons per categoria + miniatura del vídeo quan n'hi ha. Cap imatge d'internet ni generada amb IA.
+
+## Fora d'abast (no es fa)
+Diagrama del cos humà · paraula del dia · descripcions llargues · vídeos inserits a l'app · veu o micròfon · test amb puntuació · cronòmetre · graus superiors a 2n Dan · fotos al catàleg.

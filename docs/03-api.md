@@ -1,0 +1,63 @@
+# 03 · API
+
+## API utilitzada
+- **Dojang API**: API pròpia, pública, de només lectura i **sense claus**. Repositori a part `dojang-api`, publicat amb **GitHub Pages** (veure `api-dojang/README.md`).
+- Font de les dades: programa oficial d'examen de Dan de la RFET (WT). Gups: segons el club.
+- GitHub Pages serveix amb CORS obert → n'hi ha prou amb `fetch` (sense `CapacitorHttp`).
+- ⚠️ Confirmar per correu amb el professor que una API pròpia penjada és vàlida.
+
+## Endpoints
+Base: `https://<usuari>.github.io/dojang-api/api/` (constant `API_URL` al servei).
+
+| Ús a l'app | Endpoint | Pantalla |
+|---|---|---|
+| Categories (filtres i progrés) | `categories.json` | Tècniques, Inici |
+| Llistat de tècniques | `tecniques.json` | Tècniques, Inici |
+| Detall de tècnica | `tecniques/{id}.json` | Detall |
+| Poomsaes | `poomsaes.json` | Poomsaes |
+| Llistat de cinturons (desplegable) | `cinturons.json` | Inici |
+| Requisits d'un cinturó | `cinturons/{id}.json` | Inici (només el triat) |
+| Vocabulari | `vocabulari.json` | Coreà |
+| Números | `nombres.json` | Coreà |
+
+Regla: els llistats no porten camps que només es fan servir al detall (el vídeo de la tècnica, els requisits del cinturó). Només es demana el cinturó triat.
+
+## Servei (`src/services/dojangService.ts`)
+Patró de RenfeLiveMap:
+- `getJson<T>(path)` privada: `fetch(API_URL + path)` → `if (!response.ok) throw new Error(...)` → `response.json()`.
+- Una funció exportada per recurs: `fetchCategories()`, `fetchTecniques()`, `fetchTecnica(id)`, `fetchPoomsaes()`, `fetchCinturons()`, `fetchCinturo(id)`, `fetchVocabulari()`, `fetchNombres()`.
+- Errors amb missatge en català i entenedor ("No s'han pogut carregar les tècniques").
+
+## Tipus (`src/types/dojang.ts`)
+```ts
+export interface Categoria { id: string; nom: string; hangul: string; fonetica: string; traduccio: string; }
+
+export interface Tecnica {
+  id: number;
+  nom: string;        // com l'escriu la RFET
+  hangul: string;
+  fonetica: string;
+  traduccio: string;
+  categoria: string;  // id de Categoria
+  grau: number;       // 1 = 1r Dan, 2 = 2n Dan (inclou les de 1r)
+  video?: string;     // només al detall; pot ser buit
+}
+
+export interface Poomsae { id: number; nom: string; hangul: string; fonetica: string; significat: string; video: string; }
+
+export interface CinturoResum { id: number; nom: string; tipus: 'gup' | 'dan'; ordre: number; }
+export interface Cinturo extends CinturoResum { poomsaes: number[]; tecniques: number[]; requisits: string; poomsaeObligatoria?: number; }
+
+export interface Paraula { id: number; nom: string; hangul: string; fonetica: string; significat: string; tipus: string; }
+
+export interface Nombre { id: number; valor: number; coreaHangul: string; coreaFonetica: string; sinoHangul: string; sinoFonetica: string; }
+```
+
+## Estats de cada petició
+| Estat | Què veu l'usuari |
+|---|---|
+| Carregant | `IonSpinner` + text ("Carregant tècniques…") |
+| Dades | Llista o targetes |
+| Sense resultats | Text "No hi ha cap tècnica amb aquests filtres" + botó "Treure filtres" |
+| Error / sense connexió | `IonText color="danger"` + botó "Torna-ho a provar" |
+| Camp buit (hangul, traducció…) | No es mostra la línia; mai "undefined" ni parèntesis buits |
