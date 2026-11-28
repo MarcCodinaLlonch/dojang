@@ -10,9 +10,10 @@
 | `@ionic/react`, `@ionic/react-router` | ^9.0.0 |
 | `react`, `react-dom` | 19.0.0 |
 | `react-router`, `react-router-dom` | ^6.30.0 (API v6: `element=`, `Navigate`, `useNavigate`, `useParams`) |
-| `@capacitor/core`, `@capacitor/cli` | 8.6.0 |
+| `@capacitor/core`, `@capacitor/cli` | 8.6.3 (la que va instal·lar la plantilla) |
 | Plugins de la plantilla | `@capacitor/app`, `haptics`, `keyboard`, `status-bar` |
 | Plugins vistos a classe | `@capacitor/camera` (v8, API `Camera.takePhoto`) |
+| Plugins aprovats (no vistos a classe) | `@capacitor/network` (v8): aprovat el 28/11, s'instal·la a la Fase 7 |
 | `ionicons` | ^8.1.0 |
 | Eines | Vite (`react-vite`), TypeScript ~5.9 `strict`, ESLint + Prettier (`@ionic/prettier-config`) |
 
@@ -41,6 +42,7 @@ src/
 ## Patrons de classe
 ### Components i pàgines
 - `export default function TrainsPage() { … }` (estil RenfeLiveMap). `App` com a `const App: React.FC = () => ( … );`.
+  - Nosaltres hi afegim el tipus de retorn, `export default function IniciPage(): React.JSX.Element`, perquè l'ESLint de la plantilla (`explicit-module-boundary-types`) ho exigeix i `npm run lint` ha de quedar net.
 - Props tipades amb `interface XxxProps { … }` just a sobre del component (TaskFlow).
 - Un sol `import { … } from '@ionic/react';` multilínia, ordenat alfabèticament.
 - `import type { … }` per als tipus.

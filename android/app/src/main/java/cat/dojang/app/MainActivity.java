@@ -1,4 +1,4 @@
-package io.ionic.starter;
+package cat.dojang.app;
 
 import com.getcapacitor.BridgeActivity;
 

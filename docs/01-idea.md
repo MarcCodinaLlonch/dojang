@@ -34,12 +34,12 @@ Inici → tries "1r Dan" → veus "Maki 3/18" → toques Maki → Tècniques fil
 ## Funcionalitats natives
 1. **Càmera**: al detall d'una tècnica, foto pròpia fent-la.
 2. **Haptics**: vibració en marcar "La domino".
-3. **Network**: avís sense connexió; enllaços de vídeo desactivats amb explicació; el que està desat continua funcionant.
+3. **Network**: avís sense connexió; enllaços de vídeo desactivats amb explicació; el que ja s'ha carregat i el que està desat (dominades, cinturó, fotos) es continuen veient.
 
 **Persistència** (`localStorage`): cinturó objectiu, tècniques i poomsaes dominades, fotos.
 
 ## Imatges
-Icona d'ionicons per categoria + miniatura del vídeo quan n'hi ha. Cap imatge d'internet ni generada amb IA.
+Icona d'ionicons per categoria. Els vídeos són només un enllaç extern, sense miniatura. Cap imatge d'internet ni generada amb IA.
 
 ## Fora d'abast (no es fa)
-Diagrama del cos humà · paraula del dia · descripcions llargues · vídeos inserits a l'app · veu o micròfon · test amb puntuació · cronòmetre · graus superiors a 2n Dan · fotos al catàleg.
+Diagrama del cos humà · paraula del dia · descripcions llargues · vídeos inserits a l'app · veu o micròfon · test amb puntuació · cronòmetre · graus superiors a 2n Dan · fotos al catàleg · miniatures de vídeo.

@@ -14,7 +14,7 @@ Després d'instal·lar-ne un: `ionic build && npx cap sync android`.
 - **Càmera**: funció `async takePhoto()` a la pàgina, amb `try/catch` i l'error mostrat amb `IonText color="danger"`. Si l'usuari cancel·la, no es mostra cap error.
 - **Haptics**: `Haptics.impact({ style: ImpactStyle.Light })` dins `try/catch`. Si falla, l'acció es fa igualment (la vibració és un extra).
 - **Network**: `Network.getStatus()` a l'inici + `Network.addListener('networkStatusChange', …)` dins un `useEffect` amb neteja (`listener.remove()`). L'estat `online` es guarda a `App.tsx` i es passa per props a les pàgines que el necessiten.
-- **Enllaços de vídeo**: botó que obre l'URL de YouTube fora de l'app. Desactivat i amb el text "Necessites connexió per veure el vídeo" si `online === false`. Comprovar al mòbil que s'obre l'app de YouTube o el navegador.
+- **Enllaços de vídeo**: botó que obre l'URL de YouTube fora de l'app. Si `video` és buit, el botó no surt. Desactivat i amb el text "Necessites connexió per veure el vídeo" si `online === false`. Comprovar al mòbil que s'obre l'app de YouTube o el navegador.
 
 ## Fotos i `localStorage`
 `localStorage` té un límit d'espai (uns pocs MB):
@@ -43,5 +43,5 @@ Prohibit: ubicació, micròfon, contactes, notificacions i qualsevol altre.
 | Càmera | Cancel·lar | Res, sense error |
 | Càmera | Sense espai a `localStorage` | Missatge clar, la foto no es desa |
 | Haptics | No disponible (navegador) | L'acció es fa igualment |
-| Network | Es perd la connexió | Avís visible; vídeos desactivats; el que està desat funciona |
+| Network | Es perd la connexió | Avís visible; vídeos desactivats; el que ja s'ha carregat es continua veient i les càrregues noves mostren error + "Torna-ho a provar" |
 | Network | Torna la connexió | L'avís desapareix sol |
