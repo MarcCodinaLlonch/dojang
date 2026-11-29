@@ -16,8 +16,8 @@
 
 ## Dades i estat
 - Font de dades: API, `fetchTecniques()` + `fetchCategories()` en paral·lel (`Promise.all`).
-- `useState`: `tecniques`, `categories`, `loading` (comença a `true`), `error`, `query`, `categoria`, `grau`, `nomesNoDominades`, `modeRepas`, `revelades` (ids de les files destapades).
-- Props: `tecniquesDominades` (de `App.tsx`, veure `persistencia.md`).
+- `useState`: `tecniques`, `categories`, `loading` (comença a `true`), `error`, `query`, `nomesNoDominades`, `modeRepas`, `revelades` (ids de les files destapades).
+- Props: `tecniquesDominades` (de `App.tsx`, veure `persistencia.md`) · `categoria`, `grau`, `onCanviarCategoria`, `onCanviarGrau` (filtres a `App.tsx`; `TOTES` i `TOTS_ELS_GRAUS` són a `data/dojang.ts`).
 - `useEffect`: carrega en obrir la pàgina (`loadTecniques` amb `useCallback`).
 - `useMemo`: `tecniquesFiltrades`.
 
@@ -27,7 +27,7 @@
 - Error: `EstatCarrega` → missatge del servei en vermell + "Torna-ho a provar".
 
 ## Decisions i notes
-- Els filtres viuen a la pàgina. A la Fase 6 es pujaran a `App.tsx` perquè Inici els pugui aplicar.
+- Fase 6 · Categoria i Examen viuen a `App.tsx` perquè Inici els pugui aplicar (veure `inici.md`). La cerca, "no domino" i el Mode repàs es queden a la pàgina. Els filtres no es desen: en tornar a obrir l'app, "Tots".
 - Icones de categoria provisionals a `data/dojang.ts` (Sogui `accessibility`, Maki `shield`, Gong Kiok `handLeft`, Pum `sparkles`, Bal Kisul `flash`, Tuio `arrowUp`). Si arriba una categoria desconeguda, surt `helpCircleOutline`.
 - Fase 4 · Amb el Mode repàs activat, tocar una fila només revela (decisió B-a): per obrir el detall cal desactivar-lo.
 - Fase 4 · Si una fila destapada no té coreà ni traducció, surt "Encara no hi ha la traducció" en gris, perquè l'usuari vegi que el toc ha funcionat. Ara no passa mai, perquè les 84 tècniques tenen dades, però protegeix les tècniques que s'afegeixin més endavant.

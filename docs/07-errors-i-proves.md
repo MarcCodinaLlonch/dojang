@@ -18,11 +18,11 @@
 | 11 | Tancar i reobrir l'app | Les dades desades es mantenen | ☑ (F4) |
 | 12 | Girar / pantalla petita | Res tallat | ☐ |
 | 13 | Revisar permisos a Ajustos d'Android | Només els necessaris | ☐ |
-| 14 | Inici: triar cinturó → tocar una categoria | Tècniques amb els filtres aplicats i visibles | ☐ |
+| 14 | Inici: triar cinturó → tocar una categoria | Tècniques amb els filtres aplicats i visibles | ☑ (F6) |
 | 15 | Treure filtres a Tècniques | Torna la llista completa | ☑ (F3) |
 | 16 | "Només les que no domino" amb tot dominat | Estat buit amb missatge | ☑ (F4) |
 | 17 | Mode repàs: tocar una targeta | Mostra/amaga traducció i fonètica | ☑ (F4) |
-| 18 | Marcar "La domino" | Vibra, toast, el progrés d'Inici s'actualitza | ☐ |
+| 18 | Marcar "La domino" | Vibra, toast, el progrés d'Inici s'actualitza | ☐ (toast i progrés OK a F6; la vibració és de la F7) |
 | 19 | Vídeo amb connexió / sense connexió | S'obre YouTube / botó desactivat amb explicació | ☐ |
 | 20 | Tècnica sense hangul o sense vídeo | No surt ni "undefined" ni parèntesis buits ni botó trencat | ☑ (F3) |
 | 21 | Fer moltes fotos fins a omplir l'espai | Missatge clar, l'app no peta | ☐ |

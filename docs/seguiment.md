@@ -4,9 +4,9 @@
 > Regla: cap fase es comença sense que el seu pla estigui escrit aquí i aprovat per l'usuari.
 
 ## Estat actual
-- Fase: **6 — Inici** (Fases 0–5 tancades el 28/11, per davant del calendari)
-- Última sessió: 2 (28/11)
-- Proper pas: proposar el pla de la Fase 6 (desplegable de cinturó, requisits, progrés i navegació a Tècniques filtrat) i esperar l'aprovació.
+- Fase: **7 — Natives** (Fases 0–6 tancades; la 6 el 29/11, per davant del calendari)
+- Última sessió: 3 (29/11)
+- Proper pas: proposar el pla de la Fase 7 (Network → provar al mòbil → Haptics → provar → Càmera + fotos → provar) i esperar l'aprovació.
 
 ## Fases
 | # | Fase | Objectiu | Validació | Estat |
@@ -17,7 +17,7 @@
 | 3 | Tècniques | Llistat + loading/error/buit + cerca + filtres (categoria, grau) + detall `/tecniques/:id` | Flux cerca → detall → enrere | ☑ |
 | 4 | Persistència i estudi | "La domino" a `localStorage` + filtre "Només les que no domino" + Mode repàs | Tancar i reobrir conserva l'estat | ☑ |
 | 5 | Poomsaes i Coreà | Les dues pàgines amb loading/error i Mode repàs a Coreà | Provat online i offline | ☑ |
-| 6 | Inici | Desplegable de cinturó + requisits + progrés + navegació a Tècniques filtrat | Flux principal complet | ☐ |
+| 6 | Inici | Desplegable de cinturó + requisits + progrés + navegació a Tècniques filtrat | Flux principal complet | ☑ |
 | 7 | Natives | Network → provar al mòbil → Haptics → provar → Càmera + fotos → provar | Cada plugin provat al dispositiu | ☐ |
 | 8 | Errors i permisos | Tot `docs/07-errors-i-proves.md`, AndroidManifest | Totes les proves OK | ☐ |
 | 9 | Neteja i entrega | CSS sense sobrants, comentaris, `lint:fix`, README amb captures, APK a `apk/`, checklist, mail | `checklist-entrega.md` al 100% | ☐ |
@@ -66,6 +66,11 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 | 28/11 | `components/BotoDomino.tsx` compartit pel detall i per Poomsaes | Sense codi repetit |
 | 28/11 | "Compta fins a 10" amb `IonGrid` de 3 columnes | Es llegeix com una taula sense CSS propi |
 | 28/11 | El Mode repàs de Coreà afecta els números i el diccionari | Es pot repassar tot el que entra a l'examen |
+| 29/11 | Camp `grau` a cada cinturó de l'API (opció a) | Inici aplica el filtre "Examen" sense deduir-lo de l'id; servirà per als gups |
+| 29/11 | Només Categoria i Examen pugen a `App.tsx`; no es desen | Són els que aplica Inici; la resta és de la pàgina |
+| 29/11 | Inici també carrega `poomsaes.json` | El cinturó només porta els ids de les poomsaes i calen els noms |
+| 29/11 | Progrés com a "3 de 18 dominades" | "3/18" no s'entenia |
+| 29/11 | Sense botó enrere a les pàgines de tab | Patró habitual d'Android/Ionic; el botó enrere d'Android ja torna a Inici |
 
 ## Pendents
 - [x] Correu al professor: l'API pròpia és vàlida (confirmat a la sessió 2).
@@ -76,6 +81,24 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 
 ## Registre de sessions
 <!-- Afegir a dalt de tot la sessió més recent -->
+### Sessió 3 — 2026-11-29
+- Resum: **Fase 6 tancada** i validada per l'usuari al navegador i a l'emulador.
+- Pla aprovat: Fase 6, opció a. Tasques: camp `grau` als cinturons de l'API · filtres Categoria i Examen a `App.tsx` · cinturó objectiu a `localStorage` · `IniciPage` (desplegable, requisits, progrés per categoria que porta a Tècniques filtrat, poomsaes del cinturó) · docs.
+- Fet (Fase 6):
+  - API: `grau` a 1r Dan (1) i 2n Dan (2) a `db.json` + `node generar.mjs` + README. Publicat per l'usuari.
+  - `App.tsx`: `cinturo` (clau `dojang-cinturo`, `llegirCinturo()`) · `filtreCategoria` i `filtreGrau` · `aplicarFiltres()`.
+  - `TecniquesPage`: Categoria i Examen per props. `TOTES` i `TOTS_ELS_GRAUS` mogudes a `data/dojang.ts`.
+  - `IniciPage`: desplegable, requisits, progrés per categoria que porta a Tècniques filtrat i poomsaes del cinturó.
+  - Docs: `moduls/inici.md` (nou), `tecniques.md`, `persistencia.md`, `03-api.md`, `05-ux.md`, `07` (prova 14 ☑; la 18 a mitges).
+  - Lint, `tsc` i build OK.
+  - **Validat per l'usuari**: Inici → Maki → Tècniques filtrat, enrere d'Android → Inici, progrés en marcar "La domino", poomsae obligatòria, el cinturó es manté en tornar a obrir l'app.
+- Pendent:
+  - Fase 7: la vibració de la prova 18, l'avís de connexió de la prova 7.
+  - Grau dels gups quan s'afegeixin a `cinturons` (ara `0` vol dir "Tots" al filtre Examen).
+- Primera prova de l'usuari: (1) Maki sortia buit perquè l'API sense `grau` encara no estava publicada → publicada i resolt; (2) "x/y" no s'entenia → ara "3 de 18 dominades"; (3) sense botó enrere a les pàgines de tab (decisió a `05-ux.md`).
+- Problemes / notes:
+  - Si un cinturó no porta `grau`, Tècniques surt buida. Les dades de l'API s'han de publicar abans de provar l'app.
+
 ### Sessió 2 — 2026-11-28
 - Resum: **Fases 3, 4 i 5 tancades** i validades per l'usuari al navegador i a l'emulador.
 - Pla aprovat: Fase 3. Tasques: `EstatCarrega`, `TecnicaItem`, icones de categoria, `TecniquesPage` amb cerca i filtres, `TecnicaDetallPage`, docs. Decisions: grau acumulatiu, icones provisionals, filtres a la pàgina.

@@ -46,7 +46,7 @@ export interface Tecnica {
 export interface Poomsae { id: number; nom: string; hangul: string; fonetica: string; significat: string; video: string; }
 
 export interface CinturoResum { id: number; nom: string; tipus: 'gup' | 'dan'; ordre: number; }
-export interface Cinturo extends CinturoResum { poomsaes: number[]; tecniques: number[]; requisits: string; poomsaeObligatoria?: number; }
+export interface Cinturo extends CinturoResum { grau: number; /* filtre "Examen" de Tècniques */ poomsaes: number[]; tecniques: number[]; requisits: string; poomsaeObligatoria?: number; }
 
 export interface Paraula { id: number; nom: string; hangul: string; fonetica: string; significat: string; tipus: string; }
 

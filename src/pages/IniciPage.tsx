@@ -1,6 +1,126 @@
-import { IonContent, IonHeader, IonPage, IonText, IonTitle, IonToolbar } from '@ionic/react';
+import {
+  IonCard,
+  IonCardContent,
+  IonCardHeader,
+  IonCardSubtitle,
+  IonCardTitle,
+  IonContent,
+  IonHeader,
+  IonIcon,
+  IonItem,
+  IonLabel,
+  IonList,
+  IonListHeader,
+  IonNote,
+  IonPage,
+  IonSelect,
+  IonSelectOption,
+  IonText,
+  IonTitle,
+  IonToolbar,
+} from '@ionic/react';
+import { checkmarkCircle } from 'ionicons/icons';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
-export default function IniciPage(): React.JSX.Element {
+import EstatCarrega from '../components/EstatCarrega';
+import { iconaCategoria } from '../data/dojang';
+import {
+  fetchCategories,
+  fetchCinturo,
+  fetchCinturons,
+  fetchPoomsaes,
+  fetchTecniques,
+} from '../services/dojangService';
+import type { Categoria, Cinturo, CinturoResum, Poomsae, Tecnica } from '../types/dojang';
+
+interface IniciPageProps {
+  cinturo: number | null; // id del cinturó objectiu (desat a App.tsx)
+  onCanviarCinturo: (id: number | null) => void;
+  tecniquesDominades: number[];
+  poomsaesDominades: number[];
+  onAplicarFiltres: (categoria: string, grau: number) => void;
+}
+
+export default function IniciPage({
+  cinturo,
+  onCanviarCinturo,
+  tecniquesDominades,
+  poomsaesDominades,
+  onAplicarFiltres,
+}: IniciPageProps): React.JSX.Element {
+  const [cinturons, setCinturons] = useState<CinturoResum[]>([]);
+  const [categories, setCategories] = useState<Categoria[]>([]);
+  const [tecniques, setTecniques] = useState<Tecnica[]>([]);
+  const [poomsaes, setPoomsaes] = useState<Poomsae[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  // Requisits del cinturó triat: es demanen a part i només el d'aquest id
+  const [detall, setDetall] = useState<Cinturo | null>(null);
+  const [loadingDetall, setLoadingDetall] = useState(false);
+  const [errorDetall, setErrorDetall] = useState('');
+
+  const loadDades = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const [dadesCinturons, dadesCategories, dadesTecniques, dadesPoomsaes] = await Promise.all([
+        fetchCinturons(),
+        fetchCategories(),
+        fetchTecniques(),
+        fetchPoomsaes(),
+      ]);
+      setCinturons(dadesCinturons);
+      setCategories(dadesCategories);
+      setTecniques(dadesTecniques);
+      setPoomsaes(dadesPoomsaes);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "No s'han pogut carregar les dades.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const loadDetall = useCallback(async () => {
+    if (cinturo === null) {
+      setDetall(null);
+      return;
+    }
+    setLoadingDetall(true);
+    setErrorDetall('');
+    try {
+      setDetall(await fetchCinturo(cinturo));
+    } catch (err) {
+      setErrorDetall(err instanceof Error ? err.message : "No s'han pogut carregar els requisits del cinturó.");
+    } finally {
+      setLoadingDetall(false);
+    }
+  }, [cinturo]);
+
+  useEffect(() => {
+    void loadDades();
+  }, [loadDades]);
+
+  useEffect(() => {
+    void loadDetall();
+  }, [loadDetall]);
+
+  // Progrés per categoria amb les tècniques que demana el cinturó (les categories buides no surten)
+  const progres = useMemo(() => {
+    if (!detall) return [];
+    return categories
+      .map((categoria) => {
+        const delCinturo = tecniques.filter(
+          (tecnica) => tecnica.categoria === categoria.id && detall.tecniques.includes(tecnica.id),
+        );
+        const dominades = delCinturo.filter((tecnica) => tecniquesDominades.includes(tecnica.id)).length;
+        return { categoria, total: delCinturo.length, dominades };
+      })
+      .filter((item) => item.total > 0);
+  }, [detall, categories, tecniques, tecniquesDominades]);
+
+  const poomsaesCinturo = detall ? poomsaes.filter((poomsae) => detall.poomsaes.includes(poomsae.id)) : [];
+
   return (
     <IonPage>
       <IonHeader>
@@ -9,9 +129,104 @@ export default function IniciPage(): React.JSX.Element {
         </IonToolbar>
       </IonHeader>
       <IonContent className="ion-padding">
-        <IonText color="medium">
-          <p>Aquí hi haurà el teu proper examen i el teu progrés.</p>
-        </IonText>
+        <EstatCarrega loading={loading} error={error} textCarregant="Carregant…" onRetry={() => void loadDades()} />
+
+        {!loading && !error && (
+          <>
+            <IonList>
+              <IonItem lines="none">
+                <IonSelect
+                  label="El meu proper examen"
+                  labelPlacement="stacked"
+                  placeholder="Tria un cinturó"
+                  value={cinturo ?? undefined}
+                  onIonChange={(event) => onCanviarCinturo(event.detail.value ?? null)}
+                >
+                  {cinturons.map((item) => (
+                    <IonSelectOption key={item.id} value={item.id}>
+                      {item.nom}
+                    </IonSelectOption>
+                  ))}
+                </IonSelect>
+              </IonItem>
+            </IonList>
+
+            {cinturo === null && (
+              <IonText color="medium">
+                <p>Tria el teu proper examen per veure què et cal saber.</p>
+              </IonText>
+            )}
+
+            <EstatCarrega
+              loading={loadingDetall}
+              error={errorDetall}
+              textCarregant="Carregant els requisits…"
+              onRetry={() => void loadDetall()}
+            />
+
+            {cinturo !== null && !loadingDetall && !errorDetall && detall && (
+              <>
+                <IonCard>
+                  <IonCardHeader>
+                    <IonCardSubtitle>Requisits</IonCardSubtitle>
+                    <IonCardTitle>{detall.nom}</IonCardTitle>
+                  </IonCardHeader>
+                  <IonCardContent>
+                    {/* A l'API els requisits són un sol text separat per " · " */}
+                    {detall.requisits.split(' · ').map((requisit) => (
+                      <p key={requisit}>{requisit}</p>
+                    ))}
+                  </IonCardContent>
+                </IonCard>
+
+                <IonList>
+                  <IonListHeader>
+                    <IonLabel>Tècniques</IonLabel>
+                  </IonListHeader>
+                  {progres.map(({ categoria, total, dominades }) => (
+                    <IonItem
+                      key={categoria.id}
+                      button
+                      detail
+                      routerLink="/tecniques"
+                      onClick={() => onAplicarFiltres(categoria.id, detall.grau)}
+                    >
+                      <IonIcon aria-hidden="true" icon={iconaCategoria(categoria.id)} color="primary" slot="start" />
+                      <IonLabel>
+                        <h2>{categoria.nom}</h2>
+                        <p>{categoria.traduccio}</p>
+                      </IonLabel>
+                      <IonNote slot="end" color={dominades === total ? 'success' : 'medium'}>
+                        {dominades} de {total} dominades
+                      </IonNote>
+                    </IonItem>
+                  ))}
+                </IonList>
+
+                <IonList>
+                  <IonListHeader>
+                    <IonLabel>Poomsaes</IonLabel>
+                  </IonListHeader>
+                  {poomsaesCinturo.map((poomsae) => (
+                    <IonItem key={poomsae.id}>
+                      <IonLabel>
+                        <h2>{poomsae.nom}</h2>
+                        {poomsae.id === detall.poomsaeObligatoria && (
+                          <IonText color="primary">
+                            <p>Obligatòria</p>
+                          </IonText>
+                        )}
+                      </IonLabel>
+                      {poomsaesDominades.includes(poomsae.id) && (
+                        <IonIcon icon={checkmarkCircle} color="success" slot="end" aria-label="La domino" />
+                      )}
+                    </IonItem>
+                  ))}
+                </IonList>
+              </>
+            )}
+          </>
+        )}
       </IonContent>
     </IonPage>
   );

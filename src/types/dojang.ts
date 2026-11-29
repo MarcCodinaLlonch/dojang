@@ -36,6 +36,7 @@ export interface CinturoResum {
 }
 
 export interface Cinturo extends CinturoResum {
+  grau: number; // el grau de Tecnica que entra a l'examen (filtre "Examen" de Tècniques)
   poomsaes: number[];
   tecniques: number[];
   requisits: string;

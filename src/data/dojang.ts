@@ -18,6 +18,10 @@ const ICONES_CATEGORIA: Record<string, string> = {
   tuio: arrowUpOutline,
 };
 
+// Valors "sense filtre" de Tècniques (els fan servir App.tsx, Tècniques i Inici)
+export const TOTES = 'totes';
+export const TOTS_ELS_GRAUS = 0;
+
 // Graus que cobreix l'app (fins a 2n Dan)
 export const GRAUS = [
   { valor: 1, nom: '1r Dan' },

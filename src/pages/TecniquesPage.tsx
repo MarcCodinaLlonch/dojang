@@ -17,18 +17,26 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import EstatCarrega from '../components/EstatCarrega';
 import TecnicaItem from '../components/TecnicaItem';
-import { GRAUS } from '../data/dojang';
+import { GRAUS, TOTES, TOTS_ELS_GRAUS } from '../data/dojang';
 import { fetchCategories, fetchTecniques } from '../services/dojangService';
 import type { Categoria, Tecnica } from '../types/dojang';
 
-const TOTES = 'totes';
-const TOTS_ELS_GRAUS = 0;
-
 interface TecniquesPageProps {
   tecniquesDominades: number[];
+  // Categoria i grau venen d'App.tsx perquè Inici els pot aplicar
+  categoria: string;
+  grau: number;
+  onCanviarCategoria: (categoria: string) => void;
+  onCanviarGrau: (grau: number) => void;
 }
 
-export default function TecniquesPage({ tecniquesDominades }: TecniquesPageProps): React.JSX.Element {
+export default function TecniquesPage({
+  tecniquesDominades,
+  categoria,
+  grau,
+  onCanviarCategoria,
+  onCanviarGrau,
+}: TecniquesPageProps): React.JSX.Element {
   const [tecniques, setTecniques] = useState<Tecnica[]>([]);
   const [categories, setCategories] = useState<Categoria[]>([]);
   // true d'entrada: així no es veu l'estat buit abans de la primera càrrega
@@ -36,8 +44,6 @@ export default function TecniquesPage({ tecniquesDominades }: TecniquesPageProps
   const [error, setError] = useState('');
 
   const [query, setQuery] = useState('');
-  const [categoria, setCategoria] = useState(TOTES);
-  const [grau, setGrau] = useState(TOTS_ELS_GRAUS);
   const [nomesNoDominades, setNomesNoDominades] = useState(false);
 
   // Mode repàs: no es desa; "revelades" són les files que l'usuari ha tocat per veure'n la traducció
@@ -81,8 +87,8 @@ export default function TecniquesPage({ tecniquesDominades }: TecniquesPageProps
 
   function treureFiltres() {
     setQuery('');
-    setCategoria(TOTES);
-    setGrau(TOTS_ELS_GRAUS);
+    onCanviarCategoria(TOTES);
+    onCanviarGrau(TOTS_ELS_GRAUS);
     setNomesNoDominades(false);
   }
 
@@ -123,7 +129,7 @@ export default function TecniquesPage({ tecniquesDominades }: TecniquesPageProps
                   label="Categoria"
                   labelPlacement="stacked"
                   value={categoria}
-                  onIonChange={(event) => setCategoria(event.detail.value ?? TOTES)}
+                  onIonChange={(event) => onCanviarCategoria(event.detail.value ?? TOTES)}
                 >
                   <IonSelectOption value={TOTES}>Totes</IonSelectOption>
                   {categories.map((item) => (
@@ -138,7 +144,7 @@ export default function TecniquesPage({ tecniquesDominades }: TecniquesPageProps
                   label="Examen"
                   labelPlacement="stacked"
                   value={grau}
-                  onIonChange={(event) => setGrau(event.detail.value ?? TOTS_ELS_GRAUS)}
+                  onIonChange={(event) => onCanviarGrau(event.detail.value ?? TOTS_ELS_GRAUS)}
                 >
                   <IonSelectOption value={TOTS_ELS_GRAUS}>Tots</IonSelectOption>
                   {GRAUS.map((item) => (

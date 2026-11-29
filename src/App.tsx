@@ -13,6 +13,7 @@ import { bodyOutline, footstepsOutline, homeOutline, languageOutline } from 'ion
 import { useEffect, useState } from 'react';
 import { Navigate, Route } from 'react-router-dom';
 
+import { TOTES, TOTS_ELS_GRAUS } from './data/dojang';
 import CoreaPage from './pages/CoreaPage';
 import IniciPage from './pages/IniciPage';
 import PoomsaesPage from './pages/PoomsaesPage';
@@ -35,6 +36,7 @@ setupIonicReact();
 
 const CLAU_TECNIQUES_DOMINADES = 'dojang-tecniques-dominades';
 const CLAU_POOMSAES_DOMINADES = 'dojang-poomsaes-dominades';
+const CLAU_CINTURO = 'dojang-cinturo';
 
 // Llegeix una llista d'ids desada; si les dades estan malmeses, comença de zero
 function llegirIds(clau: string): number[] {
@@ -55,15 +57,30 @@ function desarIds(clau: string, ids: number[]) {
   }
 }
 
+// Cinturó objectiu desat (un id); si no n'hi ha o està malmès, cap
+function llegirCinturo(): number | null {
+  try {
+    const id: unknown = JSON.parse(localStorage.getItem(CLAU_CINTURO) ?? 'null');
+    return typeof id === 'number' ? id : null;
+  } catch {
+    return null;
+  }
+}
+
 // Afegeix l'id si no hi és i el treu si hi és
 function toggleId(ids: number[], id: number): number[] {
   return ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id];
 }
 
 const App: React.FC = () => {
-  // Estat compartit per Tècniques, el detall, Poomsaes i (Fase 6) Inici
+  // Estat compartit per Inici, Tècniques, el detall i Poomsaes
   const [tecniquesDominades, setTecniquesDominades] = useState(() => llegirIds(CLAU_TECNIQUES_DOMINADES));
   const [poomsaesDominades, setPoomsaesDominades] = useState(() => llegirIds(CLAU_POOMSAES_DOMINADES));
+  const [cinturo, setCinturo] = useState(llegirCinturo);
+
+  // Filtres de Tècniques: viuen aquí perquè Inici els pugui aplicar abans d'obrir la pàgina
+  const [filtreCategoria, setFiltreCategoria] = useState(TOTES);
+  const [filtreGrau, setFiltreGrau] = useState(TOTS_ELS_GRAUS);
 
   useEffect(() => {
     desarIds(CLAU_TECNIQUES_DOMINADES, tecniquesDominades);
@@ -73,6 +90,14 @@ const App: React.FC = () => {
     desarIds(CLAU_POOMSAES_DOMINADES, poomsaesDominades);
   }, [poomsaesDominades]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(CLAU_CINTURO, JSON.stringify(cinturo));
+    } catch {
+      // Igual que les dominades: si no es pot desar, es continua amb l'estat en memòria
+    }
+  }, [cinturo]);
+
   function toggleTecnicaDominada(id: number) {
     setTecniquesDominades((prev) => toggleId(prev, id));
   }
@@ -81,13 +106,40 @@ const App: React.FC = () => {
     setPoomsaesDominades((prev) => toggleId(prev, id));
   }
 
+  function aplicarFiltres(categoria: string, grau: number) {
+    setFiltreCategoria(categoria);
+    setFiltreGrau(grau);
+  }
+
   return (
     <IonApp>
       <IonReactRouter>
         <IonTabs>
           <IonRouterOutlet>
-            <Route path="/inici" element={<IniciPage />} />
-            <Route path="/tecniques" element={<TecniquesPage tecniquesDominades={tecniquesDominades} />} />
+            <Route
+              path="/inici"
+              element={
+                <IniciPage
+                  cinturo={cinturo}
+                  onCanviarCinturo={setCinturo}
+                  tecniquesDominades={tecniquesDominades}
+                  poomsaesDominades={poomsaesDominades}
+                  onAplicarFiltres={aplicarFiltres}
+                />
+              }
+            />
+            <Route
+              path="/tecniques"
+              element={
+                <TecniquesPage
+                  tecniquesDominades={tecniquesDominades}
+                  categoria={filtreCategoria}
+                  grau={filtreGrau}
+                  onCanviarCategoria={setFiltreCategoria}
+                  onCanviarGrau={setFiltreGrau}
+                />
+              }
+            />
             <Route
               path="/tecniques/:id"
               element={
