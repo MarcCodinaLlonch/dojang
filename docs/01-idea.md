@@ -21,7 +21,7 @@ Tabs
 | Pantalla | Què fa |
 |---|---|
 | **Inici** | Desplegable per triar el cinturó objectiu. Mostra els seus requisits, les poomsaes que es demanen i el progrés per categoria ("Maki: 12/18"). Tocar una categoria porta a Tècniques amb aquest filtre i aquest grau ja aplicats |
-| **Tècniques** | Cerca + filtres (categoria, grau, **només les que no domino**) + interruptor **Mode repàs** |
+| **Tècniques** | Cerca + filtres (categoria, examen, **només les que no domino**) + interruptor **Mode repàs** |
 | **Detall de tècnica** | Nom, hangul, pronunciació, traducció, "La domino", la meva foto, enllaç al vídeo |
 | **Poomsaes** | Una targeta per poomsae: nom, hangul, pronunciació, significat, "La domino", enllaç al vídeo |
 | **Coreà** | "Compta fins a 10" (els dos sistemes) + diccionari de paraules, amb **Mode repàs** |

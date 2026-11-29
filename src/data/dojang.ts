@@ -20,12 +20,17 @@ const ICONES_CATEGORIA: Record<string, string> = {
 
 // Valors "sense filtre" de Tècniques (els fan servir App.tsx, Tècniques i Inici)
 export const TOTES = 'totes';
-export const TOTS_ELS_GRAUS = 0;
+export const TOTS_ELS_EXAMENS = 0; // cap id de cinturó és 0
 
-// Graus que cobreix l'app (fins a 2n Dan)
-export const GRAUS = [
-  { valor: 1, nom: '1r Dan' },
-  { valor: 2, nom: '2n Dan' },
+// Nom del camp "grau" de les tècniques (el primer cinturó on surten)
+const GRAUS = [
+  { valor: 1, nom: 'Groc' },
+  { valor: 2, nom: 'Taronja' },
+  { valor: 3, nom: 'Verd' },
+  { valor: 4, nom: 'Blau' },
+  { valor: 5, nom: 'Vermell' },
+  { valor: 6, nom: '1r Dan' },
+  { valor: 7, nom: '2n Dan' },
 ];
 
 export function iconaCategoria(id: string): string {

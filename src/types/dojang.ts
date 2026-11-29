@@ -15,7 +15,7 @@ export interface Tecnica {
   fonetica: string;
   traduccio: string;
   categoria: string; // id de la Categoria
-  grau: number; // 1 = 1r Dan, 2 = 2n Dan (inclou les de 1r)
+  grau: number; // primer cinturó on surt: 1 Groc … 5 Vermell, 6 1r Dan, 7 2n Dan
   video?: string; // només ve al detall; pot ser buit
 }
 
@@ -36,9 +36,8 @@ export interface CinturoResum {
 }
 
 export interface Cinturo extends CinturoResum {
-  grau: number; // el grau de Tecnica que entra a l'examen (filtre "Examen" de Tècniques)
   poomsaes: number[];
-  tecniques: number[];
+  tecniques: number[]; // les que entren a l'examen (filtre "Examen" de Tècniques)
   requisits: string;
   poomsaeObligatoria?: number;
 }

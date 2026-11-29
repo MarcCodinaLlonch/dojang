@@ -17,31 +17,37 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import EstatCarrega from '../components/EstatCarrega';
 import TecnicaItem from '../components/TecnicaItem';
-import { GRAUS, TOTES, TOTS_ELS_GRAUS } from '../data/dojang';
-import { fetchCategories, fetchTecniques } from '../services/dojangService';
-import type { Categoria, Tecnica } from '../types/dojang';
+import { TOTES, TOTS_ELS_EXAMENS } from '../data/dojang';
+import { fetchCategories, fetchCinturo, fetchCinturons, fetchTecniques } from '../services/dojangService';
+import type { Categoria, Cinturo, CinturoResum, Tecnica } from '../types/dojang';
 
 interface TecniquesPageProps {
   tecniquesDominades: number[];
-  // Categoria i grau venen d'App.tsx perquè Inici els pot aplicar
+  // Categoria i examen (id del cinturó) venen d'App.tsx perquè Inici els pot aplicar
   categoria: string;
-  grau: number;
+  examen: number;
   onCanviarCategoria: (categoria: string) => void;
-  onCanviarGrau: (grau: number) => void;
+  onCanviarExamen: (examen: number) => void;
 }
 
 export default function TecniquesPage({
   tecniquesDominades,
   categoria,
-  grau,
+  examen,
   onCanviarCategoria,
-  onCanviarGrau,
+  onCanviarExamen,
 }: TecniquesPageProps): React.JSX.Element {
   const [tecniques, setTecniques] = useState<Tecnica[]>([]);
   const [categories, setCategories] = useState<Categoria[]>([]);
+  const [cinturons, setCinturons] = useState<CinturoResum[]>([]);
   // true d'entrada: així no es veu l'estat buit abans de la primera càrrega
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+
+  // Tècniques del cinturó triat a "Examen": es demana només aquest cinturó
+  const [cinturoExamen, setCinturoExamen] = useState<Cinturo | null>(null);
+  const [loadingExamen, setLoadingExamen] = useState(false);
+  const [errorExamen, setErrorExamen] = useState('');
 
   const [query, setQuery] = useState('');
   const [nomesNoDominades, setNomesNoDominades] = useState(false);
@@ -54,10 +60,15 @@ export default function TecniquesPage({
     setLoading(true);
     setError('');
     try {
-      // Les dues peticions en paral·lel: els filtres necessiten les categories
-      const [dadesTecniques, dadesCategories] = await Promise.all([fetchTecniques(), fetchCategories()]);
+      // En paral·lel: els filtres necessiten les categories i els cinturons
+      const [dadesTecniques, dadesCategories, dadesCinturons] = await Promise.all([
+        fetchTecniques(),
+        fetchCategories(),
+        fetchCinturons(),
+      ]);
       setTecniques(dadesTecniques);
       setCategories(dadesCategories);
+      setCinturons(dadesCinturons);
     } catch (err) {
       setError(err instanceof Error ? err.message : "No s'han pogut carregar les tècniques.");
     } finally {
@@ -65,30 +76,50 @@ export default function TecniquesPage({
     }
   }, []);
 
+  const loadExamen = useCallback(async () => {
+    setErrorExamen('');
+    if (examen === TOTS_ELS_EXAMENS) return;
+    setLoadingExamen(true);
+    try {
+      setCinturoExamen(await fetchCinturo(examen));
+    } catch (err) {
+      setErrorExamen(err instanceof Error ? err.message : "No s'han pogut carregar les tècniques de l'examen.");
+    } finally {
+      setLoadingExamen(false);
+    }
+  }, [examen]);
+
   useEffect(() => {
     void loadTecniques();
   }, [loadTecniques]);
 
-  const filtresActius = query.trim() !== '' || categoria !== TOTES || grau !== TOTS_ELS_GRAUS || nomesNoDominades;
+  useEffect(() => {
+    void loadExamen();
+  }, [loadExamen]);
+
+  // La llista es mostra quan les tècniques de l'examen triat ja han arribat (no les d'un altre)
+  const examenLlest = examen === TOTS_ELS_EXAMENS || (!loadingExamen && !errorExamen && cinturoExamen?.id === examen);
+
+  const filtresActius = query.trim() !== '' || categoria !== TOTES || examen !== TOTS_ELS_EXAMENS || nomesNoDominades;
 
   const tecniquesFiltrades = useMemo(() => {
     const text = query.trim().toLowerCase();
     return tecniques.filter(
       (tecnica) =>
         (categoria === TOTES || tecnica.categoria === categoria) &&
-        // El grau és acumulatiu: a l'examen de 2n Dan entren també les de 1r
-        (grau === TOTS_ELS_GRAUS || tecnica.grau <= grau) &&
+        // Cada cinturó porta la llista completa (acumulada) de les tècniques del seu examen
+        (examen === TOTS_ELS_EXAMENS || (cinturoExamen?.tecniques.includes(tecnica.id) ?? false)) &&
         (!nomesNoDominades || !tecniquesDominades.includes(tecnica.id)) &&
         [tecnica.nom, tecnica.hangul, tecnica.fonetica, tecnica.traduccio].some((camp) =>
           camp.toLowerCase().includes(text),
         ),
     );
-  }, [tecniques, query, categoria, grau, nomesNoDominades, tecniquesDominades]);
+  }, [tecniques, query, categoria, examen, cinturoExamen, nomesNoDominades, tecniquesDominades]);
 
   function treureFiltres() {
     setQuery('');
     onCanviarCategoria(TOTES);
-    onCanviarGrau(TOTS_ELS_GRAUS);
+    onCanviarExamen(TOTS_ELS_EXAMENS);
     setNomesNoDominades(false);
   }
 
@@ -143,12 +174,12 @@ export default function TecniquesPage({
                 <IonSelect
                   label="Examen"
                   labelPlacement="stacked"
-                  value={grau}
-                  onIonChange={(event) => onCanviarGrau(event.detail.value ?? TOTS_ELS_GRAUS)}
+                  value={examen}
+                  onIonChange={(event) => onCanviarExamen(event.detail.value ?? TOTS_ELS_EXAMENS)}
                 >
-                  <IonSelectOption value={TOTS_ELS_GRAUS}>Tots</IonSelectOption>
-                  {GRAUS.map((item) => (
-                    <IonSelectOption key={item.valor} value={item.valor}>
+                  <IonSelectOption value={TOTS_ELS_EXAMENS}>Tots</IonSelectOption>
+                  {cinturons.map((item) => (
+                    <IonSelectOption key={item.id} value={item.id}>
                       {item.nom}
                     </IonSelectOption>
                   ))}
@@ -169,36 +200,46 @@ export default function TecniquesPage({
               </IonItem>
             </IonList>
 
-            <IonText color="medium">
-              <p>
-                {tecniquesFiltrades.length} de {tecniques.length} tècniques
-              </p>
-              {modeRepas && <p>Toca una targeta per veure&apos;n la traducció.</p>}
-            </IonText>
+            {examenLlest && (
+              <IonText color="medium">
+                <p>
+                  {tecniquesFiltrades.length} de {tecniques.length} tècniques
+                </p>
+                {modeRepas && <p>Toca una targeta per veure&apos;n la traducció.</p>}
+              </IonText>
+            )}
             {filtresActius && (
               <IonButton expand="block" color="medium" fill="outline" onClick={treureFiltres}>
                 Treure filtres
               </IonButton>
             )}
 
-            {tecniquesFiltrades.length === 0 ? (
-              <IonText color="medium">
-                <p>No hi ha cap tècnica amb aquests filtres.</p>
-              </IonText>
-            ) : (
-              <IonList>
-                {tecniquesFiltrades.map((tecnica) => (
-                  <TecnicaItem
-                    key={tecnica.id}
-                    tecnica={tecnica}
-                    dominada={tecniquesDominades.includes(tecnica.id)}
-                    modeRepas={modeRepas}
-                    revelada={revelades.includes(tecnica.id)}
-                    onToggleRevelada={() => toggleRevelada(tecnica.id)}
-                  />
-                ))}
-              </IonList>
-            )}
+            <EstatCarrega
+              loading={loadingExamen}
+              error={errorExamen}
+              textCarregant="Carregant les tècniques de l'examen…"
+              onRetry={() => void loadExamen()}
+            />
+
+            {examenLlest &&
+              (tecniquesFiltrades.length === 0 ? (
+                <IonText color="medium">
+                  <p>No hi ha cap tècnica amb aquests filtres.</p>
+                </IonText>
+              ) : (
+                <IonList>
+                  {tecniquesFiltrades.map((tecnica) => (
+                    <TecnicaItem
+                      key={tecnica.id}
+                      tecnica={tecnica}
+                      dominada={tecniquesDominades.includes(tecnica.id)}
+                      modeRepas={modeRepas}
+                      revelada={revelades.includes(tecnica.id)}
+                      onToggleRevelada={() => toggleRevelada(tecnica.id)}
+                    />
+                  ))}
+                </IonList>
+              ))}
           </>
         )}
       </IonContent>

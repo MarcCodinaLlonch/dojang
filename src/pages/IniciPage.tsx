@@ -38,7 +38,7 @@ interface IniciPageProps {
   onCanviarCinturo: (id: number | null) => void;
   tecniquesDominades: number[];
   poomsaesDominades: number[];
-  onAplicarFiltres: (categoria: string, grau: number) => void;
+  onAplicarFiltres: (categoria: string, examen: number) => void; // examen = id del cinturó
 }
 
 export default function IniciPage({
@@ -189,7 +189,7 @@ export default function IniciPage({
                       button
                       detail
                       routerLink="/tecniques"
-                      onClick={() => onAplicarFiltres(categoria.id, detall.grau)}
+                      onClick={() => onAplicarFiltres(categoria.id, detall.id)}
                     >
                       <IonIcon aria-hidden="true" icon={iconaCategoria(categoria.id)} color="primary" slot="start" />
                       <IonLabel>

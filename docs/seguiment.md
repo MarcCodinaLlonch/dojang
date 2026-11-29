@@ -54,7 +54,7 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 | 28/11 | Icones de les tabs: `homeOutline`, `bodyOutline`, `footstepsOutline`, `languageOutline` | Aprovades per l'usuari |
 | 28/11 | Les pàgines porten `: React.JSX.Element` | L'ESLint de la plantilla ho exigeix |
 | 28/11 | Es manté l'`id` de categoria `bal-kisul` | No afecta el funcionament |
-| 28/11 | Filtre de grau acumulatiu ("2n Dan" = grau ≤ 2), amb l'etiqueta "Examen" | És el que entra a cada examen |
+| 28/11 | ~~Filtre de grau acumulatiu ("2n Dan" = grau ≤ 2)~~, amb l'etiqueta "Examen" (substituït el 29/11: va per la llista del cinturó) | És el que entra a cada examen |
 | 28/11 | Icones de categoria provisionals a `data/dojang.ts`, juntament amb `GRAUS`, `nomGrau()` i `textCorea()` | Un sol fitxer de constants i ajudes compartides |
 | 28/11 | Filtres de Tècniques amb `useState` a la pàgina fins a la Fase 6 | No avançar-se: es pujaran a `App.tsx` quan Inici els necessiti |
 | 28/11 | Desactivada la regla `react-hooks/set-state-in-effect` a `eslint.config.js` | Marca com a error el patró de càrrega de classe (`useCallback` + `useEffect`) |
@@ -66,23 +66,27 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 | 28/11 | `components/BotoDomino.tsx` compartit pel detall i per Poomsaes | Sense codi repetit |
 | 28/11 | "Compta fins a 10" amb `IonGrid` de 3 columnes | Es llegeix com una taula sense CSS propi |
 | 28/11 | El Mode repàs de Coreà afecta els números i el diccionari | Es pot repassar tot el que entra a l'examen |
-| 29/11 | Camp `grau` a cada cinturó de l'API (opció a) | Inici aplica el filtre "Examen" sense deduir-lo de l'id; servirà per als gups |
+| 29/11 | ~~Camp `grau` a cada cinturó de l'API (opció a)~~ (tret el mateix dia amb els gups) | Inici aplica el filtre "Examen" sense deduir-lo de l'id; servirà per als gups |
 | 29/11 | Només Categoria i Examen pugen a `App.tsx`; no es desen | Són els que aplica Inici; la resta és de la pàgina |
 | 29/11 | Inici també carrega `poomsaes.json` | El cinturó només porta els ids de les poomsaes i calen els noms |
 | 29/11 | Progrés com a "3 de 18 dominades" | "3/18" no s'entenia |
 | 29/11 | Sense botó enrere a les pàgines de tab | Patró habitual d'Android/Ionic; el botó enrere d'Android ja torna a Inici |
+| 29/11 | Gups a l'API (Groc → Vermell), amb les 9 tècniques del club (85–93) (A-b) | L'usuari vol el programa complet; pendent de revisar amb el professor |
+| 29/11 | El filtre Examen va per la llista `tecniques` del cinturó; fora el `grau` del cinturó (substitueix la decisió del filtre acumulatiu i la del camp `grau`) | Les tècniques del club no entren als Dans; progrés i filtre sempre quadren |
+| 29/11 | `grau` de la tècnica = primer cinturó on surt (1 Groc … 7 2n Dan) | Només per al text del detall |
+| 29/11 | Poomsaes dels gups: totes fins a la seva, sense obligatòria (B) | Com als Dans |
 
 ## Pendents
 - [x] Correu al professor: l'API pròpia és vàlida (confirmat a la sessió 2).
 - [ ] Revisió final de contingut (fase de disseny): coreà, traduccions i noms de `db.json` (l'usuari amb el seu professor) i icones de categoria. Mentrestant, l'agent omple les dades amb el criteri del Kukkiwon (p. ex. 앞굽이/뒷굽이 sense 서기).
-- [ ] Preguntar al professor de taekwondo el programa de gups.
-- [ ] Completar els vídeos a `../dojang-api/db.json` (el coreà i la traducció de les 84 tècniques ja estan omplerts, pendents de la revisió final).
-- [ ] Afegir els gups del club a `cinturons`.
+- [ ] Revisar amb el professor del club el programa de gups (afegit a l'API el 29/11 a partir del programa d'un altre gimnàs) i el coreà de les 9 tècniques del club (85–93, esborrany).
+- [ ] Completar els vídeos a `../dojang-api/db.json` (el coreà i la traducció de les 93 tècniques ja estan omplerts, pendents de la revisió final).
+- [x] Afegir els gups a `cinturons` (29/11).
 
 ## Registre de sessions
 <!-- Afegir a dalt de tot la sessió més recent -->
 ### Sessió 3 — 2026-11-29
-- Resum: **Fase 6 tancada** i validada per l'usuari al navegador i a l'emulador.
+- Resum: **Fase 6 tancada** i **gups afegits a l'API** (filtre Examen per cinturó), tot validat per l'usuari.
 - Pla aprovat: Fase 6, opció a. Tasques: camp `grau` als cinturons de l'API · filtres Categoria i Examen a `App.tsx` · cinturó objectiu a `localStorage` · `IniciPage` (desplegable, requisits, progrés per categoria que porta a Tècniques filtrat, poomsaes del cinturó) · docs.
 - Fet (Fase 6):
   - API: `grau` a 1r Dan (1) i 2n Dan (2) a `db.json` + `node generar.mjs` + README. Publicat per l'usuari.
@@ -94,10 +98,18 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
   - **Validat per l'usuari**: Inici → Maki → Tècniques filtrat, enrere d'Android → Inici, progrés en marcar "La domino", poomsae obligatòria, el cinturó es manté en tornar a obrir l'app.
 - Pendent:
   - Fase 7: la vibració de la prova 18, l'avís de connexió de la prova 7.
-  - Grau dels gups quan s'afegeixin a `cinturons` (ara `0` vol dir "Tots" al filtre Examen).
+  - ~~Grau dels gups~~ → resolt: el filtre Examen va per la llista del cinturó (veure a sota).
+- Pla aprovat: gups a l'API (A-b, B totes, C ok).
+- Fet (gups):
+  - API (script d'un sol ús, no queda al repo): 5 gups (ids 1–5) amb tècniques acumulades, poomsaes fins a la seva i, a `requisits`, combinació (la del Groc amb els noms), Kyorugui i trencament · 9 tècniques del club 85–93 (esborrany Kukkiwon) · `grau` recalculat (Groc 13 · Taronja 9 · Verd 16 · Blau 28 · Vermell 10 · 1r Dan 1 · 2n Dan 16) · fora el `grau` dels Dans · README. **Pendent que l'usuari ho publiqui.**
+  - `TecniquesPage`: Examen amb els cinturons de l'API i `fetchCinturo(examen)` (loading/error propis, `examenLlest`). `TOTS_ELS_GRAUS` → `TOTS_ELS_EXAMENS`.
+  - `App.tsx`: `filtreGrau` → `filtreExamen` · Inici hi passa l'id del cinturó · `GRAUS` amb 7 noms (privada, només per a `nomGrau`) · tipus actualitzats.
+  - Docs: `03-api.md`, `01-idea.md`, `05-ux.md`, `moduls/tecniques.md`, `moduls/inici.md`.
+  - Lint, `tsc` i build OK. API publicada per l'usuari.
+  - **Validat per l'usuari**: 7 cinturons a Inici, Groc → Bal Kisul → Tècniques filtrat (amb Ap Oligui), 1r Dan sense tècniques del club, "Bal Kisul · Taronja" al detall, canvi d'examen amb spinner.
 - Primera prova de l'usuari: (1) Maki sortia buit perquè l'API sense `grau` encara no estava publicada → publicada i resolt; (2) "x/y" no s'entenia → ara "3 de 18 dominades"; (3) sense botó enrere a les pàgines de tab (decisió a `05-ux.md`).
 - Problemes / notes:
-  - Si un cinturó no porta `grau`, Tècniques surt buida. Les dades de l'API s'han de publicar abans de provar l'app.
+  - Si l'API publicada no està al dia, l'app mostra dades velles: publicar `dojang-api` abans de provar.
 
 ### Sessió 2 — 2026-11-28
 - Resum: **Fases 3, 4 i 5 tancades** i validades per l'usuari al navegador i a l'emulador.

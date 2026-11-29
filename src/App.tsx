@@ -13,7 +13,7 @@ import { bodyOutline, footstepsOutline, homeOutline, languageOutline } from 'ion
 import { useEffect, useState } from 'react';
 import { Navigate, Route } from 'react-router-dom';
 
-import { TOTES, TOTS_ELS_GRAUS } from './data/dojang';
+import { TOTES, TOTS_ELS_EXAMENS } from './data/dojang';
 import CoreaPage from './pages/CoreaPage';
 import IniciPage from './pages/IniciPage';
 import PoomsaesPage from './pages/PoomsaesPage';
@@ -80,7 +80,7 @@ const App: React.FC = () => {
 
   // Filtres de Tècniques: viuen aquí perquè Inici els pugui aplicar abans d'obrir la pàgina
   const [filtreCategoria, setFiltreCategoria] = useState(TOTES);
-  const [filtreGrau, setFiltreGrau] = useState(TOTS_ELS_GRAUS);
+  const [filtreExamen, setFiltreExamen] = useState(TOTS_ELS_EXAMENS);
 
   useEffect(() => {
     desarIds(CLAU_TECNIQUES_DOMINADES, tecniquesDominades);
@@ -106,9 +106,9 @@ const App: React.FC = () => {
     setPoomsaesDominades((prev) => toggleId(prev, id));
   }
 
-  function aplicarFiltres(categoria: string, grau: number) {
+  function aplicarFiltres(categoria: string, examen: number) {
     setFiltreCategoria(categoria);
-    setFiltreGrau(grau);
+    setFiltreExamen(examen);
   }
 
   return (
@@ -134,9 +134,9 @@ const App: React.FC = () => {
                 <TecniquesPage
                   tecniquesDominades={tecniquesDominades}
                   categoria={filtreCategoria}
-                  grau={filtreGrau}
+                  examen={filtreExamen}
                   onCanviarCategoria={setFiltreCategoria}
-                  onCanviarGrau={setFiltreGrau}
+                  onCanviarExamen={setFiltreExamen}
                 />
               }
             />

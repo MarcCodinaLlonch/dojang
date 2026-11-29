@@ -39,14 +39,14 @@ export interface Tecnica {
   fonetica: string;
   traduccio: string;
   categoria: string;  // id de Categoria
-  grau: number;       // 1 = 1r Dan, 2 = 2n Dan (inclou les de 1r)
+  grau: number;       // primer cinturó on surt: 1 Groc … 5 Vermell, 6 1r Dan, 7 2n Dan
   video?: string;     // només al detall; pot ser buit
 }
 
 export interface Poomsae { id: number; nom: string; hangul: string; fonetica: string; significat: string; video: string; }
 
 export interface CinturoResum { id: number; nom: string; tipus: 'gup' | 'dan'; ordre: number; }
-export interface Cinturo extends CinturoResum { grau: number; /* filtre "Examen" de Tècniques */ poomsaes: number[]; tecniques: number[]; requisits: string; poomsaeObligatoria?: number; }
+export interface Cinturo extends CinturoResum { poomsaes: number[]; tecniques: number[] /* acumulades; filtre "Examen" */; requisits: string; poomsaeObligatoria?: number; }
 
 export interface Paraula { id: number; nom: string; hangul: string; fonetica: string; significat: string; tipus: string; }
 
