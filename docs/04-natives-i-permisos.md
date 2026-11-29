@@ -7,7 +7,7 @@
 | Haptics | `@capacitor/haptics` (ja ve a la plantilla) | Vibració curta en marcar "La domino" | Detall, Poomsaes |
 | Network | `@capacitor/network` (8.0.1, instal·lat a la Fase 7) | Avís sense connexió + enllaços de vídeo desactivats | Totes (avís), Detall i Poomsaes (enllaços) |
 
-Cap altre plugin. `@capacitor/app`, `keyboard` i `status-bar` venen amb la plantilla: si no es fan servir, l'agent ho comenta amb l'usuari abans de treure'ls.
+Cap altre plugin. De la plantilla (Fase 8, A-a): fora `@capacitor/status-bar` (no es feia servir). Es mantenen, sense codi propi perquè els fa servir Ionic: `@capacitor/app` (el botó enrere d'Android, per tornar del detall o de Tècniques a Inici) i `@capacitor/keyboard` (Ionic amaga la barra de tabs quan s'obre el teclat; sense el plugin quedava flotant al mig de la pantalla, provat a l'emulador). Cap dels dos afegeix permisos. Al registre d'Android surt `Keyboard.getResizeMode … UNIMPLEMENTED`: Ionic pregunta una opció que només existeix a iPhone i continua; no és cap error de l'app.
 Després d'instal·lar-ne un: `ionic build && npx cap sync android`.
 
 ## Com s'integren (estil de classe)
@@ -33,8 +33,14 @@ Regla: **exactament els necessaris**. Revisar `android/app/src/main/AndroidManif
 | `ACCESS_NETWORK_STATE` | Network (el posa el manifest del plugin; Android el fusiona en compilar) |
 | `VIBRATE` | Haptics (el posa el manifest del plugin; Android el fusiona en compilar) |
 | Càmera | **Cap** (decisió a, 29/11). Segons la documentació de la v8, el plugin només demana `CAMERA` si l'app el declara; si no, obre l'app de càmera del sistema, que ja té el seu permís. Sense galeria ni emmagatzematge (`saveToGallery` és `false`) |
+| `…DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | La llibreria `androidx` (l'afegeix sola a totes les apps). És intern de l'app i no surt a Ajustos |
 
 Prohibit: ubicació, micròfon, contactes, notificacions i qualsevol altre.
+
+### Revisió final (Fase 8, emulador amb Android 17)
+- Manifest final (fusionat en compilar): `INTERNET`, `ACCESS_NETWORK_STATE`, `VIBRATE` i el permís intern d'`androidx`. Cap de càmera, galeria, emmagatzematge ni ubicació.
+- Ajustos → Apps → Dojang → Permisos: "No permissions allowed" i "No permissions denied" (l'usuari no ha d'acceptar ni denegar res).
+- Hi surt **"Nearby devices"** a "Allowed to keep app working": és `ACCESS_LOCAL_NETWORK`, que **no és al nostre manifest**. Android 17 el concedeix sol, per compatibilitat, a les apps amb `INTERNET` fetes per a versions anteriors (la nostra té `targetSdk` 36). En un mòbil amb Android 16 o anterior no surt.
 
 ## Casos d'error
 | Plugin | Cas | Comportament |

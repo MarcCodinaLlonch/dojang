@@ -15,6 +15,7 @@
 - `useState`: `cinturons`, `categories`, `tecniques`, `poomsaes`, `loading`, `error`, `detall` (el cinturó triat), `loadingDetall`, `errorDetall`.
 - Props (d'`App.tsx`): `cinturo` + `onCanviarCinturo`, `tecniquesDominades`, `poomsaesDominades`, `onAplicarFiltres(categoria, examen)` (examen = id del cinturó).
 - `useEffect`: `loadDades` en obrir · `loadDetall` cada cop que canvia `cinturo`.
+- `reintentar()`: el "Torna-ho a provar" principal repeteix les dues càrregues (Fase 8: sense connexió fallen totes dues i abans calia prémer el botó dos cops).
 - `useMemo`: `progres` (per categoria, amb les `tecniques` del cinturó i les dominades).
 
 ## Estats de la UI

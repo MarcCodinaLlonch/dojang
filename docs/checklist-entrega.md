@@ -7,20 +7,20 @@
 - [ ] Loading i errors gestionats i visibles.
 - [ ] Es pot interactuar amb les dades (cerca/filtre/detall/…).
 - [ ] Mínim 2 natives integrades (objectiu: 3).
-- [ ] Permisos provats al dispositiu o emulador (acceptar i denegar).
+- [x] Permisos provats al dispositiu o emulador (acceptar i denegar). L'app no en demana cap; denegar el de l'app Càmera del sistema provat (8b).
 - [ ] L'app funciona a Android.
 - [ ] APK instal·lable generada.
 - [ ] Codi pujat a GitHub.
 - [ ] `node_modules` NO és al repo.
 - [ ] README explica API, plugins, execució i compilació.
 - [ ] L'APK correspon a l'última versió del codi.
-- [ ] Última prova completa feta.
+- [ ] Última prova completa feta. (Feta a l'emulador a la Fase 8; s'ha de repetir amb l'APK final de la Fase 9.)
 
 ## Notes del professor
 - [ ] No hi ha res fet que no s'hagi vist a classe (o està aprovat i justificat).
 - [ ] Arquitectura = la de classe.
-- [ ] Només els permisos necessaris a `AndroidManifest.xml`.
-- [ ] Proves sense internet i amb permisos denegats superades.
+- [x] Només els permisos necessaris a `AndroidManifest.xml` (revisat el manifest final a la Fase 8, veure `04`).
+- [x] Proves sense internet i amb permisos denegats superades (proves 5, 6, 7, 8b, 19, 23 i 24).
 - [ ] Peticions a l'API limitades al que es mostra.
 - [ ] Codi tabulat, comentaris estratègics, sense codi mort ni `console.log`.
 - [ ] CSS ordenat i **sense estils no utilitzats**; fitxers del template eliminats.

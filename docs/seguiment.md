@@ -4,9 +4,9 @@
 > Regla: cap fase es comença sense que el seu pla estigui escrit aquí i aprovat per l'usuari.
 
 ## Estat actual
-- Fase: **8 — Errors i permisos** (Fases 0–7 tancades el 29/11, per davant del calendari)
+- Fase: **9 — Neteja i entrega** (Fases 0–8 tancades el 29/11, per davant del calendari)
 - Última sessió: 3 (29/11)
-- Proper pas: proposar el pla de la Fase 8 (repassar tot `07-errors-i-proves.md` al dispositiu i revisar l'`AndroidManifest.xml` final) i esperar l'aprovació.
+- Proper pas: proposar el pla de la Fase 9 (CSS sense sobrants, comentaris, `lint:fix`, README amb captures, APK a `apk/`, checklist, mail) i esperar l'aprovació.
 
 ## Fases
 | # | Fase | Objectiu | Validació | Estat |
@@ -19,7 +19,7 @@
 | 5 | Poomsaes i Coreà | Les dues pàgines amb loading/error i Mode repàs a Coreà | Provat online i offline | ☑ |
 | 6 | Inici | Desplegable de cinturó + requisits + progrés + navegació a Tècniques filtrat | Flux principal complet | ☑ |
 | 7 | Natives | Network → provar al mòbil → Haptics → provar → Càmera + fotos → provar | Cada plugin provat al dispositiu | ☑ |
-| 8 | Errors i permisos | Tot `docs/07-errors-i-proves.md`, AndroidManifest | Totes les proves OK | ☐ |
+| 8 | Errors i permisos | Tot `docs/07-errors-i-proves.md`, AndroidManifest | Totes les proves OK | ☑ |
 | 9 | Neteja i entrega | CSS sense sobrants, comentaris, `lint:fix`, README amb captures, APK a `apk/`, checklist, mail | `checklist-entrega.md` al 100% | ☐ |
 
 En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json` (hangul, fonètica, traducció, vídeos, gups) → `node generar.mjs` → push.
@@ -86,7 +86,7 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 ## Registre de sessions
 <!-- Afegir a dalt de tot la sessió més recent -->
 ### Sessió 3 — 2026-11-29
-- Resum: **Fases 6 i 7 tancades** i **gups afegits a l'API** (filtre Examen per cinturó), tot validat per l'usuari a l'emulador.
+- Resum: **Fases 6, 7 i 8 tancades** i **gups afegits a l'API** (filtre Examen per cinturó), tot validat per l'usuari a l'emulador.
 - Pla aprovat: Fase 6, opció a. Tasques: camp `grau` als cinturons de l'API · filtres Categoria i Examen a `App.tsx` · cinturó objectiu a `localStorage` · `IniciPage` (desplegable, requisits, progrés per categoria que porta a Tècniques filtrat, poomsaes del cinturó) · docs.
 - Fet (Fase 6):
   - API: `grau` a 1r Dan (1) i 2n Dan (2) a `db.json` + `node generar.mjs` + README. Publicat per l'usuari.
@@ -126,9 +126,20 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
   - Docs: `04`, `07`, `checklist-entrega.md`, `moduls/natives.md`, `persistencia.md`, `tecnica-detall.md`.
   - Lint, `tsc`, build i sync OK; manifest només amb `INTERNET`.
   - **Validat per l'usuari a l'emulador**: fer, mantenir en reobrir, canviar i esborrar la foto · cancel·lar sense error (prova 9) · cap finestra de permís · sense espai (prova 21: l'agent va omplir el `localStorage` per la connexió de depuració de la WebView i el va tornar a deixar com estava).
+- Pla aprovat: Fase 8 (A-a plugins de la plantilla, B ok esborrar les dades de l'app, C ok proves noves 8b, 23 i 24).
+- Fet (Fase 8):
+  - Plugins: fora `@capacitor/status-bar`. `@capacitor/keyboard` es va treure i es va tornar a posar (8.0.6): sense ell, la barra de tabs quedava flotant sobre el teclat. Es manté `@capacitor/app` (botó enrere d'Android). Justificat a `04`.
+  - Permisos revisats: manifest final amb `INTERNET`, `ACCESS_NETWORK_STATE`, `VIBRATE` i el permís intern d'`androidx`. A Ajustos: "No permissions allowed / denied"; "Nearby devices" (`ACCESS_LOCAL_NETWORK`) el posa Android 17 sol. Tot explicat a `04`.
+  - Proves noves a `07`: 8b, 23 i 24. Fetes totes les de `07` (8 i 10 no hi apliquen).
+  - Bug arreglat: a Inici, sense connexió, calia prémer "Torna-ho a provar" dos cops → `reintentar()` a `IniciPage` repeteix les dues càrregues.
+  - L'agent ha fet part de les proves des de la terminal (`adb`: captures, mode avió, esborrar dades, girar i pantalla petita, permisos de la Càmera del sistema) i ho ha deixat tot com estava.
+  - Repàs final amb el build definitiu: proves 5, 7, 9, 11, 14, 18 i 19 OK.
+  - Docs: `04`, `07` (proves, registre de bugs i com simular-ho), `checklist-entrega.md`, `moduls/inici.md`, `seguiment.md`.
 - Primera prova de l'usuari: (1) Maki sortia buit perquè l'API sense `grau` encara no estava publicada → publicada i resolt; (2) "x/y" no s'entenia → ara "3 de 18 dominades"; (3) sense botó enrere a les pàgines de tab (decisió a `05-ux.md`).
 - Problemes / notes:
   - Si l'API publicada no està al dia, l'app mostra dades velles: publicar `dojang-api` abans de provar.
+  - `gradlew` des de la terminal no compila: el Java d'Android Studio (v25) és massa nou per al Gradle del projecte. No s'ha tocat la configuració: s'instal·la amb Run ▶ d'Android Studio.
+  - Emulador: escriure amb el teclat de l'ordinador plega Gboard en una bombolla (no és de l'app; veure `07`). S'ha posat `show_ime_with_hard_keyboard=1` a l'emulador.
 
 ### Sessió 2 — 2026-11-28
 - Resum: **Fases 3, 4 i 5 tancades** i validades per l'usuari al navegador i a l'emulador.

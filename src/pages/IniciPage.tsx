@@ -124,6 +124,12 @@ export default function IniciPage({
 
   const poomsaesCinturo = detall ? poomsaes.filter((poomsae) => detall.poomsaes.includes(poomsae.id)) : [];
 
+  // Sense connexió fallen les dues càrregues: un sol "Torna-ho a provar" les repeteix totes dues
+  function reintentar() {
+    void loadDades();
+    void loadDetall();
+  }
+
   return (
     <IonPage>
       <IonHeader>
@@ -133,7 +139,7 @@ export default function IniciPage({
         <AvisConnexio online={online} />
       </IonHeader>
       <IonContent className="ion-padding">
-        <EstatCarrega loading={loading} error={error} textCarregant="Carregant…" onRetry={() => void loadDades()} />
+        <EstatCarrega loading={loading} error={error} textCarregant="Carregant…" onRetry={reintentar} />
 
         {!loading && !error && (
           <>
