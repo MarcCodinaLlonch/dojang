@@ -1,3 +1,4 @@
+import { Network } from '@capacitor/network';
 import {
   IonApp,
   IonIcon,
@@ -37,6 +38,24 @@ setupIonicReact();
 const CLAU_TECNIQUES_DOMINADES = 'dojang-tecniques-dominades';
 const CLAU_POOMSAES_DOMINADES = 'dojang-poomsaes-dominades';
 const CLAU_CINTURO = 'dojang-cinturo';
+const CLAU_FOTOS = 'dojang-fotos';
+
+// Fotos per id de tècnica (imatges en base64, "data:image/..."). Si estan malmeses, cap
+type Fotos = Record<number, string>;
+
+function llegirFotos(): Fotos {
+  try {
+    const fotos: unknown = JSON.parse(localStorage.getItem(CLAU_FOTOS) ?? '{}');
+    if (typeof fotos !== 'object' || fotos === null || Array.isArray(fotos)) return {};
+    return Object.fromEntries(
+      Object.entries(fotos).filter(
+        ([id, foto]) => Number.isInteger(Number(id)) && typeof foto === 'string' && foto.startsWith('data:image'),
+      ),
+    );
+  } catch {
+    return {};
+  }
+}
 
 // Llegeix una llista d'ids desada; si les dades estan malmeses, comença de zero
 function llegirIds(clau: string): number[] {
@@ -77,10 +96,32 @@ const App: React.FC = () => {
   const [tecniquesDominades, setTecniquesDominades] = useState(() => llegirIds(CLAU_TECNIQUES_DOMINADES));
   const [poomsaesDominades, setPoomsaesDominades] = useState(() => llegirIds(CLAU_POOMSAES_DOMINADES));
   const [cinturo, setCinturo] = useState(llegirCinturo);
+  const [fotos, setFotos] = useState(llegirFotos);
 
   // Filtres de Tècniques: viuen aquí perquè Inici els pugui aplicar abans d'obrir la pàgina
   const [filtreCategoria, setFiltreCategoria] = useState(TOTES);
   const [filtreExamen, setFiltreExamen] = useState(TOTS_ELS_EXAMENS);
+
+  // Connexió (plugin Network): true d'entrada perquè no surti l'avís abans de saber-ho
+  const [online, setOnline] = useState(true);
+
+  useEffect(() => {
+    async function llegirConnexio() {
+      try {
+        const estat = await Network.getStatus();
+        setOnline(estat.connected);
+      } catch {
+        // Si el plugin falla no es mostra l'avís: cada càrrega ja ensenya el seu error
+      }
+    }
+    void llegirConnexio();
+
+    const listener = Network.addListener('networkStatusChange', (estat) => setOnline(estat.connected));
+    // Neteja: es treu el listener en desmuntar (addListener retorna una promesa)
+    return () => {
+      void listener.then((handle) => handle.remove());
+    };
+  }, []);
 
   useEffect(() => {
     desarIds(CLAU_TECNIQUES_DOMINADES, tecniquesDominades);
@@ -106,6 +147,21 @@ const App: React.FC = () => {
     setPoomsaesDominades((prev) => toggleId(prev, id));
   }
 
+  // Desa (o esborra, amb null) la foto d'una tècnica. Es desa aquí mateix i no amb un useEffect
+  // perquè el detall ha de saber si ha fallat per falta d'espai: llavors retorna false i no canvia res
+  function canviarFoto(id: number, foto: string | null): boolean {
+    const noves = { ...fotos };
+    if (foto) noves[id] = foto;
+    else delete noves[id];
+    try {
+      localStorage.setItem(CLAU_FOTOS, JSON.stringify(noves));
+    } catch {
+      return false;
+    }
+    setFotos(noves);
+    return true;
+  }
+
   function aplicarFiltres(categoria: string, examen: number) {
     setFiltreCategoria(categoria);
     setFiltreExamen(examen);
@@ -125,6 +181,7 @@ const App: React.FC = () => {
                   tecniquesDominades={tecniquesDominades}
                   poomsaesDominades={poomsaesDominades}
                   onAplicarFiltres={aplicarFiltres}
+                  online={online}
                 />
               }
             />
@@ -132,6 +189,7 @@ const App: React.FC = () => {
               path="/tecniques"
               element={
                 <TecniquesPage
+                  online={online}
                   tecniquesDominades={tecniquesDominades}
                   categoria={filtreCategoria}
                   examen={filtreExamen}
@@ -143,14 +201,26 @@ const App: React.FC = () => {
             <Route
               path="/tecniques/:id"
               element={
-                <TecnicaDetallPage tecniquesDominades={tecniquesDominades} onToggleDominada={toggleTecnicaDominada} />
+                <TecnicaDetallPage
+                  online={online}
+                  tecniquesDominades={tecniquesDominades}
+                  onToggleDominada={toggleTecnicaDominada}
+                  fotos={fotos}
+                  onCanviarFoto={canviarFoto}
+                />
               }
             />
             <Route
               path="/poomsaes"
-              element={<PoomsaesPage poomsaesDominades={poomsaesDominades} onToggleDominada={togglePoomsaeDominada} />}
+              element={
+                <PoomsaesPage
+                  online={online}
+                  poomsaesDominades={poomsaesDominades}
+                  onToggleDominada={togglePoomsaeDominada}
+                />
+              }
             />
-            <Route path="/corea" element={<CoreaPage />} />
+            <Route path="/corea" element={<CoreaPage online={online} />} />
             <Route path="/" element={<Navigate to="/inici" replace />} />
           </IonRouterOutlet>
           <IonTabBar slot="bottom">

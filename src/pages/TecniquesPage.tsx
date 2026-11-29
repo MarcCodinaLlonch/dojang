@@ -15,6 +15,7 @@ import {
 } from '@ionic/react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
+import AvisConnexio from '../components/AvisConnexio';
 import EstatCarrega from '../components/EstatCarrega';
 import TecnicaItem from '../components/TecnicaItem';
 import { TOTES, TOTS_ELS_EXAMENS } from '../data/dojang';
@@ -22,6 +23,7 @@ import { fetchCategories, fetchCinturo, fetchCinturons, fetchTecniques } from '.
 import type { Categoria, Cinturo, CinturoResum, Tecnica } from '../types/dojang';
 
 interface TecniquesPageProps {
+  online: boolean;
   tecniquesDominades: number[];
   // Categoria i examen (id del cinturó) venen d'App.tsx perquè Inici els pot aplicar
   categoria: string;
@@ -31,6 +33,7 @@ interface TecniquesPageProps {
 }
 
 export default function TecniquesPage({
+  online,
   tecniquesDominades,
   categoria,
   examen,
@@ -138,6 +141,7 @@ export default function TecniquesPage({
         <IonToolbar color="primary">
           <IonTitle>Tècniques</IonTitle>
         </IonToolbar>
+        <AvisConnexio online={online} />
       </IonHeader>
       <IonContent className="ion-padding">
         <EstatCarrega

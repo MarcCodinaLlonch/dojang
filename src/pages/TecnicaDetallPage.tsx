@@ -17,20 +17,29 @@ import {
 import { useCallback, useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 
+import AvisConnexio from '../components/AvisConnexio';
 import BotoDomino from '../components/BotoDomino';
+import BotoVideo from '../components/BotoVideo';
 import EstatCarrega from '../components/EstatCarrega';
+import FotoTecnica from '../components/FotoTecnica';
 import { nomGrau, textCorea } from '../data/dojang';
 import { fetchCategories, fetchTecnica } from '../services/dojangService';
 import type { Categoria, Tecnica } from '../types/dojang';
 
 interface TecnicaDetallPageProps {
+  online: boolean;
   tecniquesDominades: number[];
   onToggleDominada: (id: number) => void;
+  fotos: Record<number, string>;
+  onCanviarFoto: (id: number, foto: string | null) => boolean;
 }
 
 export default function TecnicaDetallPage({
+  online,
   tecniquesDominades,
   onToggleDominada,
+  fotos,
+  onCanviarFoto,
 }: TecnicaDetallPageProps): React.JSX.Element {
   const { id } = useParams();
   const tecnicaId = Number(id);
@@ -81,6 +90,7 @@ export default function TecnicaDetallPage({
           </IonButtons>
           <IonTitle>{tecnica?.nom ?? 'Tècnica'}</IonTitle>
         </IonToolbar>
+        <AvisConnexio online={online} />
       </IonHeader>
       <IonContent className="ion-padding">
         <EstatCarrega
@@ -112,7 +122,13 @@ export default function TecnicaDetallPage({
           </IonCard>
         )}
 
-        {!loading && !error && tecnica && <BotoDomino dominada={dominada} onClick={toggleDominada} />}
+        {!loading && !error && tecnica && (
+          <>
+            <BotoDomino dominada={dominada} onClick={toggleDominada} />
+            <BotoVideo video={tecnica.video} online={online} />
+            <FotoTecnica foto={fotos[tecnicaId]} onCanviarFoto={(foto) => onCanviarFoto(tecnicaId, foto)} />
+          </>
+        )}
 
         <IonToast
           isOpen={missatgeToast !== ''}

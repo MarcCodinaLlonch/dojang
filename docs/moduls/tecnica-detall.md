@@ -24,4 +24,4 @@
 
 ## Decisions i notes
 - Fase 4 · `IonToast` (component d'Ionic, no vist a classe) aprovat per l'usuari per a la confirmació.
-- Fase 7: foto (Càmera), vibració (Haptics) i botó de vídeo (només si `video` no és buit; desactivat sense connexió).
+- Fase 7 · Botó "Veure el vídeo" (`BotoVideo`) sota "La domino": només surt si `video` no és buit; sense connexió, desactivat amb "Necessites connexió per veure el vídeo.". S'obre fora de l'app (`target="_blank"`). Avís de connexió (`AvisConnexio`) sota el títol. Vibració en marcar "La domino" (dins `BotoDomino`). Targeta "La meva foto" (`FotoTecnica`) sota el botó de vídeo (veure `natives.md`).

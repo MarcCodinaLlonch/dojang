@@ -39,5 +39,5 @@
 ## Mail d'entrega
 - [ ] URL del repositori GitHub
 - [ ] APK (adjunt o enllaç)
-- [ ] Observacions per provar l'app
+- [ ] Observacions per provar l'app (dir-hi que la càmera no demana permís, perquè fa servir l'app de càmera del sistema, i que per això les proves de denegar-lo no hi apliquen)
 - [ ] Referència a `docs/*.md`

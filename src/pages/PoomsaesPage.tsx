@@ -15,18 +15,25 @@ import {
 import { checkmarkCircle } from 'ionicons/icons';
 import { useCallback, useEffect, useState } from 'react';
 
+import AvisConnexio from '../components/AvisConnexio';
 import BotoDomino from '../components/BotoDomino';
+import BotoVideo from '../components/BotoVideo';
 import EstatCarrega from '../components/EstatCarrega';
 import { textCorea } from '../data/dojang';
 import { fetchPoomsaes } from '../services/dojangService';
 import type { Poomsae } from '../types/dojang';
 
 interface PoomsaesPageProps {
+  online: boolean;
   poomsaesDominades: number[];
   onToggleDominada: (id: number) => void;
 }
 
-export default function PoomsaesPage({ poomsaesDominades, onToggleDominada }: PoomsaesPageProps): React.JSX.Element {
+export default function PoomsaesPage({
+  online,
+  poomsaesDominades,
+  onToggleDominada,
+}: PoomsaesPageProps): React.JSX.Element {
   const [poomsaes, setPoomsaes] = useState<Poomsae[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -60,6 +67,7 @@ export default function PoomsaesPage({ poomsaesDominades, onToggleDominada }: Po
         <IonToolbar color="primary">
           <IonTitle>Poomsaes</IonTitle>
         </IonToolbar>
+        <AvisConnexio online={online} />
       </IonHeader>
       <IonContent className="ion-padding">
         <EstatCarrega
@@ -86,6 +94,7 @@ export default function PoomsaesPage({ poomsaesDominades, onToggleDominada }: Po
                 <IonCardContent>
                   {poomsae.significat && <p>{poomsae.significat}</p>}
                   <BotoDomino dominada={dominada} onClick={() => toggleDominada(poomsae.id)} />
+                  <BotoVideo video={poomsae.video} online={online} />
                 </IonCardContent>
               </IonCard>
             );

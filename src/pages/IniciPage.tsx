@@ -22,6 +22,7 @@ import {
 import { checkmarkCircle } from 'ionicons/icons';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
+import AvisConnexio from '../components/AvisConnexio';
 import EstatCarrega from '../components/EstatCarrega';
 import { iconaCategoria } from '../data/dojang';
 import {
@@ -39,6 +40,7 @@ interface IniciPageProps {
   tecniquesDominades: number[];
   poomsaesDominades: number[];
   onAplicarFiltres: (categoria: string, examen: number) => void; // examen = id del cinturó
+  online: boolean;
 }
 
 export default function IniciPage({
@@ -47,6 +49,7 @@ export default function IniciPage({
   tecniquesDominades,
   poomsaesDominades,
   onAplicarFiltres,
+  online,
 }: IniciPageProps): React.JSX.Element {
   const [cinturons, setCinturons] = useState<CinturoResum[]>([]);
   const [categories, setCategories] = useState<Categoria[]>([]);
@@ -127,6 +130,7 @@ export default function IniciPage({
         <IonToolbar color="primary">
           <IonTitle>Inici</IonTitle>
         </IonToolbar>
+        <AvisConnexio online={online} />
       </IonHeader>
       <IonContent className="ion-padding">
         <EstatCarrega loading={loading} error={error} textCarregant="Carregant…" onRetry={() => void loadDades()} />

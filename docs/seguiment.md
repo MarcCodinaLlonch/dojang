@@ -4,9 +4,9 @@
 > Regla: cap fase es comença sense que el seu pla estigui escrit aquí i aprovat per l'usuari.
 
 ## Estat actual
-- Fase: **7 — Natives** (Fases 0–6 tancades; la 6 el 29/11, per davant del calendari)
+- Fase: **8 — Errors i permisos** (Fases 0–7 tancades el 29/11, per davant del calendari)
 - Última sessió: 3 (29/11)
-- Proper pas: proposar el pla de la Fase 7 (Network → provar al mòbil → Haptics → provar → Càmera + fotos → provar) i esperar l'aprovació.
+- Proper pas: proposar el pla de la Fase 8 (repassar tot `07-errors-i-proves.md` al dispositiu i revisar l'`AndroidManifest.xml` final) i esperar l'aprovació.
 
 ## Fases
 | # | Fase | Objectiu | Validació | Estat |
@@ -18,7 +18,7 @@
 | 4 | Persistència i estudi | "La domino" a `localStorage` + filtre "Només les que no domino" + Mode repàs | Tancar i reobrir conserva l'estat | ☑ |
 | 5 | Poomsaes i Coreà | Les dues pàgines amb loading/error i Mode repàs a Coreà | Provat online i offline | ☑ |
 | 6 | Inici | Desplegable de cinturó + requisits + progrés + navegació a Tècniques filtrat | Flux principal complet | ☑ |
-| 7 | Natives | Network → provar al mòbil → Haptics → provar → Càmera + fotos → provar | Cada plugin provat al dispositiu | ☐ |
+| 7 | Natives | Network → provar al mòbil → Haptics → provar → Càmera + fotos → provar | Cada plugin provat al dispositiu | ☑ |
 | 8 | Errors i permisos | Tot `docs/07-errors-i-proves.md`, AndroidManifest | Totes les proves OK | ☐ |
 | 9 | Neteja i entrega | CSS sense sobrants, comentaris, `lint:fix`, README amb captures, APK a `apk/`, checklist, mail | `checklist-entrega.md` al 100% | ☐ |
 
@@ -80,13 +80,13 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 - [x] Correu al professor: l'API pròpia és vàlida (confirmat a la sessió 2).
 - [ ] Revisió final de contingut (fase de disseny): coreà, traduccions i noms de `db.json` (l'usuari amb el seu professor) i icones de categoria. Mentrestant, l'agent omple les dades amb el criteri del Kukkiwon (p. ex. 앞굽이/뒷굽이 sense 서기).
 - [ ] Revisar amb el professor del club el programa de gups (afegit a l'API el 29/11 a partir del programa d'un altre gimnàs) i el coreà de les 9 tècniques del club (85–93, esborrany).
-- [ ] Completar els vídeos a `../dojang-api/db.json` (el coreà i la traducció de les 93 tècniques ja estan omplerts, pendents de la revisió final).
+- [ ] Completar els vídeos de les tècniques a `../dojang-api/db.json` (les 9 poomsaes ja en tenen, del canal oficial del Kukkiwon, des del 29/11; el coreà i la traducció de les 93 tècniques ja estan omplerts, pendents de la revisió final).
 - [x] Afegir els gups a `cinturons` (29/11).
 
 ## Registre de sessions
 <!-- Afegir a dalt de tot la sessió més recent -->
 ### Sessió 3 — 2026-11-29
-- Resum: **Fase 6 tancada** i **gups afegits a l'API** (filtre Examen per cinturó), tot validat per l'usuari.
+- Resum: **Fases 6 i 7 tancades** i **gups afegits a l'API** (filtre Examen per cinturó), tot validat per l'usuari a l'emulador.
 - Pla aprovat: Fase 6, opció a. Tasques: camp `grau` als cinturons de l'API · filtres Categoria i Examen a `App.tsx` · cinturó objectiu a `localStorage` · `IniciPage` (desplegable, requisits, progrés per categoria que porta a Tècniques filtrat, poomsaes del cinturó) · docs.
 - Fet (Fase 6):
   - API: `grau` a 1r Dan (1) i 2n Dan (2) a `db.json` + `node generar.mjs` + README. Publicat per l'usuari.
@@ -97,7 +97,7 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
   - Lint, `tsc` i build OK.
   - **Validat per l'usuari**: Inici → Maki → Tècniques filtrat, enrere d'Android → Inici, progrés en marcar "La domino", poomsae obligatòria, el cinturó es manté en tornar a obrir l'app.
 - Pendent:
-  - Fase 7: la vibració de la prova 18, l'avís de connexió de la prova 7.
+  - ~~Fase 7: la vibració de la prova 18, l'avís de connexió de la prova 7~~ → fet a la Fase 7.
   - ~~Grau dels gups~~ → resolt: el filtre Examen va per la llista del cinturó (veure a sota).
 - Pla aprovat: gups a l'API (A-b, B totes, C ok).
 - Fet (gups):
@@ -107,6 +107,25 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
   - Docs: `03-api.md`, `01-idea.md`, `05-ux.md`, `moduls/tecniques.md`, `moduls/inici.md`.
   - Lint, `tsc` i build OK. API publicada per l'usuari.
   - **Validat per l'usuari**: 7 cinturons a Inici, Groc → Bal Kisul → Tècniques filtrat (amb Ap Oligui), 1r Dan sense tècniques del club, "Bal Kisul · Taronja" al detall, canvi d'examen amb spinner.
+- Pla aprovat: Fase 7 (A-a avís com a franja, B-a vídeos per provar, C ok càmera; després, càmera sense permís: a). Tres blocs amb validació entre cada un: Network → Haptics → Càmera.
+- Fet (Fase 7, Bloc 1 · Network):
+  - `@capacitor/network` 8.0.1 instal·lat (versió exacta, com els altres plugins) + `cap sync android`. `ACCESS_NETWORK_STATE` ve del manifest del plugin.
+  - `App.tsx`: `online` amb `getStatus()` + listener amb neteja → props a les 5 pàgines.
+  - Nous: `components/AvisConnexio.tsx` (franja sota el títol) i `components/BotoVideo.tsx` (detall i Poomsaes).
+  - Docs: `moduls/natives.md` (nou), `04`, `tecnica-detall.md`, `poomsaes.md`.
+  - Vídeos de les 9 poomsaes a l'API (enllaços de l'usuari, comprovats: canal oficial del Kukkiwon; sense `&list=`). Publicat per l'usuari.
+  - **Validat per l'usuari a l'emulador**: proves 5, 7 i 19. Decisió: el vídeo s'obre a YouTube i es torna amb el botó enrere d'Android (`05-ux.md`).
+- Fet (Fase 7, Bloc 2 · Haptics):
+  - `BotoDomino`: `vibrar()` (`ImpactStyle.Light`, `try/catch`) només en marcar. `VIBRATE` ve del manifest del plugin (no cal tocar `AndroidManifest.xml`).
+  - Docs: `moduls/natives.md`, `04`, `tecnica-detall.md`, `poomsaes.md`.
+  - Lint, `tsc`, build i sync OK. **Validat a l'emulador** (prova 18): una vibració en marcar Moa Sogui i una en marcar una poomsae; cap en desmarcar (registre de `dumpsys vibrator_manager`).
+- Fet (Fase 7, Bloc 3 · Càmera):
+  - `@capacitor/camera` 8.2.7 (versió exacta). Comprovat a la documentació i al codi del plugin: sense `CAMERA` declarat no demana permís → decisió **a**: cap permís de càmera (proves 8 i 10 → no aplica; s'explicarà a les observacions).
+  - `App.tsx`: `fotos` (clau `dojang-fotos`, `llegirFotos()`) i `canviarFoto()` que desa al moment i retorna `false` si no hi ha espai.
+  - Nou `components/FotoTecnica.tsx`: `takePhoto` (qualitat 50, 800×800) → base64 · fer/canviar/esborrar · cancel·lar sense error · missatges d'espai i d'error.
+  - Docs: `04`, `07`, `checklist-entrega.md`, `moduls/natives.md`, `persistencia.md`, `tecnica-detall.md`.
+  - Lint, `tsc`, build i sync OK; manifest només amb `INTERNET`.
+  - **Validat per l'usuari a l'emulador**: fer, mantenir en reobrir, canviar i esborrar la foto · cancel·lar sense error (prova 9) · cap finestra de permís · sense espai (prova 21: l'agent va omplir el `localStorage` per la connexió de depuració de la WebView i el va tornar a deixar com estava).
 - Primera prova de l'usuari: (1) Maki sortia buit perquè l'API sense `grau` encara no estava publicada → publicada i resolt; (2) "x/y" no s'entenia → ara "3 de 18 dominades"; (3) sense botó enrere a les pàgines de tab (decisió a `05-ux.md`).
 - Problemes / notes:
   - Si l'API publicada no està al dia, l'app mostra dades velles: publicar `dojang-api` abans de provar.

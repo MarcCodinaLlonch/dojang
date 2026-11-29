@@ -21,12 +21,17 @@ import {
 } from '@ionic/react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
+import AvisConnexio from '../components/AvisConnexio';
 import EstatCarrega from '../components/EstatCarrega';
 import { GRUPS_VOCABULARI, textCorea } from '../data/dojang';
 import { fetchNombres, fetchVocabulari } from '../services/dojangService';
 import type { Nombre, Paraula } from '../types/dojang';
 
-export default function CoreaPage(): React.JSX.Element {
+interface CoreaPageProps {
+  online: boolean;
+}
+
+export default function CoreaPage({ online }: CoreaPageProps): React.JSX.Element {
   const [nombres, setNombres] = useState<Nombre[]>([]);
   const [vocabulari, setVocabulari] = useState<Paraula[]>([]);
   const [loading, setLoading] = useState(true);
@@ -84,6 +89,7 @@ export default function CoreaPage(): React.JSX.Element {
         <IonToolbar color="primary">
           <IonTitle>Coreà</IonTitle>
         </IonToolbar>
+        <AvisConnexio online={online} />
       </IonHeader>
       <IonContent className="ion-padding">
         <EstatCarrega

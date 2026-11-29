@@ -21,4 +21,4 @@
 - Camps buits: no surten (p. ex. sense hangul, no hi ha subtítol).
 
 ## Decisions i notes
-- Fase 7: vibració en marcar i botó de vídeo (només si `video` no és buit; desactivat sense connexió).
+- Fase 7 · Botó "Veure el vídeo" (`BotoVideo`) a cada targeta, amb les mateixes regles que al detall · avís de connexió sota el títol. Vibració en marcar "La domino" (dins `BotoDomino`).

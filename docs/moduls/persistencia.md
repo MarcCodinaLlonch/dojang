@@ -21,4 +21,4 @@ Guarda quines tècniques i quines poomsaes domina l'usuari i ho manté encara qu
 - Patró de TaskFlow (estat a `App.tsx` + props + `localStorage`).
 - Es desen ids i no tècniques senceres: les dades sempre venen de l'API.
 - Fase 6 · Cinturó objectiu: clau `dojang-cinturo` → un id (`101`) o `null`. `llegirCinturo()` (si no és un número → `null`) + `useEffect` que desa dins `try/catch`. Props `cinturo` + `onCanviarCinturo` → `IniciPage` (veure `inici.md`).
-- Fase 7: fotos.
+- Fase 7 · Fotos: clau `dojang-fotos` → `{ "52": "data:image/jpeg;base64,…" }` (una per tècnica). `llegirFotos()` descarta el que no sigui una imatge. A diferència de la resta, es desa dins `canviarFoto(id, foto | null)` i no amb un `useEffect`: si `localStorage` és ple retorna `false`, no canvia l'estat i el detall mostra el missatge d'espai.
