@@ -75,6 +75,14 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 | 29/11 | El filtre Examen va per la llista `tecniques` del cinturó; fora el `grau` del cinturó (substitueix la decisió del filtre acumulatiu i la del camp `grau`) | Les tècniques del club no entren als Dans; progrés i filtre sempre quadren |
 | 29/11 | `grau` de la tècnica = primer cinturó on surt (1 Groc … 7 2n Dan) | Només per al text del detall |
 | 29/11 | Poomsaes dels gups: totes fins a la seva, sense obligatòria (B) | Com als Dans |
+| 29/11 | Avís sense connexió com a franja sota el títol de cada pàgina (`AvisConnexio`) (A-a) | Es veu bé i no tapa res; un sol component |
+| 29/11 | Vídeos de les 9 poomsaes (canal oficial del Kukkiwon), enllaços sense `&list=` (B-a) | Per provar el botó; obren només aquell vídeo |
+| 29/11 | El vídeo s'obre a YouTube; es torna amb el botó enrere d'Android. Sense `@capacitor/browser` | Dependència nova i amb YouTube sovint s'obriria l'app igualment |
+| 29/11 | Vibració només en marcar "La domino", dins `BotoDomino` | Un sol lloc per al detall i Poomsaes |
+| 29/11 | Càmera **sense** permís `CAMERA` (a): obre l'app de càmera del sistema | Mínim de permisos; les proves 8 i 10 no hi apliquen (dir-ho a les observacions) |
+| 29/11 | Fotos: qualitat 50, 800×800, en base64 a `localStorage`, desades al moment dins `canviarFoto()` | Que hi càpiguen unes 30 i que el detall sàpiga si no hi ha espai |
+| 29/11 | Fora `@capacitor/status-bar`; es mantenen `@capacitor/app` i `@capacitor/keyboard` | No es feia servir / els fa servir Ionic (botó enrere i barra de tabs amb el teclat) |
+| 29/11 | Un sol "Torna-ho a provar" a Inici repeteix les dues càrregues (`reintentar()`) | Abans calia prémer-lo dos cops |
 
 ## Pendents
 - [x] Correu al professor: l'API pròpia és vàlida (confirmat a la sessió 2).
@@ -82,6 +90,9 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 - [ ] Revisar amb el professor del club el programa de gups (afegit a l'API el 29/11 a partir del programa d'un altre gimnàs) i el coreà de les 9 tècniques del club (85–93, esborrany).
 - [ ] Completar els vídeos de les tècniques a `../dojang-api/db.json` (les 9 poomsaes ja en tenen, del canal oficial del Kukkiwon, des del 29/11; el coreà i la traducció de les 93 tècniques ja estan omplerts, pendents de la revisió final).
 - [x] Afegir els gups a `cinturons` (29/11).
+- [ ] Fase 9: neteja (CSS i comentaris), README amb captures, APK a `apk/`, última prova completa amb l'APK, checklist i mail.
+- [ ] Observacions del mail: la càmera no demana permís (proves 8 i 10) i "Nearby devices" a Android 17 (`04`).
+- [ ] Revisar la franja sense connexió a la fase de disseny: la icona queda molt enganxada al text.
 
 ## Registre de sessions
 <!-- Afegir a dalt de tot la sessió més recent -->
@@ -140,6 +151,10 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
   - Si l'API publicada no està al dia, l'app mostra dades velles: publicar `dojang-api` abans de provar.
   - `gradlew` des de la terminal no compila: el Java d'Android Studio (v25) és massa nou per al Gradle del projecte. No s'ha tocat la configuració: s'instal·la amb Run ▶ d'Android Studio.
   - Emulador: escriure amb el teclat de l'ordinador plega Gboard en una bombolla (no és de l'app; veure `07`). S'ha posat `show_ime_with_hard_keyboard=1` a l'emulador.
+- Pendent en tancar la sessió:
+  - Proposar el pla de la Fase 9 i esperar l'aprovació.
+  - Revisar amb el professor del club els gups i les 9 tècniques del club; vídeos de les tècniques; revisió final del contingut (fase de disseny).
+  - Commits de la sessió: `3535471` (gups), `d9389ea` (Fase 7), `e3625f7` (Fase 8) i el de tancament.
 
 ### Sessió 2 — 2026-11-28
 - Resum: **Fases 3, 4 i 5 tancades** i validades per l'usuari al navegador i a l'emulador.

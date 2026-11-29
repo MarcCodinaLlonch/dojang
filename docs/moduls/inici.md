@@ -2,7 +2,7 @@
 
 - Ruta: `/inici`
 - Fitxers: `src/pages/IniciPage.tsx`, `src/App.tsx` (cinturó objectiu i filtres), `src/components/EstatCarrega.tsx`
-- Estat: validat al navegador i a l'emulador (Fase 6 i gups)
+- Estat: validat al navegador i a l'emulador (Fase 6, gups i Fase 8)
 
 ## Què fa
 - `IonSelect` "El meu proper examen" amb els cinturons de l'API. Sense cinturó triat: "Tria el teu proper examen per veure què et cal saber."
