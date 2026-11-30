@@ -84,7 +84,7 @@ export default function TecnicaDetallPage({
   return (
     <IonPage>
       <IonHeader>
-        <IonToolbar color="primary">
+        <IonToolbar>
           <IonButtons slot="start">
             <IonBackButton defaultHref="/tecniques" text="Enrere" />
           </IonButtons>

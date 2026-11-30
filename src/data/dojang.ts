@@ -33,6 +33,22 @@ const GRAUS = [
   { valor: 7, nom: '2n Dan' },
 ];
 
+// Aspecte de cada cinturó de l'API (per id): color (classe de FranjaCinturo.css) i barres daurades dels Dans
+const ESTILS_CINTURO: Record<number, { color: string; barres: number }> = {
+  1: { color: 'groc', barres: 0 },
+  2: { color: 'taronja', barres: 0 },
+  3: { color: 'verd', barres: 0 },
+  4: { color: 'blau', barres: 0 },
+  5: { color: 'vermell', barres: 0 },
+  101: { color: 'negre', barres: 1 },
+  102: { color: 'negre', barres: 2 },
+};
+
+export function estilCinturo(id: number): { color: string; barres: number } {
+  // Un cinturó nou de l'API surt negre i sense barres, mai sense franja
+  return ESTILS_CINTURO[id] ?? { color: 'negre', barres: 0 };
+}
+
 export function iconaCategoria(id: string): string {
   // Si l'API afegeix una categoria nova, no es queda sense icona
   return ICONES_CATEGORIA[id] ?? helpCircleOutline;

@@ -86,7 +86,7 @@ export default function CoreaPage({ online }: CoreaPageProps): React.JSX.Element
   return (
     <IonPage>
       <IonHeader>
-        <IonToolbar color="primary">
+        <IonToolbar>
           <IonTitle>Coreà</IonTitle>
         </IonToolbar>
         <AvisConnexio online={online} />

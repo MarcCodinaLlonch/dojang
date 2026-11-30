@@ -1,13 +1,14 @@
 # Mòdul: Inici (el meu examen)
 
 - Ruta: `/inici`
-- Fitxers: `src/pages/IniciPage.tsx`, `src/App.tsx` (cinturó objectiu i filtres), `src/components/EstatCarrega.tsx`
-- Estat: validat al navegador i a l'emulador (Fase 6, gups i Fase 8)
+- Fitxers: `src/pages/IniciPage.tsx` + `IniciPage.css`, `src/App.tsx` (cinturó objectiu i filtres), `src/components/EstatCarrega.tsx`, `src/components/FranjaCinturo.tsx` + `.css`
+- Estat: validat al navegador i a l'emulador (Fase 6, gups, Fase 8 i disseny de la Fase 9: logotip, cinturó i progrés)
 
 ## Què fa
+- Barra de títol amb el logotip "DOJANG" (`src/assets/dojang-text.svg`, `alt="Dojang"`) en lloc del text "Inici"; mida a `IniciPage.css`.
 - `IonSelect` "El meu proper examen" amb els cinturons de l'API. Sense cinturó triat: "Tria el teu proper examen per veure què et cal saber."
-- Targeta **Requisits** amb el nom del cinturó i els requisits (un paràgraf per cada tros separat per " · ").
-- Llista **Tècniques**: una fila per categoria amb la icona, el nom, la traducció i el progrés "3 de 18 dominades" (en verd si estan totes). Només surten les categories que té el cinturó. Tocar-ne una aplica a Tècniques la categoria i l'examen (aquest cinturó) i hi navega.
+- Targeta **Requisits** amb el cinturó dibuixat a dalt (`FranjaCinturo`: color i costures; barres daurades als Dans; colors per id amb `estilCinturo()` a `data/dojang.ts`), el nom del cinturó i els requisits (un paràgraf per cada tros separat per " · ").
+- Llista **Tècniques**: una fila per categoria amb la icona, el nom, la traducció i el progrés amb una barra (`IonProgressBar`, negra; blava si estan totes) i el text "3 de 18 dominades". Només surten les categories que té el cinturó. Tocar-ne una aplica a Tècniques la categoria i l'examen (aquest cinturó) i hi navega.
 - Llista **Poomsaes**: les del cinturó, amb ✓ si està dominada i "Obligatòria" a la que ho és.
 
 ## Dades i estat

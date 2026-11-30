@@ -23,6 +23,13 @@ APK vs AAB: l'APK (debug) s'instal·la directament activant les opcions de desen
 ## Instal·lar l'APK al mòbil
 Passar el fitxer al mòbil → obrir-lo → permetre "instal·lar apps desconegudes". O amb USB: `adb install -r apk/NomApp-v1.0.apk`.
 
+## Icona i pantalla de càrrega
+- Origen: `assets/icon-foreground.png` (1024×1024, fons transparent). És la mateixa imatge per a la icona i per a la pantalla de càrrega.
+- Les mides de `android/app/src/main/res/` es van generar **a mà** (PowerShell, 30/11): `mipmap-*/ic_launcher_foreground.png` (108 dp), `mipmap-*/ic_launcher.png` i `ic_launcher_round.png` (48 dp, amb fons blanc), `drawable-nodpi/splash_logo.png` (Android 12+) i les `drawable*/splash.png` (Android 7–11).
+- **No executar `npx @capacitor/assets`**: reformata `AndroidManifest.xml` i genera la icona a partir d'una altra imatge.
+- `styles.xml` (`AppTheme.NoActionBarLaunch`): `windowSplashScreenBackground` blanc i `windowSplashScreenAnimatedIcon` = `@drawable/splash_logo`.
+- Per veure una icona nova al mòbil: desinstal·lar l'app i tornar a fer Run ▶ (el launcher guarda la vella).
+
 ## Problemes habituals
 | Problema | Solució |
 |---|---|

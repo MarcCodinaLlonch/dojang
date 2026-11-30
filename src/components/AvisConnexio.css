@@ -1,0 +1,6 @@
+/* === Franja sense connexió === */
+/* Aire entre la icona i el text (abans quedaven enganxats) */
+.avis-connexio-icona {
+  margin-inline-end: 12px;
+  font-size: 22px;
+}

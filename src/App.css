@@ -1,0 +1,39 @@
+/* Estils globals: els components d'Ionic que surten a totes les pàgines */
+
+/* === Capçalera === */
+/* Sense ombra: el separador és la franja negra, com un cinturó */
+.header-md {
+  box-shadow: none;
+}
+
+ion-header ion-toolbar:first-of-type {
+  --border-color: var(--ion-color-primary);
+  --border-width: 0 0 var(--dojang-gruix-cinturo) 0;
+}
+
+ion-title {
+  font-weight: 700;
+}
+
+/* === Barra de tabs === */
+/* La tab activa porta una ratlla vermella a dalt */
+ion-tab-button.tab-selected {
+  box-shadow: inset 0 3px 0 var(--ion-color-tertiary);
+}
+
+ion-tab-button.tab-selected ion-label {
+  font-weight: 700;
+}
+
+/* === Targetes === */
+/* Planes, amb vora fina en lloc d'ombra */
+ion-card {
+  border: 1px solid var(--ion-border-color);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+/* === Botons === */
+ion-button {
+  --border-radius: 6px;
+}

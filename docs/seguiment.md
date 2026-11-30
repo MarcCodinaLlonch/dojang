@@ -4,9 +4,9 @@
 > Regla: cap fase es comença sense que el seu pla estigui escrit aquí i aprovat per l'usuari.
 
 ## Estat actual
-- Fase: **9 — Neteja i entrega** (Fases 0–8 tancades el 29/11, per davant del calendari)
-- Última sessió: 3 (29/11)
-- Proper pas: proposar el pla de la Fase 9 (CSS sense sobrants, comentaris, `lint:fix`, README amb captures, APK a `apk/`, checklist, mail) i esperar l'aprovació.
+- Fase: **9 — Disseny i ajustos** (Fases 0–8 tancades el 29/11, per davant del calendari)
+- Última sessió: 4 (30/11). Fets i validats: icona, pantalla de càrrega, logotip, Montserrat, Bloc 1 (tema global) i Bloc 2 (Inici).
+- Proper pas: Bloc 3 (Tècniques i detall: hangul protagonista, mostra del color del cinturó, filtres ordenats) i Bloc 4 (Poomsaes i Coreà), amb el criteri de senzillesa. Després, els ajustos que decideixi l'usuari.
 
 ## Fases
 | # | Fase | Objectiu | Validació | Estat |
@@ -20,7 +20,8 @@
 | 6 | Inici | Desplegable de cinturó + requisits + progrés + navegació a Tècniques filtrat | Flux principal complet | ☑ |
 | 7 | Natives | Network → provar al mòbil → Haptics → provar → Càmera + fotos → provar | Cada plugin provat al dispositiu | ☑ |
 | 8 | Errors i permisos | Tot `docs/07-errors-i-proves.md`, AndroidManifest | Totes les proves OK | ☑ |
-| 9 | Neteja i entrega | CSS sense sobrants, comentaris, `lint:fix`, README amb captures, APK a `apk/`, checklist, mail | `checklist-entrega.md` al 100% | ☐ |
+| 9 | Disseny i ajustos | Disseny a mida (primer el CSS; després, si cal, ajustos de contingut i funcionalitat) i proves de l'usuari | L'usuari valida cada pantalla | ☐ |
+| 10 | Neteja i entrega | CSS sense sobrants, comentaris, `lint:fix`, README amb captures, APK a `apk/`, checklist, mail | `checklist-entrega.md` al 100% | ☐ |
 
 En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json` (hangul, fonètica, traducció, vídeos, gups) → `node generar.mjs` → push.
 
@@ -31,8 +32,9 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 | 30/11-1/12 | 2 i 3 |
 | 2-3/12 | 4 i 5 |
 | 4-5/12 | 6 i 7 |
-| 6-7/12 | 8 |
-| 8-9/12 | 9 (marge d'un dia per imprevistos) |
+| 6-7/12 | 8 (fet el 29/11) |
+| 30/11-6/12 | 9 (disseny i ajustos) |
+| 7-9/12 | 10 (marge d'un dia per imprevistos) |
 
 **Abast tancat**: si una fase s'endarrereix, no s'hi afegeix res. Els extres de `01-idea.md` ("Fora d'abast") no es fan.
 
@@ -83,6 +85,12 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 | 29/11 | Fotos: qualitat 50, 800×800, en base64 a `localStorage`, desades al moment dins `canviarFoto()` | Que hi càpiguen unes 30 i que el detall sàpiga si no hi ha espai |
 | 29/11 | Fora `@capacitor/status-bar`; es mantenen `@capacitor/app` i `@capacitor/keyboard` | No es feia servir / els fa servir Ionic (botó enrere i barra de tabs amb el teclat) |
 | 29/11 | Un sol "Torna-ho a provar" a Inici repeteix les dues càrregues (`reintentar()`) | Abans calia prémer-lo dos cops |
+| 30/11 | Nova Fase 9 "Disseny i ajustos" abans de l'entrega (que passa a ser la Fase 10) | L'usuari vol un disseny a mida i provar l'app pel seu compte abans d'entregar |
+| 30/11 | Una sola imatge, `assets/icon-foreground.png` (silueta blanca sobre el cercle coreà), per a la icona i per a la pantalla de càrrega (`drawable-nodpi/splash_logo.png` amb `windowSplashScreenAnimatedIcon`, cercle de 192 dp; i les `splash.png` d'Android 7–11). Fons `#FFFFFF` a tot arreu (`windowSplashScreenBackground`). Fora el logo del cinturó | Massa logos diferents; el del cinturó tenia massa detall. Les mides es fan a mà (PowerShell): **no executar `npx @capacitor/assets`** |
+| 30/11 | Tipografia Montserrat (la del logotip) dins l'app: `src/assets/fonts/montserrat-latin.woff2` (variable 400–700, 38 KB, OFL) + `@font-face` i `--ion-font-family` a `variables.css`. Sense npm. Cap font coreana | Coherència amb el logotip i funciona sense connexió. Android ja escriu el coreà amb Noto Sans KR, la que s'hauria triat |
+| 30/11 | Cinturó d'Inici simplificat: banda del color amb costures i barres daurades als Dans (sense nus, puntes ni hangul brodat). Trigrames de les poomsaes: prescindibles si anem justos | Menys CSS i menys risc amb la correcció estricta; el disseny pesa poc a la rúbrica |
+| 30/11 | **Criteri de disseny**: correcte i personalitzat, però sense passar-se; senzill i net. Cada element nou ha d'aportar més que el risc que afegeix | Ho demana l'usuari; la correcció és estricta amb "fer només el que es demana" i el disseny pesa poc a la rúbrica |
+| 30/11 | Logotip "DOJANG" (SVG, `src/assets/dojang-text.svg`) a la barra de títol d'Inici en lloc del text "Inici"; la resta de pàgines, títol en text | Identitat a la portada sense repetir-lo a cada pàgina; SVG perquè sigui nítid a qualsevol mida |
 
 ## Pendents
 - [x] Correu al professor: l'API pròpia és vàlida (confirmat a la sessió 2).
@@ -90,12 +98,38 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 - [ ] Revisar amb el professor del club el programa de gups (afegit a l'API el 29/11 a partir del programa d'un altre gimnàs) i el coreà de les 9 tècniques del club (85–93, esborrany).
 - [ ] Completar els vídeos de les tècniques a `../dojang-api/db.json` (les 9 poomsaes ja en tenen, del canal oficial del Kukkiwon, des del 29/11; el coreà i la traducció de les 93 tècniques ja estan omplerts, pendents de la revisió final).
 - [x] Afegir els gups a `cinturons` (29/11).
-- [ ] Fase 9: neteja (CSS i comentaris), README amb captures, APK a `apk/`, última prova completa amb l'APK, checklist i mail.
+- [ ] Fase 9: ~~icona i pantalla de càrrega~~ · ~~Bloc 1 tema global~~ · ~~Bloc 2 Inici~~ · Bloc 3 Tècniques i detall · Bloc 4 Poomsaes i Coreà (trigrames prescindibles) · retocs que l'usuari vulgui fer a Inici · ajustos de contingut i funcionalitat que decideixi l'usuari.
+- [ ] Fase 10: al README, crèdits de Montserrat (OFL) i explicar `assets/icon-foreground.png` (origen de la icona i de la pantalla de càrrega, mides fetes a mà).
+- [ ] Fase 10: esborrar els fitxers de la icona antiga de Capacitor que ja no es fan servir (`drawable-v24/ic_launcher_foreground.xml`, `drawable/ic_launcher_background.xml`) i revisar `public/manifest.json` (nom i icones de la plantilla).
+- [ ] Fase 10: neteja (CSS i comentaris), README amb captures, APK a `apk/`, última prova completa amb l'APK, checklist i mail.
 - [ ] Observacions del mail: la càmera no demana permís (proves 8 i 10) i "Nearby devices" a Android 17 (`04`).
-- [ ] Revisar la franja sense connexió a la fase de disseny: la icona queda molt enganxada al text.
+- [x] Revisar la franja sense connexió a la fase de disseny: la icona queda molt enganxada al text (30/11, `AvisConnexio.css`).
 
 ## Registre de sessions
 <!-- Afegir a dalt de tot la sessió més recent -->
+### Sessió 4 — 2026-11-30
+- Resum: **Fase 9 començada**. Identitat visual: icona, pantalla de càrrega, logotip, Montserrat, tema global (Bloc 1) i Inici (Bloc 2). Tot validat per l'usuari a l'emulador.
+- Pla aprovat: nova Fase 9 "Disseny i ajustos" (l'entrega passa a Fase 10). Primer disseny en 4 blocs: 1 tema global · 2 Inici · 3 Tècniques i detall · 4 Poomsaes i Coreà, amb validació després de cada bloc. Direcció: fons blanc i negre com el logo; colors de cinturó per al nivell; blau `#033378` i vermell `#C60E31` de la icona per als detalls. El cinturó i les fonts es van simplificar durant la sessió (veure decisions).
+- Fet:
+  - **Icona i pantalla de càrrega**: `assets/icon-foreground.png` (silueta blanca sobre el cercle coreà, l'usuari en va triar una de 4 versions). Mides fetes a mà amb PowerShell a `android/app/src/main/res/`: icona adaptativa i antigues, `drawable-nodpi/splash_logo.png` i les `splash.png`. `styles.xml`: `windowSplashScreenBackground` blanc i `windowSplashScreenAnimatedIcon`.
+  - **Logotip** "DOJANG" en SVG (`src/assets/dojang-text.svg`) a la barra de títol d'Inici (`IniciPage.css` nou).
+  - **Montserrat** dins l'app (`src/assets/fonts/montserrat-latin.woff2`, `@font-face` a `variables.css`).
+  - **Bloc 1 · Tema global**: paleta a `variables.css` · `App.css` nou (franja negra sota el títol, tab activa amb ratlla vermella, targetes planes, botons) · fora `color="primary"` de les 5 barres de títol (no era al pla: calia perquè fossin blanques) · `AvisConnexio.css` nou (aire entre la icona i el text).
+  - **Bloc 2 · Inici**: `components/FranjaCinturo.tsx` + `.css` (banda del color amb costures; barres daurades als Dans; `aria-hidden`) a dalt de la targeta de requisits · `estilCinturo()` a `data/dojang.ts` · `IonProgressBar` per categoria.
+  - Docs: `05-ux.md`, `moduls/inici.md`, `moduls/natives.md`, `08-entorn-i-build.md`, `checklist-entrega.md`.
+  - Lint, `tsc`, build i sync OK a cada pas.
+- Pendent:
+  - Bloc 3 · Tècniques i detall (`TecnicaItem.tsx`, `TecniquesPage.tsx`, `TecnicaDetallPage.tsx` + els seus `.css`): hangul protagonista, separat de la fonètica i molt gran al detall · mostra petita del color del cinturó al costat del grau (reaprofitant `FranjaCinturo`) · filtres agrupats en un bloc ordenat.
+  - Bloc 4 · Poomsaes i Coreà (`PoomsaesPage.tsx`, `CoreaPage.tsx` + els seus `.css`): "Obligatòria" en vermell · taula de números i diccionari amb el hangul destacat · trigrames dels Taegeuk (☰…☷) només si no complica.
+  - Tot amb el criteri de senzillesa.
+  - Possibles retocs a Inici (l'usuari en vol fer alguns més).
+  - Fase 10: crèdits de Montserrat i de la icona al README; esborrar la icona antiga de Capacitor i revisar `public/manifest.json`.
+- Problemes / notes:
+  - `npx @capacitor/assets`: el sistema de permisos no deixa que l'agent l'executi (l'ha executat l'usuari amb `!`). Reformata `AndroidManifest.xml` (s'ha desfet amb `git checkout`) i, amb `logo.png` i `icon-foreground.png` alhora, no es pot saber quina icona queda. Per això les mides es fan a mà i **no s'ha de tornar a executar**.
+  - A Android 12+ la pantalla de càrrega no fa servir `splash.png`: mostra una icona dins un cercle sobre el color de `windowSplashScreenBackground` (per defecte grisós).
+  - Per veure una icona nova cal desinstal·lar l'app abans de Run ▶ (el launcher guarda la vella).
+  - No cal descarregar cap font coreana: Android ja escriu el coreà amb Noto Sans KR.
+
 ### Sessió 3 — 2026-11-29
 - Resum: **Fases 6, 7 i 8 tancades** i **gups afegits a l'API** (filtre Examen per cinturó), tot validat per l'usuari a l'emulador.
 - Pla aprovat: Fase 6, opció a. Tasques: camp `grau` als cinturons de l'API · filtres Categoria i Examen a `App.tsx` · cinturó objectiu a `localStorage` · `IniciPage` (desplegable, requisits, progrés per categoria que porta a Tècniques filtrat, poomsaes del cinturó) · docs.

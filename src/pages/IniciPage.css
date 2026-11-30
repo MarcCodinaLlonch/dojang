@@ -1,0 +1,14 @@
+/* === Capçalera === */
+/* Logotip "DOJANG" a la barra de títol, a l'alçada del text dels altres títols */
+.inici-logotip {
+  display: block;
+  height: 26px;
+  width: auto;
+}
+
+/* === Progrés per categoria === */
+.inici-progres {
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 3px;
+}

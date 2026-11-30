@@ -64,7 +64,7 @@ export default function PoomsaesPage({
   return (
     <IonPage>
       <IonHeader>
-        <IonToolbar color="primary">
+        <IonToolbar>
           <IonTitle>Poomsaes</IonTitle>
         </IonToolbar>
         <AvisConnexio online={online} />

@@ -1,2 +1,70 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+/* Tema de Dojang: blanc i negre com el logo; blau i vermell de la icona per als detalls.
+   Guia de colors d'Ionic: https://ionicframework.com/docs/theming/colors */
+
+/* === Tipografia === */
+/* Montserrat (la del logotip, llicència OFL) dins l'app perquè funcioni sense connexió.
+   Un sol fitxer variable (gruixos 400-700) amb els caràcters llatins; el coreà no hi és
+   i surt amb la font coreana del sistema (a Android, Noto Sans KR) */
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../assets/fonts/montserrat-latin.woff2') format('woff2');
+}
+
+:root {
+  /* === Colors de l'app === */
+  /* Negre del cinturó: botons, interruptors i icones */
+  --ion-color-primary: #111111;
+  --ion-color-primary-rgb: 17, 17, 17;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0f0f0f;
+  --ion-color-primary-tint: #292929;
+
+  /* Blau de la icona */
+  --ion-color-secondary: #033378;
+  --ion-color-secondary-rgb: 3, 51, 120;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #032d6a;
+  --ion-color-secondary-tint: #1c4786;
+
+  /* Vermell de la icona */
+  --ion-color-tertiary: #c60e31;
+  --ion-color-tertiary-rgb: 198, 14, 49;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #ae0c2b;
+  --ion-color-tertiary-tint: #cc2646;
+
+  /* "La domino" i el ✓: el blau de la icona */
+  --ion-color-success: #033378;
+  --ion-color-success-rgb: 3, 51, 120;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #032d6a;
+  --ion-color-success-tint: #1c4786;
+
+  /* Errors: vermell ataronjat, perquè no es confongui amb el vermell de la icona */
+  --ion-color-danger: #d4380d;
+  --ion-color-danger-rgb: 212, 56, 13;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #bb310b;
+  --ion-color-danger-tint: #d84c25;
+
+  --ion-font-family: 'Montserrat', sans-serif;
+
+  /* === Fons, barres i vores === */
+  --ion-background-color: #ffffff;
+  --ion-text-color: #111111;
+  --ion-toolbar-background: #ffffff;
+  --ion-toolbar-color: #111111;
+  --ion-tab-bar-background: #ffffff;
+  --ion-tab-bar-color: #8a8a8a;
+  --ion-tab-bar-color-selected: #111111;
+  --ion-border-color: #e3e3e3;
+  --dojang-gruix-cinturo: 6px;
+}

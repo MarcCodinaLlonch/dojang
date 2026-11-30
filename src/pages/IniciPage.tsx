@@ -13,6 +13,7 @@ import {
   IonListHeader,
   IonNote,
   IonPage,
+  IonProgressBar,
   IonSelect,
   IonSelectOption,
   IonText,
@@ -22,8 +23,10 @@ import {
 import { checkmarkCircle } from 'ionicons/icons';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
+import logotip from '../assets/dojang-text.svg';
 import AvisConnexio from '../components/AvisConnexio';
 import EstatCarrega from '../components/EstatCarrega';
+import FranjaCinturo from '../components/FranjaCinturo';
 import { iconaCategoria } from '../data/dojang';
 import {
   fetchCategories,
@@ -33,6 +36,8 @@ import {
   fetchTecniques,
 } from '../services/dojangService';
 import type { Categoria, Cinturo, CinturoResum, Poomsae, Tecnica } from '../types/dojang';
+
+import './IniciPage.css';
 
 interface IniciPageProps {
   cinturo: number | null; // id del cinturó objectiu (desat a App.tsx)
@@ -133,8 +138,11 @@ export default function IniciPage({
   return (
     <IonPage>
       <IonHeader>
-        <IonToolbar color="primary">
-          <IonTitle>Inici</IonTitle>
+        <IonToolbar>
+          {/* A la portada, el logotip en lloc del títol "Inici" */}
+          <IonTitle>
+            <img className="inici-logotip" src={logotip} alt="Dojang" />
+          </IonTitle>
         </IonToolbar>
         <AvisConnexio online={online} />
       </IonHeader>
@@ -177,6 +185,7 @@ export default function IniciPage({
             {cinturo !== null && !loadingDetall && !errorDetall && detall && (
               <>
                 <IonCard>
+                  <FranjaCinturo id={detall.id} />
                   <IonCardHeader>
                     <IonCardSubtitle>Requisits</IonCardSubtitle>
                     <IonCardTitle>{detall.nom}</IonCardTitle>
@@ -205,6 +214,11 @@ export default function IniciPage({
                       <IonLabel>
                         <h2>{categoria.nom}</h2>
                         <p>{categoria.traduccio}</p>
+                        <IonProgressBar
+                          className="inici-progres"
+                          value={dominades / total}
+                          color={dominades === total ? 'success' : 'primary'}
+                        />
                       </IonLabel>
                       <IonNote slot="end" color={dominades === total ? 'success' : 'medium'}>
                         {dominades} de {total} dominades

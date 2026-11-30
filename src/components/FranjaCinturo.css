@@ -1,0 +1,56 @@
+/* === Banda === */
+/* Les costures són línies fines paral·leles al llarg del cinturó, com les d'un de veritat */
+.franja-cinturo {
+  display: flex;
+  justify-content: flex-end;
+  gap: 5px;
+  height: 30px;
+  padding-inline-end: 28px;
+  border-radius: 3px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 4px,
+    rgba(0, 0, 0, 0.18) 4px,
+    rgba(0, 0, 0, 0.18) 5px
+  );
+}
+
+/* === Colors (per id, a data/dojang.ts) === */
+.franja-cinturo-groc {
+  background-color: #f2c200;
+}
+
+.franja-cinturo-taronja {
+  background-color: #ee7d1a;
+}
+
+.franja-cinturo-verd {
+  background-color: #2e8b3e;
+}
+
+.franja-cinturo-blau {
+  background-color: var(--ion-color-secondary);
+}
+
+.franja-cinturo-vermell {
+  background-color: var(--ion-color-tertiary);
+}
+
+/* Al negre, les costures es veuen més clares */
+.franja-cinturo-negre {
+  background-color: var(--ion-color-primary);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 4px,
+    rgba(255, 255, 255, 0.12) 4px,
+    rgba(255, 255, 255, 0.12) 5px
+  );
+}
+
+/* === Barres dels Dans === */
+.franja-cinturo-barra {
+  width: 7px;
+  background-color: #c9a227;
+}

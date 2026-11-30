@@ -14,7 +14,7 @@
 - [ ] `node_modules` NO és al repo.
 - [ ] README explica API, plugins, execució i compilació.
 - [ ] L'APK correspon a l'última versió del codi.
-- [ ] Última prova completa feta. (Feta a l'emulador a la Fase 8; s'ha de repetir amb l'APK final de la Fase 9.)
+- [ ] Última prova completa feta. (Feta a l'emulador a la Fase 8; s'ha de repetir amb l'APK final de la Fase 10.)
 
 ## Notes del professor
 - [ ] No hi ha res fet que no s'hagi vist a classe (o està aprovat i justificat).

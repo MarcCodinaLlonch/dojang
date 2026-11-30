@@ -17,6 +17,10 @@
 
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <!-- Android 12+: fons de la pantalla de càrrega, el mateix blanc que la icona -->
+        <item name="windowSplashScreenBackground">#FFFFFF</item>
+        <!-- La imatge de la icona, però sense el fons de la icona: Android hi deixa un cercle més gran -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
         <item name="android:background">@drawable/splash</item>
     </style>
 </resources>

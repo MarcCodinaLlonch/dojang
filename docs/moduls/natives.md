@@ -5,7 +5,7 @@
 - Estat: validat a l'emulador (Fase 7: Network, Haptics i Càmera)
 
 ## Què fa
-- **Network**: si no hi ha connexió, franja taronja (`AvisConnexio`, `IonToolbar color="warning"`) sota el títol de les 5 pàgines: "Sense connexió. Pots continuar veient el que ja s'ha carregat." Desapareix sola quan torna la connexió.
+- **Network**: si no hi ha connexió, franja taronja (`AvisConnexio`, `IonToolbar color="warning"`) sota el títol de les 5 pàgines: "Sense connexió. Pots continuar veient el que ja s'ha carregat." Desapareix sola quan torna la connexió. La separació entre la icona i el text és a `AvisConnexio.css` (Fase 9).
 - **Vídeos** (`BotoVideo`, al detall i a Poomsaes): botó "Veure el vídeo" si hi ha `video`; sense connexió, desactivat i amb "Necessites connexió per veure el vídeo.".
 - **Haptics**: vibració curta (`ImpactStyle.Light`) en tocar "La domino" (`BotoDomino`, al detall i a Poomsaes). No vibra en tocar "Ja no la domino".
 

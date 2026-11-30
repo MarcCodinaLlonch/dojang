@@ -138,7 +138,7 @@ export default function TecniquesPage({
   return (
     <IonPage>
       <IonHeader>
-        <IonToolbar color="primary">
+        <IonToolbar>
           <IonTitle>Tècniques</IonTitle>
         </IonToolbar>
         <AvisConnexio online={online} />
