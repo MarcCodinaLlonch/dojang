@@ -134,13 +134,15 @@ export default function TecnicaDetallPage({
                     onError={() => setErrorImatge(true)}
                   />
                 ))}
+
+              {/* Dins la targeta, com a Poomsaes: tanca la fitxa de la tècnica */}
+              <BotoDomino dominada={dominada} onClick={toggleDominada} />
             </IonCardContent>
           </IonCard>
         )}
 
         {!loading && !error && tecnica && (
           <>
-            <BotoDomino dominada={dominada} onClick={toggleDominada} />
             <BotoVideo video={tecnica.video} online={online} />
             <FotoTecnica foto={fotos[tecnicaId]} onCanviarFoto={(foto) => onCanviarFoto(tecnicaId, foto)} />
           </>

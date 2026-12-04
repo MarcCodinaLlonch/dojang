@@ -113,7 +113,7 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 - Fet:
   - Revisats i reanomenats els noms de les 86 captures de l'usuari (`Desktop/dojang-imgs`): 55 amb el `nom` de l'API, 30 amb `-fora-api` i 1 en dubte (`akumson kalchebi.png`), que l'usuari confirma que és Murup Koki (#78). Cobertura: **56 de 93 (60,2 %)**; en falten 37 (22 són de Bal Kisul/Tuio).
   - API: 56 WebP (600 px, qualitat 75, 303 KB en total) a `api/imatges/`, convertits amb `sharp` instal·lat a una carpeta temporal (no és dependència de cap repo) · camp `imatge` a les 93 tècniques de `db.json` (buit si no en té) · `generar.mjs` conserva `api/imatges/` i treu `imatge` del llistat · README. Publicat per l'usuari (`d732e85`); Murup Koki, en un segon commit (`5a0e1dd`).
-  - App: `imatge?` a `Tecnica` · `TecnicaDetallPage`: imatge sota la traducció, amb `onError` → missatge · `TecnicaDetallPage.css` nou.
+  - App: `imatge?` a `Tecnica` · `TecnicaDetallPage`: imatge sota la traducció, amb `onError` → missatge · `TecnicaDetallPage.css` nou · "La domino" dins la targeta, al final, sota la imatge (com a Poomsaes; aprovat per l'usuari).
   - Docs: `01-idea.md`, `03-api.md`, `moduls/tecnica-detall.md`, `07` (prova 25).
   - Lint, `tsc` i build OK.
 - Pendent:
