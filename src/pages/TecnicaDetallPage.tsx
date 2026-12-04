@@ -23,8 +23,9 @@ import BotoVideo from '../components/BotoVideo';
 import EstatCarrega from '../components/EstatCarrega';
 import FotoTecnica from '../components/FotoTecnica';
 import { nomGrau, textCorea } from '../data/dojang';
-import { fetchCategories, fetchTecnica } from '../services/dojangService';
+import { API_URL, fetchCategories, fetchTecnica } from '../services/dojangService';
 import type { Categoria, Tecnica } from '../types/dojang';
+import './TecnicaDetallPage.css';
 
 interface TecnicaDetallPageProps {
   online: boolean;
@@ -50,10 +51,12 @@ export default function TecnicaDetallPage({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [missatgeToast, setMissatgeToast] = useState('');
+  const [errorImatge, setErrorImatge] = useState(false);
 
   const loadTecnica = useCallback(async () => {
     setLoading(true);
     setError('');
+    setErrorImatge(false);
     try {
       // Un id que no és un número enter (p. ex. /tecniques/abc) no cal demanar-lo a l'API
       if (!Number.isInteger(tecnicaId) || tecnicaId <= 0) {
@@ -118,6 +121,19 @@ export default function TecnicaDetallPage({
             <IonCardContent>
               {corea && <p>{corea}</p>}
               {tecnica.traduccio && <p>{tecnica.traduccio}</p>}
+
+              {/* Només les tècniques que en tenen; si no es pot carregar (p. ex. sense connexió), un avís */}
+              {tecnica.imatge &&
+                (errorImatge ? (
+                  <p className="imatge-tecnica-error">No s'ha pogut carregar la imatge.</p>
+                ) : (
+                  <img
+                    className="imatge-tecnica"
+                    src={API_URL + tecnica.imatge}
+                    alt={`${tecnica.nom}: posició final`}
+                    onError={() => setErrorImatge(true)}
+                  />
+                ))}
             </IonCardContent>
           </IonCard>
         )}

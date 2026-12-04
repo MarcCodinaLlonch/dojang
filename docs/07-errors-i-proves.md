@@ -30,6 +30,7 @@
 | 22 | Obrir un detall amb un id que no existeix (`/tecniques/9999`) | Missatge d'error + tornar | ☑ (F3) |
 | 23 | Inici sense connexió amb un cinturó desat | El cinturó triat es manté; els requisits mostren l'error + "Torna-ho a provar" | ☑ (F8; amb la memòria cau buidada: error + un sol "Torna-ho a provar" ho torna a carregar tot, amb el cinturó desat) |
 | 24 | Tècniques: triar un Examen sense connexió | Error de l'examen + "Torna-ho a provar"; "Treure filtres" torna a la llista | ☑ (F8) |
+| 25 | Detall d'una tècnica amb imatge (amb connexió / sense i sense memòria cau) i d'una sense imatge | Es veu la imatge sota la traducció / "No s'ha pogut carregar la imatge." / no surt res | ☐ |
 
 ## Com simular errors
 - Sense internet: mode avió al mòbil; a l'emulador, botó de xarxa o `Extended controls → Cellular`.

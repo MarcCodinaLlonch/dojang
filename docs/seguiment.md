@@ -5,7 +5,7 @@
 
 ## Estat actual
 - Fase: **9 — Disseny i ajustos** (Fases 0–8 tancades el 29/11, per davant del calendari)
-- Última sessió: 4 (30/11). Fets i validats: icona, pantalla de càrrega, logotip, Montserrat, Bloc 1 (tema global) i Bloc 2 (Inici).
+- Última sessió: 5 (04/12): imatges de les tècniques a l'API i al detall. Sessió 4 (30/11): Fets i validats: icona, pantalla de càrrega, logotip, Montserrat, Bloc 1 (tema global) i Bloc 2 (Inici).
 - Proper pas: Bloc 3 (Tècniques i detall: hangul protagonista, mostra del color del cinturó, filtres ordenats) i Bloc 4 (Poomsaes i Coreà), amb el criteri de senzillesa. Després, els ajustos que decideixi l'usuari.
 
 ## Fases
@@ -90,6 +90,7 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 | 30/11 | Tipografia Montserrat (la del logotip) dins l'app: `src/assets/fonts/montserrat-latin.woff2` (variable 400–700, 38 KB, OFL) + `@font-face` i `--ion-font-family` a `variables.css`. Sense npm. Cap font coreana | Coherència amb el logotip i funciona sense connexió. Android ja escriu el coreà amb Noto Sans KR, la que s'hauria triat |
 | 30/11 | Cinturó d'Inici simplificat: banda del color amb costures i barres daurades als Dans (sense nus, puntes ni hangul brodat). Trigrames de les poomsaes: prescindibles si anem justos | Menys CSS i menys risc amb la correcció estricta; el disseny pesa poc a la rúbrica |
 | 30/11 | **Criteri de disseny**: correcte i personalitzat, però sense passar-se; senzill i net. Cada element nou ha d'aportar més que el risc que afegeix | Ho demana l'usuari; la correcció és estricta amb "fer només el que es demana" i el disseny pesa poc a la rúbrica |
+| 04/12 | Imatges de les tècniques: captures de l'usuari (amb permís) en WebP de 600 px a `dojang-api/api/imatges/`, camp `imatge` (ruta relativa) només al detall; l'app la mostra sota la traducció, i si falla, "No s'ha pogut carregar la imatge." `generar.mjs` ja no esborra `api/imatges/`. Substitueix "cap imatge d'internet" de `01-idea.md` | Ho demana l'usuari; ~5 KB per imatge (303 KB les 56) |
 | 30/11 | Logotip "DOJANG" (SVG, `src/assets/dojang-text.svg`) a la barra de títol d'Inici en lloc del text "Inici"; la resta de pàgines, títol en text | Identitat a la portada sense repetir-lo a cada pàgina; SVG perquè sigui nítid a qualsevol mida |
 
 ## Pendents
@@ -107,6 +108,20 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 
 ## Registre de sessions
 <!-- Afegir a dalt de tot la sessió més recent -->
+### Sessió 5 — 2026-12-04
+- Resum: **imatges de les tècniques** (ajust de la Fase 9 demanat i aprovat per l'usuari en el mateix missatge).
+- Fet:
+  - Revisats i reanomenats els noms de les 86 captures de l'usuari (`Desktop/dojang-imgs`): 55 amb el `nom` de l'API, 30 amb `-fora-api` i 1 en dubte (`akumson kalchebi.png`), que l'usuari confirma que és Murup Koki (#78). Cobertura: **56 de 93 (60,2 %)**; en falten 37 (22 són de Bal Kisul/Tuio).
+  - API: 56 WebP (600 px, qualitat 75, 303 KB en total) a `api/imatges/`, convertits amb `sharp` instal·lat a una carpeta temporal (no és dependència de cap repo) · camp `imatge` a les 93 tècniques de `db.json` (buit si no en té) · `generar.mjs` conserva `api/imatges/` i treu `imatge` del llistat · README. Publicat per l'usuari (`d732e85`); Murup Koki, en un segon commit (`5a0e1dd`).
+  - App: `imatge?` a `Tecnica` · `TecnicaDetallPage`: imatge sota la traducció, amb `onError` → missatge · `TecnicaDetallPage.css` nou.
+  - Docs: `01-idea.md`, `03-api.md`, `moduls/tecnica-detall.md`, `07` (prova 25).
+  - Lint, `tsc` i build OK.
+- Pendent:
+  - Fer la prova 25 a l'emulador (amb connexió, sense connexió i tècnica sense imatge).
+  - Revisar els dubtes d'assignació (#13/#14, #18, #21/#22, #28, #51).
+- Problemes / notes:
+  - No hi ha cap conversor d'imatges instal·lat (ni Python): s'ha fet amb `sharp` fora dels repos.
+
 ### Sessió 4 — 2026-11-30
 - Resum: **Fase 9 començada**. Identitat visual: icona, pantalla de càrrega, logotip, Montserrat, tema global (Bloc 1) i Inici (Bloc 2). Tot validat per l'usuari a l'emulador.
 - Pla aprovat: nova Fase 9 "Disseny i ajustos" (l'entrega passa a Fase 10). Primer disseny en 4 blocs: 1 tema global · 2 Inici · 3 Tècniques i detall · 4 Poomsaes i Coreà, amb validació després de cada bloc. Direcció: fons blanc i negre com el logo; colors de cinturó per al nivell; blau `#033378` i vermell `#C60E31` de la icona per als detalls. El cinturó i les fonts es van simplificar durant la sessió (veure decisions).

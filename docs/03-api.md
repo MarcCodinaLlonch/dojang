@@ -20,7 +20,7 @@ Base: `https://marccodinallonch.github.io/dojang-api/api/` (constant `API_URL` a
 | Vocabulari | `vocabulari.json` | Coreà |
 | Números | `nombres.json` | Coreà |
 
-Regla: els llistats no porten camps que només es fan servir al detall (el vídeo de la tècnica, els requisits del cinturó). Només es demana el cinturó triat.
+Regla: els llistats no porten camps que només es fan servir al detall (el vídeo i la imatge de la tècnica, els requisits del cinturó). Només es demana el cinturó triat.
 
 ## Servei (`src/services/dojangService.ts`)
 Patró de RenfeLiveMap:
@@ -41,6 +41,7 @@ export interface Tecnica {
   categoria: string;  // id de Categoria
   grau: number;       // primer cinturó on surt: 1 Groc … 5 Vermell, 6 1r Dan, 7 2n Dan
   video?: string;     // només al detall; pot ser buit
+  imatge?: string;    // només al detall; ruta relativa a l'API ("imatges/ap-chagui.webp"); pot ser buida
 }
 
 export interface Poomsae { id: number; nom: string; hangul: string; fonetica: string; significat: string; video: string; }

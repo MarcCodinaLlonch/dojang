@@ -17,6 +17,7 @@ export interface Tecnica {
   categoria: string; // id de la Categoria
   grau: number; // primer cinturó on surt: 1 Groc … 5 Vermell, 6 1r Dan, 7 2n Dan
   video?: string; // només ve al detall; pot ser buit
+  imatge?: string; // només ve al detall; ruta relativa a l'API (p. ex. "imatges/ap-chagui.webp"); pot ser buida
 }
 
 export interface Poomsae {

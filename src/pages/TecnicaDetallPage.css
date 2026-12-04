@@ -1,0 +1,12 @@
+/* Imatge de la tècnica sota la traducció, a l'amplada de la targeta */
+.imatge-tecnica {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  border-radius: 8px;
+}
+
+.imatge-tecnica-error {
+  margin-top: 12px;
+  color: var(--ion-color-medium);
+}
