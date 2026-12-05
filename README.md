@@ -1,6 +1,7 @@
 <p align="center">
   <img src="assets/dojang-header-lletres-negres.png#gh-light-mode-only" width="320" alt="Dojang">
   <img src="assets/dojang-header-lletres-blanques.png#gh-dark-mode-only" width="320" alt="Dojang">
+  <br><br><br>
 </p>
 
 **Dojang és la teva llibreta de taekwondo de butxaca.** Consulta les tècniques i les poomsaes del programa oficial d'examen de la RFET, aprèn què volen dir els noms en coreà i repassa el que entra al teu proper examen de gup o de Dan, fins a 2n Dan.
