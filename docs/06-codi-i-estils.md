@@ -6,7 +6,7 @@
 - Indentació homogènia: abans de cada commit, `npm run lint:fix` (Prettier + ESLint de la plantilla de classe).
 - Un component per fitxer: `export default function NomPage() { … }` (estil RenfeLiveMap), props amb `interface NomPageProps`.
 - Pàgines a `src/pages/` amb el sufix `Page` (`SearchPage.tsx`); components a `src/components/` en PascalCase; API a `src/services/xxxService.ts`; interfícies a `src/types/`.
-- Variables i funcions en anglès i camelCase com a classe (`loadTrains`, `takePhoto`, `handleSubmit`); textos de la UI i comentaris en català.
+- Noms en camelCase. Els **patrons de classe en anglès**, igual que a classe: `load*` (càrregues amb loading/error, com `loadTrains`), `fetch*` (servei), `toggle*`, `on*` (props de callback), `takePhoto`, `loading`, `error`, `query`. Els **noms del domini en català**, com l'app, les rutes i les classes CSS (a classe també: `.cronometre`): `tecniques`, `cinturo`, `IniciPage`, `BotoDomino`, `llegirFotos`, `titolCami`. Decisió del 05/12: es documenta el que ja fa el codi en lloc de reanomenar-lo tot a l'entrega. Textos de la UI i comentaris en català.
 - 2 espais, cometes simples, punt i coma. Sense `any`.
 - Funcions curtes. Si una pàgina creix massa, extreure components reutilitzables.
 - Sense codi mort, sense `console.log` oblidats, sense imports no usats.

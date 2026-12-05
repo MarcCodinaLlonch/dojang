@@ -21,7 +21,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import AvisConnexio from '../components/AvisConnexio';
 import EstatCarrega from '../components/EstatCarrega';
-import { GRUPS_VOCABULARI, textCorea } from '../data/dojang';
+import { GRUPS_VOCABULARI, textCorea, toggleId } from '../data/dojang';
 import { fetchNombres, fetchVocabulari } from '../services/dojangService';
 import type { Nombre, Paraula } from '../types/dojang';
 import './CoreaPage.css';
@@ -86,7 +86,7 @@ export default function CoreaPage({ online }: CoreaPageProps): React.JSX.Element
 
   function toggleRevelada(clau: string) {
     if (!modeRepas) return;
-    setRevelades((prev) => (prev.includes(clau) ? prev.filter((item) => item !== clau) : [...prev, clau]));
+    setRevelades((prev) => toggleId(prev, clau));
   }
 
   function esVisible(clau: string) {
@@ -127,7 +127,7 @@ export default function CoreaPage({ online }: CoreaPageProps): React.JSX.Element
             <h2 className="titol-llista">Compta fins a 10</h2>
             <IonCard className="corea-bloc">
               <IonCardContent className="corea-nombres">
-                <IonGrid className="corea-nombres-grid">
+                <IonGrid>
                   <IonRow className="corea-nombres-capcalera">
                     <IonCol size="2">Nº</IonCol>
                     <IonCol>Coreà propi</IonCol>

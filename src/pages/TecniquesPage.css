@@ -1,8 +1,14 @@
-/* Cercador amb les cantonades arrodonides, com les targetes, i sense el padding lateral
-   d'Ionic perquè faci la mateixa amplada que les llistes */
-.tecniques-cercador {
+/* Cercador com les targetes (cantonades arrodonides, vora fina i sense ombra) i sense el padding
+   lateral d'Ionic perquè faci la mateixa amplada que les llistes. Amb ion-searchbar davant perquè
+   guanyi als estils d'Ionic, que a l'app compilada es carreguen després dels nostres */
+ion-searchbar.tecniques-cercador {
   --border-radius: 8px;
+  --box-shadow: none;
   padding-inline: 0;
+}
+
+ion-searchbar.tecniques-cercador .searchbar-input {
+  border: 1px solid var(--ion-border-color);
 }
 
 .tecniques-resum {

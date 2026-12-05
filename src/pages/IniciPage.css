@@ -7,11 +7,6 @@
 }
 
 /* === Requisits === */
-/* Sense el marge lateral de les targetes, perquè faci la mateixa amplada que les llistes */
-.inici-requisits {
-  margin-inline: 0;
-}
-
 /* Camí al cinturó: text a l'esquerra i cercle de progrés a la dreta */
 .inici-cami {
   display: flex;
@@ -22,36 +17,6 @@
 /* El cercle, una mica separat de la vora dreta perquè quedi més cap al centre */
 .inici-cami .indicador-requisits {
   margin-inline-end: 16px;
-}
-
-/* Als Dans, aire abans dels requisits en text */
-/* === Condicions de l'examen (només als Dans) === */
-.inici-condicions {
-  margin-top: 20px;
-}
-
-/* El mateix estil que "En progrés"; amb .inici-requisits davant perquè guanyi a l'h3 d'IonCardContent */
-.inici-requisits .inici-condicions h3 {
-  margin: 0 0 8px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--ion-color-medium);
-}
-
-.inici-condicions ul {
-  margin: 0;
-  padding-inline-start: 18px;
-}
-
-.inici-condicions li {
-  margin-bottom: 6px;
-  font-size: 0.875rem;
-  color: var(--ion-text-color);
-}
-
-.inici-condicions li:last-child {
-  margin-bottom: 0;
 }
 
 .inici-cami-text {
@@ -86,6 +51,35 @@
   margin: 4px 0 0;
   font-size: 0.85rem;
   color: var(--ion-color-medium);
+}
+
+/* === Condicions de l'examen (només als Dans) === */
+.inici-condicions {
+  margin-top: 20px;
+}
+
+/* El mateix estil que "En progrés"; amb .inici-requisits davant perquè guanyi a l'h3 d'IonCardContent */
+.inici-requisits .inici-condicions h3 {
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ion-color-medium);
+}
+
+.inici-condicions ul {
+  margin: 0;
+  padding-inline-start: 18px;
+}
+
+.inici-condicions li {
+  margin-bottom: 6px;
+  font-size: 0.875rem;
+  color: var(--ion-text-color);
+}
+
+.inici-condicions li:last-child {
+  margin-bottom: 0;
 }
 
 /* === Progrés per categoria === */

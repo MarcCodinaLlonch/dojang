@@ -1,7 +1,7 @@
 # Mòdul: Inici (el meu examen)
 
 - Ruta: `/inici`
-- Fitxers: `src/pages/IniciPage.tsx` + `IniciPage.css` (targeta de requisits sense marge lateral, a l'amplada de les llistes), `src/App.tsx` (cinturó objectiu i filtres), `src/components/EstatCarrega.tsx`, `src/components/FranjaCinturo.tsx` + `.css`, `src/components/IndicadorRequisits.tsx` + `.css`
+- Fitxers: `src/pages/IniciPage.tsx` + `IniciPage.css`, `src/App.tsx` (cinturó objectiu i filtres), `src/components/EstatCarrega.tsx`, `src/components/FranjaCinturo.tsx` + `.css`, `src/components/IndicadorRequisits.tsx` + `.css`
 - Estat: validat al navegador i a l'emulador (Fase 6, gups, Fase 8 i disseny de la Fase 9: logotip, cinturó i progrés)
 
 ## Què fa

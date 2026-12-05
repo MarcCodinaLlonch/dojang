@@ -32,6 +32,7 @@ Llegeix SEMPRE, a l'inici de cada sessió: aquest fitxer → `docs/seguiment.md`
 | `docs/agents.md` | Com treballem amb agents (protocol de sessió) |
 | `docs/seguiment.md` | Fases, estat actual, registre de sessions, pendents |
 | `docs/checklist-entrega.md` | Checklist final abans d'entregar |
+| `docs/captures/` | Captures de l'app per al README |
 | `docs/moduls/*.md` | Un doc per mòdul/pantalla, mantingut per l'agent |
 
 ## Stack (igual que a classe)

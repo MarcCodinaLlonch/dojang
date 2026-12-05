@@ -63,6 +63,11 @@ export function nomCinturo(id: number): string {
   return GRAUS.find((item) => item.cinturo === id)?.nom ?? '';
 }
 
+// Afegeix l'element a la llista si no hi és i el treu si hi és (dominades, files destapades del Mode repàs)
+export function toggleId<T>(ids: T[], id: T): T[] {
+  return ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id];
+}
+
 // "한글 (fonètica)" sense parèntesis buits si falta algun camp
 export function textCorea(hangul: string, fonetica: string): string {
   if (hangul && fonetica) return `${hangul} (${fonetica})`;

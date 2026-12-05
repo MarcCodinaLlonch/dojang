@@ -18,7 +18,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import AvisConnexio from '../components/AvisConnexio';
 import EstatCarrega from '../components/EstatCarrega';
 import TecnicaItem from '../components/TecnicaItem';
-import { TOTES, TOTS_ELS_EXAMENS } from '../data/dojang';
+import { TOTES, TOTS_ELS_EXAMENS, toggleId } from '../data/dojang';
 import { fetchCategories, fetchCinturo, fetchCinturons, fetchTecniques } from '../services/dojangService';
 import type { Categoria, Cinturo, CinturoResum, Tecnica } from '../types/dojang';
 import './TecniquesPage.css';
@@ -133,7 +133,7 @@ export default function TecniquesPage({
   }
 
   function toggleRevelada(id: number) {
-    setRevelades((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+    setRevelades((prev) => toggleId(prev, id));
   }
 
   return (

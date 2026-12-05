@@ -4,9 +4,9 @@
 > Regla: cap fase es comença sense que el seu pla estigui escrit aquí i aprovat per l'usuari.
 
 ## Estat actual
-- Fase: **9 — Disseny i ajustos** (Fases 0–8 tancades el 29/11, per davant del calendari)
-- Última sessió: 5 (04/12): imatges de les tècniques a l'API i al detall. Sessió 4 (30/11): Fets i validats: icona, pantalla de càrrega, logotip, Montserrat, Bloc 1 (tema global) i Bloc 2 (Inici).
-- Proper pas: Bloc 3 (Tècniques i detall: hangul protagonista, mostra del color del cinturó, filtres ordenats) i Bloc 4 (Poomsaes i Coreà), amb el criteri de senzillesa. Després, els ajustos que decideixi l'usuari.
+- Fase: **10 — Neteja i entrega** (Fases 0–8 tancades el 29/11; Fase 9 tancada el 05/12 sense més retocs)
+- Última sessió: 6 (05/12): retocs d'Inici (targeta "Camí al cinturó" amb cercle, condicions dels Dans), verd de completat, tab activa en degradat. Pujat (`846b933`).
+- Proper pas: **Fase 10, pas 9** (passos 2–8 fets, les 7 captures a `docs/captures/`) (pla aprovat el 05/12, a sota). Els blocs 3 i 4 de disseny queden substituïts pel pas 2 del pla (revisió visual, només ajustos petits).
 
 ## Fases
 | # | Fase | Objectiu | Validació | Estat |
@@ -20,7 +20,7 @@
 | 6 | Inici | Desplegable de cinturó + requisits + progrés + navegació a Tècniques filtrat | Flux principal complet | ☑ |
 | 7 | Natives | Network → provar al mòbil → Haptics → provar → Càmera + fotos → provar | Cada plugin provat al dispositiu | ☑ |
 | 8 | Errors i permisos | Tot `docs/07-errors-i-proves.md`, AndroidManifest | Totes les proves OK | ☑ |
-| 9 | Disseny i ajustos | Disseny a mida (primer el CSS; després, si cal, ajustos de contingut i funcionalitat) i proves de l'usuari | L'usuari valida cada pantalla | ☐ |
+| 9 | Disseny i ajustos | Disseny a mida (primer el CSS; després, si cal, ajustos de contingut i funcionalitat) i proves de l'usuari | L'usuari valida cada pantalla | ☑ |
 | 10 | Neteja i entrega | CSS sense sobrants, comentaris, `lint:fix`, README amb captures, APK a `apk/`, checklist, mail | `checklist-entrega.md` al 100% | ☐ |
 
 En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json` (hangul, fonètica, traducció, vídeos, gups) → `node generar.mjs` → push.
@@ -37,6 +37,85 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 | 7-9/12 | 10 (marge d'un dia per imprevistos) |
 
 **Abast tancat**: si una fase s'endarrereix, no s'hi afegeix res. Els extres de `01-idea.md` ("Fora d'abast") no es fan.
+
+## Pla de la Fase 10 — Neteja i entrega (aprovat per l'usuari el 05/12)
+Objectiu: entregar la versió que treu la màxima nota possible **sense afegir res nou**. Abast tancat: només tancar, polir, documentar i provar.
+
+### Requisits de l'enunciat i on estem
+| Requisit (`00-enunciat.md`) | Com el complim | Què falta |
+|---|---|---|
+| ≥3 pantalles, navegació clara | 4 tabs + detall `/tecniques/:id`, tornada enrere | Res (prova 2 amb l'APK) |
+| API externa, loading i errors visibles | `dojang-api` pròpia (aprovada pel professor), `EstatCarrega`, missatges i "Torna-ho a provar" | Res (proves 5–7 amb l'APK) |
+| Interacció amb les dades | Cerca, filtres Categoria/Examen, detall, "La domino", Mode repàs, progrés a Inici | Res |
+| Demanar només el que es mostra | Llistes resumides + detall per id (JSON estàtic: no hi ha `limit`/`fields`) | Explicar-ho al README |
+| ≥2 natives amb sentit (3a valorada) | Network, Haptics, Càmera | Explicar al README per què té sentit cadascuna |
+| Permisos justos i gestionats | Només `INTERNET`; la càmera fa servir l'app del sistema | Explicar-ho al mail |
+| `useState`/`useEffect`, components, routing | Arquitectura de classe (`02-arquitectura.md`) | Passada de lectura |
+| Persistència / extra (nivell alt) | `localStorage`: dominades, cinturó, fotos | Res |
+| Codi net, CSS sense sobrants | Lint net, cap classe sense ús ni `console.log` (05/12) | Repassar-ho després dels últims canvis |
+| GitHub sense `node_modules`, `npm install` funciona | `.gitignore` correcte | Provar un clon net |
+| APK que obre, mateixa versió que el codi, a `apk/` | — | **Generar-la** |
+| README complet amb captures | — | **Escriure'l** |
+| `docs/` + `CLAUDE.md` + checklist propi | Fet i al dia | Checklist al 100 % |
+| Mail: repo, APK, observacions, `docs/` | — | **Redactar-lo** |
+
+### Passos (en ordre)
+**Avui (05/12): deixar-ho tot llest menys l'APK final i les proves finals.**
+| # | Pas | Qui |
+|---|---|---|
+| 1 | **Tancar la Fase 9**: només els retocs que l'usuari consideri imprescindibles. Res de disseny nou | Usuari decideix |
+| 2 | **Revisió visual** de Tècniques, detall, Poomsaes i Coreà: res tallat, espais coherents amb Inici. L'agent proposa ajustos petits; l'usuari tria | Agent + usuari |
+| 3 | **Neteja de plantilla**: esborrar `drawable-v24/ic_launcher_foreground.xml` i `drawable/ic_launcher_background.xml` (si no els fa servir res) · `public/manifest.json` amb nom "Dojang" i sense icones que no existeixen (`assets/icon/icon.png`) | Agent |
+| 4 | **Passada de codi**: comentaris breus i útils, noms, ordre dels CSS, cap estil sobrant, cap codi mort. Sense refactors | Agent |
+| 5 | **API documentada**: secció nova a `03-api.md` "Com s'ha fet l'API i per què" (veure a sota) | Agent |
+| 6 | **Captures** per al README (Inici, Tècniques, detall amb foto, Poomsaes, Coreà, avís sense connexió) a `docs/captures/`, fetes a l'emulador | Usuari |
+| 7 | **README** a l'arrel: nom i descripció com per a un client, objectiu, funcionalitats, **l'API (resum de com s'ha fet i per què, amb enllaç a `03-api.md`)**, plugins i **per què té sentit cadascun**, **permisos (per què la càmera no en demana)**, com executar, com compilar i obrir Android, captures, crèdits (Montserrat OFL, icona `assets/icon-foreground.png`, imatges de les tècniques) | Agent (usuari revisa) |
+| 8 | **Mail redactat** (esquema a sota), a punt per enviar | Agent |
+| 9 | `npm run lint:fix` · `npx tsc --noEmit` · `ionic build` · **clon net** en una carpeta temporal (`npm install` + `ionic build`) | Agent |
+| 10 | Commit i push | Agent |
+
+**09/12 (el dia abans del límit): entrega i proves finals.**
+| # | Pas | Qui |
+|---|---|---|
+| 11 | Comprovar que l'API respon i que no hi ha canvis de codi pendents · `ionic build` + `npx cap sync android` | Agent |
+| 12 | **Generar l'APK** debug a Android Studio i copiar-la a `apk/Dojang-v1.0.apk` (`08-entorn-i-build.md`) | Usuari |
+| 13 | **Prova completa amb l'APK** instal·lada: totes les proves de `07-errors-i-proves.md` (inclosa la 25, pendent), especialment offline, mode avió a mitja càrrega, permís denegat a l'app Càmera del sistema, tancar i reobrir. L'agent n'anota els resultats | Usuari (agent anota) |
+| 14 | Si cal corregir alguna cosa: mínim canvi → **tornar a generar l'APK** (ha de ser la mateixa versió que el codi) | Agent + usuari |
+| 15 | `checklist-entrega.md` al 100 % · commit i push final (APK inclosa) | Agent + usuari |
+| 16 | **Enviar el mail** | Usuari |
+
+Marge: el 10/12 queda lliure per a imprevistos. Entrega abans de les 23:59.
+
+### Permís de càmera (revisat 05/12): està ben fet
+- **Com funciona**: l'app no declara `CAMERA`. Comprovat al codi del plugin (`CameraPlugin.kt`): si el permís no és al manifest, el plugin el dona per concedit i obre l'**app de càmera del sistema** (intent `IMAGE_CAPTURE`), que té el seu propi permís. És el que recomana Android per a apps que només volen fer una foto.
+- **Compleix "ni més ni menys"**: declarar `CAMERA` només perquè el tester el pugui denegar seria demanar un permís que no cal, i això baixa nota.
+- **Compleix "permisos denegats o indisponibilitat"**: `takePhoto()` amb `try/catch` → cancel·lar no és error · error de permís (si el sistema el retornés) → "Pots activar-lo a Ajustos" · qualsevol altre error (sense app de càmera, emulador sense càmera) → "No s'ha pogut fer la foto" · sense espai → "Esborra'n alguna". Provat: proves 8b, 9 i 21.
+- **Igual que a classe**: RenfeLiveMap fa servir `Camera.takePhoto` sense declarar `CAMERA`; nosaltres hi afegim la gestió d'errors.
+- **Únic risc**: que el corrector busqui el diàleg de permís i no el trobi. Per això s'explica al README (pas 7) i al mail (pas 8).
+
+### API: secció a `03-api.md` (pas 5)
+Recull en un sol lloc les decisions que ara són escampades per la taula de decisions:
+- **Per què pròpia**: no hi ha cap API pública de taekwondo amb el programa d'examen; aprovada pel professor per correu.
+- **Com es fa**: `db.json` (font única, editada a mà) → `node generar.mjs` → JSON estàtics a `api/` → push → GitHub Pages.
+- **Per què GitHub Pages**: gratuït, fiable, CORS obert (n'hi ha prou amb `fetch`), sense claus i sense límit de mida (My JSON Server tenia un límit d'uns 10 KB).
+- **Com es demana només el que es mostra**: com que és estàtic, no hi ha `limit`/`fields`; en canvi, els llistats ja es generen sense els camps de detall (vídeo, imatge, requisits) i el detall es demana per id (`tecniques/{id}.json`, `cinturons/{id}.json`).
+- **Dades**: font (programa RFET de Dan, gups segons el club), criteri del coreà (Kukkiwon), imatges WebP de 600 px (captures amb permís), vídeos de les poomsaes del canal oficial del Kukkiwon.
+- **Limitacions**: de només lectura; la caché de GitHub Pages (uns 10 minuts) pot fer que un canvi trigui a sortir.
+
+### Mail al professor (esquema)
+- URL del repositori GitHub i APK (adjunta o enllaç a `apk/` del repo).
+- Què és Dojang en dues frases i el flux principal per provar-la (triar cinturó a Inici → categoria → tècnica → "La domino" → foto).
+- Observacions per provar:
+  - API pròpia (`dojang-api` a GitHub Pages), aprovada per correu; sense claus.
+  - La càmera **no demana permís** perquè obre l'app Càmera del sistema; per això les proves de denegar-lo no hi apliquen (sí que s'ha provat denegar-lo a l'app Càmera, prova 8b).
+  - Android 17 pot mostrar "Nearby devices" als permisos: no és al nostre manifest, el concedeix el sistema (`04-natives-i-permisos.md`).
+  - Sense connexió: avís a dalt, les dades ja vistes es mantenen i "Torna-ho a provar" en cada error.
+- Referència a `docs/` (amb `CLAUDE.md` com a índex) i al checklist.
+
+### Regles d'aquesta fase
+- **Res de nou**: ni funcionalitats, ni dependències, ni refactors. Si sorgeix un error, s'arregla amb el mínim canvi i es documenta.
+- **API**: es pot omplir contingut (imatges, vídeos, coreà) fins a l'entrega sense tornar a fer l'APK, sempre dins els camps que ja existeixen; després de cada push, obrir l'app i comprovar que carrega. **Des de l'entrega fins a la nota, l'API queda congelada.**
+- La revisió del coreà amb el professor del club i els vídeos que falten van **en paral·lel** i no bloquegen l'entrega.
 
 ## Decisions preses
 | Data | Decisió | Motiu |
@@ -104,6 +183,9 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 | 04/12 | Llistes d'Inici i Tècniques com a blocs blancs arrodonits (`llista-bloc` a `App.css`); l'interruptor de Coreà, transparent (`llista-fons`). Es va provar de fer-les transparents i l'usuari ho va descartar | Coherència amb les targetes i el cercador |
 | 04/12 | Fons de les pàgines beix (`--dojang-fons` `#f4efe6` a `ion-content`); capçalera, tabs, targetes, llistes i desplegables, blancs. A partir d'ara, l'usuari demana els canvis de disseny d'un en un (sense el pla de blocs 3 i 4) | Ho demana l'usuari: contrast amb els blocs blancs |
 | 04/12 | Imatges de les tècniques: captures de l'usuari (amb permís) en WebP de 600 px a `dojang-api/api/imatges/`, camp `imatge` (ruta relativa) només al detall; l'app la mostra sota la traducció, i si falla, "No s'ha pogut carregar la imatge." `generar.mjs` ja no esborra `api/imatges/`. Substitueix "cap imatge d'internet" de `01-idea.md` | Ho demana l'usuari; ~5 KB per imatge (303 KB les 56) |
+| 05/12 | Fase 10, pas 4 (passada de codi): `IniciPage.css` reordenat per seccions (fora un comentari orfe) · `TecnicaDetallPage`: les dues condicions iguals seguides, en una · **noms**: el doc 06 ara descriu el que fa el codi (patrons de classe en anglès, `load*`/`fetch*`/`toggle*`/`on*`; noms del domini en català) en lloc de reanomenar-ho tot · `toggleId<T>` a `data/dojang.ts`, compartit per App (dominades) i el Mode repàs de Tècniques i Coreà (abans, la mateixa lògica 3 vegades) | Ho tria l'usuari (opció A i sí): coherència doc-codi sense refactor gran i sense codi repetit |
+| 05/12 | Fase 10, passos 6–8: 6 captures de l'usuari (emulador) a `docs/captures/` (la 07 arribada després, desada com a `07-sense-connexio.png`) · **README.md** a l'arrel (descripció, objectiu, funcionalitats, API i per què, natives i per què té sentit cadascuna, permisos i per què la càmera no en demana, execució, Android, captures, crèdits) · esborrany del mail (al final, a petició de l'usuari, com a `mail-entrega.txt` a l'escriptori i fora del projecte, perquè no és part de l'app; `CLAUDE.md` enllaça `docs/captures/`). A la captura 03 el cercador encara tenia ombra: `ion-searchbar` i `ion-list` no tenen shadow DOM i, a l'app compilada, els estils d'Ionic es carreguen després dels nostres i guanyen amb la mateixa especificitat → selectors `ion-searchbar.tecniques-cercador` i `ion-list.llista-bloc`. Comprovat amb `vite build` + `vite preview` | Pla de la Fase 10. Al navegador (`ionic serve`) es veia bé; només fallava a la versió compilada |
+| 05/12 | Fase 10, pas 2 (revisió visual amb captures): A) totes les targetes sense marge lateral (`ion-card { margin-inline: 0 }` a `App.css`; fora les regles d'Inici i Coreà que ho feien una a una) · B) cercador de Tècniques sense ombra i amb vora fina, com la resta · C) Coreà: fora el `padding-top: 20px` de la taula (classe `corea-nombres-grid` eliminada) | Ho tria l'usuari: coherència d'amplades i d'estil entre pantalles |
 | 05/12 | Icones de categoria definitives: les d'Ionicons de `data/dojang.ts` (substitueix "provisionals" del 28/11). Es va considerar portar SVG solts de Tabler | Ho decideix l'usuari: coherència visual i cap dependència nova |
 | 05/12 | Ratlla de la tab activa en degradat: vermell `tertiary` sòlid fins al 35 %, barreja fins al 65 % i blau `secondary` sòlid fins a la dreta (abans, vermell sòlid). `background` amb `linear-gradient` de 3px a dalt, a `App.css` (un `box-shadow` no admet degradats) | Ho demana l'usuari |
 | 05/12 | `success` passa de blau a maragda fosc `#12875a`: ✓ de dominada (Inici, Tècniques, Poomsaes) i barra i comptador d'una categoria completa a Inici. Només canvia `variables.css` | Ho tria l'usuari entre `#1f7a3a` (verd bosc) i `#12875a`. Es va descartar `#17af70` perquè sobre blanc només fa 2,8:1 de contrast; `#12875a` arriba a 4,5:1 |
@@ -120,8 +202,8 @@ En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json`
 - [ ] Completar els vídeos de les tècniques a `../dojang-api/db.json` (les 9 poomsaes ja en tenen, del canal oficial del Kukkiwon, des del 29/11; el coreà i la traducció de les 93 tècniques ja estan omplerts, pendents de la revisió final).
 - [x] Afegir els gups a `cinturons` (29/11).
 - [ ] Fase 9: ~~icona i pantalla de càrrega~~ · ~~Bloc 1 tema global~~ · ~~Bloc 2 Inici~~ · Bloc 3 Tècniques i detall · Bloc 4 Poomsaes i Coreà (trigrames prescindibles) · retocs que l'usuari vulgui fer a Inici · ajustos de contingut i funcionalitat que decideixi l'usuari.
-- [ ] Fase 10: al README, crèdits de Montserrat (OFL) i explicar `assets/icon-foreground.png` (origen de la icona i de la pantalla de càrrega, mides fetes a mà).
-- [ ] Fase 10: esborrar els fitxers de la icona antiga de Capacitor que ja no es fan servir (`drawable-v24/ic_launcher_foreground.xml`, `drawable/ic_launcher_background.xml`) i revisar `public/manifest.json` (nom i icones de la plantilla).
+- [x] (05/12, README) Fase 10: al README, crèdits de Montserrat (OFL) i explicar `assets/icon-foreground.png` (origen de la icona i de la pantalla de càrrega, mides fetes a mà).
+- [x] Fase 10, pas 3 (05/12): esborrades les icones antigues de Capacitor (`drawable-v24/ic_launcher_foreground.xml`, `drawable/ic_launcher_background.xml`, sense cap referència: la icona adaptativa fa servir `@mipmap`) · `public/manifest.json` amb el nom Dojang i només `favicon.png` · `favicon.png` (era el logo d'Ionic) refet a 64×64 des d'`assets/icon-foreground.png` amb PowerShell · `package.json`: versió 1.0.0 (com l'APK) i descripció de l'app (era "An Ionic project").
 - [ ] Fase 10: neteja (CSS i comentaris), README amb captures, APK a `apk/`, última prova completa amb l'APK, checklist i mail.
 - [ ] Observacions del mail: la càmera no demana permís (proves 8 i 10) i "Nearby devices" a Android 17 (`04`).
 - [x] Revisar la franja sense connexió a la fase de disseny: la icona queda molt enganxada al text (30/11, `AvisConnexio.css`).

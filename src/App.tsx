@@ -14,7 +14,7 @@ import { bodyOutline, footstepsOutline, homeOutline, languageOutline } from 'ion
 import { useEffect, useState } from 'react';
 import { Navigate, Route } from 'react-router-dom';
 
-import { TOTES, TOTS_ELS_EXAMENS } from './data/dojang';
+import { TOTES, TOTS_ELS_EXAMENS, toggleId } from './data/dojang';
 import CoreaPage from './pages/CoreaPage';
 import IniciPage from './pages/IniciPage';
 import PoomsaesPage from './pages/PoomsaesPage';
@@ -85,11 +85,6 @@ function llegirCinturo(): number | null {
   } catch {
     return null;
   }
-}
-
-// Afegeix l'id si no hi és i el treu si hi és
-function toggleId(ids: number[], id: number): number[] {
-  return ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id];
 }
 
 const App: React.FC = () => {

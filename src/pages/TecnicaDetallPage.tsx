@@ -111,38 +111,35 @@ export default function TecnicaDetallPage({
         )}
 
         {!loading && !error && tecnica && (
-          <IonCard>
-            <IonCardHeader>
-              <IonCardSubtitle>
-                {nomCategoria} · {nomGrau(tecnica.grau)}
-              </IonCardSubtitle>
-              <IonCardTitle>{tecnica.nom}</IonCardTitle>
-            </IonCardHeader>
-            <IonCardContent>
-              {corea && <p>{corea}</p>}
-              {tecnica.traduccio && <p>{tecnica.traduccio}</p>}
-
-              {/* Només les tècniques que en tenen; si no es pot carregar (p. ex. sense connexió), un avís */}
-              {tecnica.imatge &&
-                (errorImatge ? (
-                  <p className="imatge-tecnica-error">No s'ha pogut carregar la imatge.</p>
-                ) : (
-                  <img
-                    className="imatge-tecnica"
-                    src={API_URL + tecnica.imatge}
-                    alt={`${tecnica.nom}: posició final`}
-                    onError={() => setErrorImatge(true)}
-                  />
-                ))}
-
-              {/* Dins la targeta, com a Poomsaes: tanca la fitxa de la tècnica */}
-              <BotoDomino dominada={dominada} onClick={toggleDominada} />
-            </IonCardContent>
-          </IonCard>
-        )}
-
-        {!loading && !error && tecnica && (
           <>
+            <IonCard>
+              <IonCardHeader>
+                <IonCardSubtitle>
+                  {nomCategoria} · {nomGrau(tecnica.grau)}
+                </IonCardSubtitle>
+                <IonCardTitle>{tecnica.nom}</IonCardTitle>
+              </IonCardHeader>
+              <IonCardContent>
+                {corea && <p>{corea}</p>}
+                {tecnica.traduccio && <p>{tecnica.traduccio}</p>}
+
+                {/* Només les tècniques que en tenen; si no es pot carregar (p. ex. sense connexió), un avís */}
+                {tecnica.imatge &&
+                  (errorImatge ? (
+                    <p className="imatge-tecnica-error">No s'ha pogut carregar la imatge.</p>
+                  ) : (
+                    <img
+                      className="imatge-tecnica"
+                      src={API_URL + tecnica.imatge}
+                      alt={`${tecnica.nom}: posició final`}
+                      onError={() => setErrorImatge(true)}
+                    />
+                  ))}
+
+                {/* Dins la targeta, com a Poomsaes: tanca la fitxa de la tècnica */}
+                <BotoDomino dominada={dominada} onClick={toggleDominada} />
+              </IonCardContent>
+            </IonCard>
             <BotoVideo video={tecnica.video} online={online} />
             <FotoTecnica foto={fotos[tecnicaId]} onCanviarFoto={(foto) => onCanviarFoto(tecnicaId, foto)} />
           </>

@@ -9,7 +9,7 @@ Guarda quines tècniques i quines poomsaes domina l'usuari i ho manté encara qu
 
 ## Dades i estat
 - Font de dades: `localStorage`, claus `dojang-tecniques-dominades` i `dojang-poomsaes-dominades` → arrays d'ids (`[1, 5, 12]`).
-- Helpers comuns a `App.tsx` (fora del component): `llegirIds(clau)` (`JSON.parse` dins `try/catch`; dades malmeses o no numèriques → `[]`), `desarIds(clau, ids)` (dins `try/catch`; si no hi ha espai, l'app continua amb l'estat en memòria) i `toggleId(ids, id)`.
+- Helpers comuns a `App.tsx` (fora del component): `llegirIds(clau)` (`JSON.parse` dins `try/catch`; dades malmeses o no numèriques → `[]`), `desarIds(clau, ids)` (dins `try/catch`; si no hi ha espai, l'app continua amb l'estat en memòria). `toggleId(ids, id)` és a `data/dojang.ts` (des del 05/12) perquè també la fan servir les files destapades del Mode repàs de Tècniques i Coreà.
 - `useState` amb lectura mandrosa per a cada llista + un `useEffect` per llista que desa quan canvia.
 - `toggleTecnicaDominada(id)` i `togglePoomsaeDominada(id)`.
 - Props: `tecniquesDominades` → `TecniquesPage` i `TecnicaDetallPage`; `onToggleDominada` → `TecnicaDetallPage`. `poomsaesDominades` + `onToggleDominada` → `PoomsaesPage`.

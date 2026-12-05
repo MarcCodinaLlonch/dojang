@@ -7,7 +7,7 @@
 ## Què fa
 - Interruptor **Mode repàs** a dalt, en un bloc blanc arrodonit (`llista-bloc`, com els filtres de Tècniques).
 - Els títols **Compta fins a 10** i **Diccionari** van fora de la caixa, sobre el fons beix i en negreta (`titol-llista` d'`App.css`, com a Inici; des del 04/12).
-- **Compta fins a 10** (`IonCard` sense capçalera ni marge lateral, `.corea-bloc`): taula blanca (`IonGrid`) de 3 columnes (Nº | coreà propi | sino-coreà): capçalera petita en gris, files separades per una ratlla fina i, a cada cel·la, el hangul gran amb la fonètica petita en gris a sota (`cellaCorea()`). En Mode repàs, un "?" en gris clar. Des del 04/12 (abans, fons amb degradat blau).
+- **Compta fins a 10** (`IonCard` sense capçalera, `.corea-bloc`; el marge lateral de les targetes el treu `App.css` per a tota l'app): taula blanca (`IonGrid`) de 3 columnes (Nº | coreà propi | sino-coreà): capçalera petita en gris, files separades per una ratlla fina i, a cada cel·la, el hangul gran amb la fonètica petita en gris a sota (`cellaCorea()`). En Mode repàs, un "?" en gris clar. Des del 04/12 (abans, fons amb degradat blau).
 - **Diccionari** (`IonList` amb `llista-bloc`, ja no dins una targeta): les 36 paraules agrupades (`IonItemGroup` + `IonItemDivider`, amb el nom del grup en negreta i fosc, `.corea-grup`) en Al dojang, Tècniques, Nivells, Direccions i Parts del cos. Cada paraula: nom, 한글 (fonètica) i significat.
 - **Mode repàs** (decisió B-a, afecta les dues targetes): als números només es veu la xifra (les columnes coreanes mostren "?"); al diccionari, només el nom. Tocar una fila la destapa o la tapa. En desactivar-lo, es tornen a tapar totes. Text d'ajuda "Toca una targeta per veure'n la traducció.".
 

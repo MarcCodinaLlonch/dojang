@@ -1,7 +1,7 @@
 {
   "name": "dojang",
   "private": true,
-  "version": "0.0.1",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -47,5 +47,5 @@
     "vite": "^8.0.0"
   },
   "prettier": "@ionic/prettier-config",
-  "description": "An Ionic project"
+  "description": "Dojang: tècniques, poomsaes i vocabulari coreà del programa d'examen de taekwondo (RFET), fins a 2n Dan"
 }

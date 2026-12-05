@@ -28,8 +28,9 @@ ion-content {
   font-weight: 700;
 }
 
-/* Llistes com a bloc blanc amb vora i cantonades arrodonides, com les targetes (Inici, Tècniques i Coreà) */
-.llista-bloc {
+/* Llistes com a bloc blanc amb vora i cantonades arrodonides, com les targetes (Inici, Tècniques i Coreà).
+   Amb ion-list davant perquè guanyi als estils d'Ionic, que a l'app compilada es carreguen després */
+ion-list.llista-bloc {
   margin-bottom: 16px;
   border: 1px solid var(--ion-border-color);
   border-radius: 8px;
@@ -55,8 +56,9 @@ ion-tab-button.tab-selected ion-label {
 }
 
 /* === Targetes === */
-/* Planes, amb vora fina en lloc d'ombra */
+/* Planes, amb vora fina en lloc d'ombra, i sense marge lateral perquè facin la mateixa amplada que les llistes */
 ion-card {
+  margin-inline: 0;
   border: 1px solid var(--ion-border-color);
   border-radius: 8px;
   box-shadow: none;
