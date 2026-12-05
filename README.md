@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/dojang-header-fosc.png">
+    <img src="assets/dojang-header-clar.png" width="320" alt="Dojang">
+  </picture>
+</p>
+
 # Dojang
 
 **Dojang és la teva llibreta de taekwondo de butxaca.** Consulta les tècniques i les poomsaes del programa oficial d'examen de la RFET, aprèn què volen dir els noms en coreà i repassa el que entra al teu proper examen de gup o de Dan, fins a 2n Dan.
@@ -81,5 +88,5 @@ La carpeta [`docs/`](docs/) recull tot el procés: requisits, idea, arquitectura
 ## Crèdits
 - Tipografia **Montserrat** (SIL Open Font License), inclosa a l'app perquè funcioni sense connexió.
 - Icones de la interfície: **Ionicons**.
-- Icona de l'app, pantalla de càrrega i logotip "DOJANG" de la capçalera (`src/assets/dojang-header.webp`): disseny propi (`assets/icon-foreground.png`). Les mides d'Android es van fer a mà a partir d'aquesta imatge.
+- Icona de l'app, pantalla de càrrega i logotip "DOJANG" de la capçalera (`src/assets/dojang-header.webp`; al README, `assets/dojang-header-clar.png` i `-fosc.png`, transparents, segons el tema): disseny propi (`assets/icon-foreground.png`). Les mides d'Android es van fer a mà a partir d'aquesta imatge.
 - Contingut: programa oficial d'examen de la RFET i Kukkiwon.
