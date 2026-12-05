@@ -1,8 +1,6 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/dojang-header-lletres-blanques.png">
-    <img src="assets/dojang-header-lletres-negres.png" width="320" alt="Dojang">
-  </picture>
+  <img src="assets/dojang-header-lletres-negres.png#gh-light-mode-only" width="320" alt="Dojang">
+  <img src="assets/dojang-header-lletres-blanques.png#gh-dark-mode-only" width="320" alt="Dojang">
 </p>
 
 # Dojang
