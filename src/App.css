@@ -43,9 +43,11 @@ ion-content {
 }
 
 /* === Barra de tabs === */
-/* La tab activa porta una ratlla vermella a dalt */
+/* La tab activa porta una ratlla a dalt: vermell a l'esquerra i blau a la dreta,
+   amb la barreja només al tram del mig (35 %–65 %) */
 ion-tab-button.tab-selected {
-  box-shadow: inset 0 3px 0 var(--ion-color-tertiary);
+  background: linear-gradient(to right, var(--ion-color-tertiary) 35%, var(--ion-color-secondary) 65%) top / 100%
+    3px no-repeat;
 }
 
 ion-tab-button.tab-selected ion-label {

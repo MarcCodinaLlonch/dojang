@@ -132,6 +132,10 @@ export default function IniciPage({
     ? detall.tecniques.filter((id) => tecniquesDominades.includes(id)).length +
       detall.poomsaes.filter((id) => poomsaesDominades.includes(id)).length
     : 0;
+  const requisitsFalten = totalRequisits - requisitsDominats;
+  const completat = totalRequisits > 0 && requisitsFalten === 0;
+  // "Camí al cinturó Groc", però "Camí al 1r Dan"
+  const titolCami = detall ? `Camí al ${detall.tipus === 'dan' ? '' : 'cinturó '}${detall.nom}` : '';
 
   // Sense connexió fallen les dues càrregues: un sol "Torna-ho a provar" les repeteix totes dues
   function reintentar() {
@@ -191,10 +195,36 @@ export default function IniciPage({
                 <IonCard className="inici-requisits">
                   <FranjaCinturo id={detall.id} />
                   <IonCardContent>
-                    <IndicadorRequisits cinturo={detall.id} dominats={requisitsDominats} total={totalRequisits} />
+                    {/* Text a l'esquerra i cercle de progrés a la dreta */}
+                    <div className="inici-cami">
+                      <div className="inici-cami-text">
+                        <h2>{titolCami}</h2>
+                        {completat ? (
+                          <p className="inici-cami-estat inici-cami-completat">
+                            Completat <IonIcon icon={checkmarkCircle} aria-hidden="true" />
+                          </p>
+                        ) : (
+                          <p className="inici-cami-estat">En progrés</p>
+                        )}
+                        {requisitsFalten > 0 && (
+                          <p className="inici-cami-falten">
+                            {requisitsFalten === 1 ? 'Et falta 1 requisit' : `Et falten ${requisitsFalten} requisits`}
+                          </p>
+                        )}
+                      </div>
+                      <IndicadorRequisits cinturo={detall.id} dominats={requisitsDominats} total={totalRequisits} />
+                    </div>
                     {/* A l'API els requisits són un sol text separat per " · "; als gups és buit */}
-                    {detall.requisits &&
-                      detall.requisits.split(' · ').map((requisit) => <p key={requisit}>{requisit}</p>)}
+                    {detall.requisits && (
+                      <div className="inici-condicions">
+                        <h3>Condicions de l'examen</h3>
+                        <ul>
+                          {detall.requisits.split(' · ').map((requisit) => (
+                            <li key={requisit}>{requisit}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                   </IonCardContent>
                 </IonCard>
 

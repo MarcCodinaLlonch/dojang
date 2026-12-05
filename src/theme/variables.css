@@ -39,13 +39,14 @@
   --ion-color-tertiary-shade: #ae0c2b;
   --ion-color-tertiary-tint: #cc2646;
 
-  /* "La domino" i el ✓: el blau de la icona */
-  --ion-color-success: #033378;
-  --ion-color-success-rgb: 3, 51, 120;
+  /* Completat: el ✓ de "La domino" i la barra d'una categoria acabada.
+     Maragda fosc: prou fosc per llegir-se sobre blanc (contrast 4,5:1) */
+  --ion-color-success: #12875a;
+  --ion-color-success-rgb: 18, 135, 90;
   --ion-color-success-contrast: #ffffff;
   --ion-color-success-contrast-rgb: 255, 255, 255;
-  --ion-color-success-shade: #032d6a;
-  --ion-color-success-tint: #1c4786;
+  --ion-color-success-shade: #10774f;
+  --ion-color-success-tint: #2a936a;
 
   /* Errors: vermell ataronjat, perquè no es confongui amb el vermell de la icona */
   --ion-color-danger: #d4380d;
@@ -68,5 +69,5 @@
   --ion-border-color: #e3e3e3;
   /* Fons de les pàgines (només el del contingut): beix suau perquè les targetes blanques destaquin */
   --dojang-fons: #f4efe6;
-  --dojang-gruix-cinturo: 6px;
+  --dojang-gruix-cinturo: 4px;
 }
