@@ -5,7 +5,7 @@
 
 ## Estat actual
 - Fase: **10 — Neteja i entrega** (Fases 0–8 tancades el 29/11; Fase 9 tancada el 05/12 sense més retocs)
-- Última sessió: 6 (05/12): retocs d'Inici (targeta "Camí al cinturó" amb cercle, condicions dels Dans), verd de completat, tab activa en degradat. Pujat (`846b933`).
+- Última sessió: 6 (05/12): Fase 9 tancada (retocs d'Inici, colors, tab) i Fase 10 feta fins al pas 10 (revisió visual, neteja, codi, docs de l'API, README, captures, clon net). Tot pujat (`fb420eb`).
 - Proper pas: **09/12: Fase 10, passos 11–16** (APK, prova completa, checklist i mail). Avui (05/12) fets els passos 1–10: tot pujat a GitHub.
 
 ## Fases
@@ -202,15 +202,32 @@ Recull en un sol lloc les decisions que ara són escampades per la taula de deci
 - [ ] Revisar amb el professor del club el programa de gups (afegit a l'API el 29/11 a partir del programa d'un altre gimnàs) i el coreà de les 9 tècniques del club (85–93, esborrany).
 - [ ] Completar els vídeos de les tècniques a `../dojang-api/db.json` (les 9 poomsaes ja en tenen, del canal oficial del Kukkiwon, des del 29/11; el coreà i la traducció de les 93 tècniques ja estan omplerts, pendents de la revisió final).
 - [x] Afegir els gups a `cinturons` (29/11).
-- [ ] Fase 9: ~~icona i pantalla de càrrega~~ · ~~Bloc 1 tema global~~ · ~~Bloc 2 Inici~~ · Bloc 3 Tècniques i detall · Bloc 4 Poomsaes i Coreà (trigrames prescindibles) · retocs que l'usuari vulgui fer a Inici · ajustos de contingut i funcionalitat que decideixi l'usuari.
+- [x] (05/12, Fase 9 tancada; els blocs 3 i 4 substituïts per la revisió visual del pas 2 de la Fase 10) Fase 9: ~~icona i pantalla de càrrega~~ · ~~Bloc 1 tema global~~ · ~~Bloc 2 Inici~~ · Bloc 3 Tècniques i detall · Bloc 4 Poomsaes i Coreà (trigrames prescindibles) · retocs que l'usuari vulgui fer a Inici · ajustos de contingut i funcionalitat que decideixi l'usuari.
 - [x] (05/12, README) Fase 10: al README, crèdits de Montserrat (OFL) i explicar `assets/icon-foreground.png` (origen de la icona i de la pantalla de càrrega, mides fetes a mà).
 - [x] Fase 10, pas 3 (05/12): esborrades les icones antigues de Capacitor (`drawable-v24/ic_launcher_foreground.xml`, `drawable/ic_launcher_background.xml`, sense cap referència: la icona adaptativa fa servir `@mipmap`) · `public/manifest.json` amb el nom Dojang i només `favicon.png` · `favicon.png` (era el logo d'Ionic) refet a 64×64 des d'`assets/icon-foreground.png` amb PowerShell · `package.json`: versió 1.0.0 (com l'APK) i descripció de l'app (era "An Ionic project").
-- [ ] Fase 10: neteja (CSS i comentaris), README amb captures, APK a `apk/`, última prova completa amb l'APK, checklist i mail.
-- [ ] Observacions del mail: la càmera no demana permís (proves 8 i 10) i "Nearby devices" a Android 17 (`04`).
+- [ ] Fase 10: ~~neteja (CSS i comentaris)~~ · ~~README amb captures~~ (05/12) · APK a `apk/` · última prova completa amb l'APK · checklist · mail (09/12).
+- [x] (05/12, ja al mail de l'escriptori) Observacions del mail: la càmera no demana permís (proves 8 i 10) i "Nearby devices" a Android 17 (`04`).
 - [x] Revisar la franja sense connexió a la fase de disseny: la icona queda molt enganxada al text (30/11, `AvisConnexio.css`).
 
 ## Registre de sessions
 <!-- Afegir a dalt de tot la sessió més recent -->
+### Sessió 6 — 2026-12-05
+- Resum: **Fase 9 tancada** (últims retocs de disseny) i **Fase 10 feta fins al pas 10** (tot menys l'APK, la prova final, el checklist i el mail, que queden per al 09/12).
+- Pla aprovat: pla de la Fase 10 (secció a dalt), revisat a petició de l'usuari: tot el possible el 05/12 i només l'entrega i les proves finals el 09/12.
+- Fet:
+  - **Disseny (Fase 9)**: icones de categoria definitives (Ionicons) · ratlla de la tab activa en degradat vermell → blau (barreja 35–65 %) · `success` a maragda fosc `#12875a` (✓ i categoria completa) · franja de la capçalera a 4px · Inici: targeta "Camí al cinturó X / al 1r Dan" (estat, requisits que falten) amb el cercle complet a la dreta i "Requisits completats" a dins · Dans: "Condicions de l'examen" en llista. Commits `51deeba` i `846b933`.
+  - **Revisió** de l'app contra l'enunciat i la rúbrica (nota orientativa ~9 amb la Fase 10 feta) i **permís de càmera** comprovat al codi del plugin (`CameraPlugin.kt`): sense `CAMERA` al manifest obre l'app de càmera del sistema; compleix "ni més ni menys" i és com a classe.
+  - **Fase 10, passos 1–10**: Fase 9 tancada · revisió visual amb captures (targetes sense marge lateral, cercador pla, taula de Coreà) · neteja de plantilla (icones antigues de Capacitor, `manifest.json`, favicon, `package.json` 1.0.0) · passada de codi (`IniciPage.css` ordenat, `toggleId` compartit, doc 06 amb la convenció de noms real) · `03-api.md`: "Com s'ha fet l'API i per què" · 7 captures de l'usuari a `docs/captures/` · `README.md` · esborrany del mail · clon net OK · commits `0744890` i `fb420eb`, pujats.
+- Pendent:
+  - **09/12**: passos 11–16 del pla: `ionic build` + `cap sync` → APK `apk/Dojang-v1.0.apk` (usuari) → prova completa de `07` amb l'APK, inclosa la 25 (usuari; l'agent anota) → arranjaments mínims i APK nova si cal → `checklist-entrega.md` al 100 % i push final → enviar el mail.
+  - Refer `docs/captures/03-tecniques.png` amb l'APK nova (la d'ara mostra el cercador amb l'ombra antiga).
+  - En paral·lel, sense bloquejar: revisió del coreà i dels gups amb el professor, vídeos de tècniques que falten, dubtes d'assignació d'imatges (sessió 5). L'API queda congelada des de l'entrega fins a la nota.
+- Problemes / notes:
+  - **Estils d'Ionic a l'app compilada**: els components sense shadow DOM (`ion-searchbar`, `ion-list`, `ion-card-content`) carreguen els seus estils després dels nostres, i amb la mateixa especificitat guanyen ells. Al navegador (`ionic serve`) no es nota. Solució: selector amb l'etiqueta (`ion-searchbar.classe`) o amb una classe pare. Comprovar els canvis de CSS amb `vite build` + `vite preview`, no només amb `ionic serve`.
+  - Chrome headless (captures de l'agent) té una amplada mínima de finestra: amb 390px la pàgina surt tallada. Fer-les a 520px.
+  - L'usuari ja té `ionic serve` obert al port 8100: no se'n pot engegar un altre (Vite ho bloqueja); fer servir aquell.
+  - El mail d'entrega no forma part del projecte: és a l'escriptori de l'usuari (`mail-entrega.txt`).
+
 ### Sessió 5 — 2026-12-04
 - Resum: **imatges de les tècniques** (ajust de la Fase 9 demanat i aprovat per l'usuari en el mateix missatge).
 - Fet:
