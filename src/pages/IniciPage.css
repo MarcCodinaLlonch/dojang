@@ -6,6 +6,12 @@
   width: auto;
 }
 
+/* === Requisits === */
+/* Sense el marge lateral de les targetes, perquè faci la mateixa amplada que les llistes */
+.inici-requisits {
+  margin-inline: 0;
+}
+
 /* === Progrés per categoria === */
 .inici-progres {
   height: 6px;

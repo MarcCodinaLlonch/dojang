@@ -2,6 +2,8 @@ import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { IonButton, IonIcon } from '@ionic/react';
 import { checkmarkCircleOutline, closeCircleOutline } from 'ionicons/icons';
 
+import './BotoDomino.css';
+
 interface BotoDominoProps {
   dominada: boolean;
   onClick: () => void;
@@ -26,14 +28,12 @@ export default function BotoDomino({ dominada, onClick }: BotoDominoProps): Reac
 
   return (
     <IonButton
-      className="ion-margin-top"
+      className={`ion-margin-top boto-app${dominada ? ' boto-domino-feta' : ''}`}
       expand="block"
-      color={dominada ? 'medium' : 'success'}
-      fill={dominada ? 'outline' : 'solid'}
       onClick={marcar}
     >
       <IonIcon slot="start" icon={dominada ? closeCircleOutline : checkmarkCircleOutline} />
-      {dominada ? 'Ja no la domino' : 'La domino'}
+      {dominada ? 'No la domino' : 'La domino'}
     </IonButton>
   );
 }

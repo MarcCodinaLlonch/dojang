@@ -8,7 +8,7 @@ import {
   sparklesOutline,
 } from 'ionicons/icons';
 
-// Icona de cada categoria de l'API (per id). Provisionals: es poden canviar
+// Icona de cada categoria de l'API (per id), totes d'Ionicons
 const ICONES_CATEGORIA: Record<string, string> = {
   sogui: accessibilityOutline,
   maki: shieldOutline,
@@ -22,15 +22,15 @@ const ICONES_CATEGORIA: Record<string, string> = {
 export const TOTES = 'totes';
 export const TOTS_ELS_EXAMENS = 0; // cap id de cinturó és 0
 
-// Nom del camp "grau" de les tècniques (el primer cinturó on surten)
+// Nom del camp "grau" de les tècniques (el primer cinturó on surten) i id del cinturó a l'API
 const GRAUS = [
-  { valor: 1, nom: 'Groc' },
-  { valor: 2, nom: 'Taronja' },
-  { valor: 3, nom: 'Verd' },
-  { valor: 4, nom: 'Blau' },
-  { valor: 5, nom: 'Vermell' },
-  { valor: 6, nom: '1r Dan' },
-  { valor: 7, nom: '2n Dan' },
+  { valor: 1, nom: 'Groc', cinturo: 1 },
+  { valor: 2, nom: 'Taronja', cinturo: 2 },
+  { valor: 3, nom: 'Verd', cinturo: 3 },
+  { valor: 4, nom: 'Blau', cinturo: 4 },
+  { valor: 5, nom: 'Vermell', cinturo: 5 },
+  { valor: 6, nom: '1r Dan', cinturo: 101 },
+  { valor: 7, nom: '2n Dan', cinturo: 102 },
 ];
 
 // Aspecte de cada cinturó de l'API (per id): color (classe de FranjaCinturo.css) i barres daurades dels Dans
@@ -56,6 +56,11 @@ export function iconaCategoria(id: string): string {
 
 export function nomGrau(grau: number): string {
   return GRAUS.find((item) => item.valor === grau)?.nom ?? `Grau ${grau}`;
+}
+
+// Nom d'un cinturó a partir del seu id de l'API (p. ex. el camp "cinturo" de les poomsaes)
+export function nomCinturo(id: number): string {
+  return GRAUS.find((item) => item.cinturo === id)?.nom ?? '';
 }
 
 // "한글 (fonètica)" sense parèntesis buits si falta algun camp

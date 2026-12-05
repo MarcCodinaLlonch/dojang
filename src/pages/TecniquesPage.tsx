@@ -21,6 +21,7 @@ import TecnicaItem from '../components/TecnicaItem';
 import { TOTES, TOTS_ELS_EXAMENS } from '../data/dojang';
 import { fetchCategories, fetchCinturo, fetchCinturons, fetchTecniques } from '../services/dojangService';
 import type { Categoria, Cinturo, CinturoResum, Tecnica } from '../types/dojang';
+import './TecniquesPage.css';
 
 interface TecniquesPageProps {
   online: boolean;
@@ -154,11 +155,12 @@ export default function TecniquesPage({
         {!loading && !error && (
           <>
             <IonSearchbar
+              className="tecniques-cercador"
               value={query}
               placeholder="Cerca pel nom o la traducció"
               onIonInput={(event) => setQuery(event.detail.value ?? '')}
             />
-            <IonList>
+            <IonList className="llista-bloc">
               <IonItem>
                 <IonSelect
                   label="Categoria"
@@ -206,7 +208,7 @@ export default function TecniquesPage({
 
             {examenLlest && (
               <IonText color="medium">
-                <p>
+                <p className="tecniques-resum">
                   {tecniquesFiltrades.length} de {tecniques.length} tècniques
                 </p>
                 {modeRepas && <p>Toca una targeta per veure&apos;n la traducció.</p>}
@@ -231,7 +233,7 @@ export default function TecniquesPage({
                   <p>No hi ha cap tècnica amb aquests filtres.</p>
                 </IonText>
               ) : (
-                <IonList>
+                <IonList className="llista-bloc">
                   {tecniquesFiltrades.map((tecnica) => (
                     <TecnicaItem
                       key={tecnica.id}

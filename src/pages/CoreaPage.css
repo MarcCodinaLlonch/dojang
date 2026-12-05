@@ -1,0 +1,50 @@
+/* === Compta fins a 10 === */
+/* Targeta sense el marge d'Ionic, a l'amplada de les llistes i enganxada al seu títol (fora de la caixa) */
+.corea-bloc {
+  margin-inline: 0;
+  margin-top: 0;
+}
+
+/* Taula blanca com les llistes: capçalera grisa, files separades per una ratlla fina i el hangul destacat */
+.corea-nombres {
+  color: var(--ion-text-color);
+}
+
+.corea-nombres-capcalera ion-col {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ion-color-medium);
+}
+
+.corea-nombres-fila {
+  align-items: center;
+  border-top: 1px solid var(--ion-border-color);
+}
+
+.corea-nombres-hangul {
+  display: block;
+  font-size: 1.15rem;
+}
+
+.corea-nombres-fonetica {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ion-color-medium);
+}
+
+/* En Mode repàs, el "?" en gris clar fins que es toca la fila */
+.corea-nombres-amagat {
+  font-size: 1.15rem;
+  color: var(--ion-color-medium-tint);
+}
+
+.corea-nombres-grid {
+  padding-top: 20px;
+}
+
+/* === Diccionari === */
+/* Nom de cada grup ("Al dojang", "Tècniques"…) en negreta i fosc, perquè es llegeixi per blocs */
+.corea-grup {
+  --color: var(--ion-text-color);
+  font-weight: 700;
+}

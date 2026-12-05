@@ -152,6 +152,8 @@ export default function TecnicaDetallPage({
           isOpen={missatgeToast !== ''}
           message={missatgeToast}
           duration={1500}
+          position="bottom"
+          positionAnchor="barra-tabs"
           onDidDismiss={() => setMissatgeToast('')}
         />
       </IonContent>

@@ -44,10 +44,10 @@ export interface Tecnica {
   imatge?: string;    // només al detall; ruta relativa a l'API ("imatges/ap-chagui.webp"); pot ser buida
 }
 
-export interface Poomsae { id: number; nom: string; hangul: string; fonetica: string; significat: string; video: string; }
+export interface Poomsae { id: number; nom: string; hangul: string; fonetica: string; significat: string; cinturo: number /* id del cinturó al qual pertany */; video: string; }
 
 export interface CinturoResum { id: number; nom: string; tipus: 'gup' | 'dan'; ordre: number; }
-export interface Cinturo extends CinturoResum { poomsaes: number[]; tecniques: number[] /* acumulades; filtre "Examen" */; requisits: string; poomsaeObligatoria?: number; }
+export interface Cinturo extends CinturoResum { poomsaes: number[]; tecniques: number[] /* acumulades; filtre "Examen" */; requisits: string /* només Dans, separat per " · "; buit als gups */; poomsaeObligatoria?: number; }
 
 export interface Paraula { id: number; nom: string; hangul: string; fonetica: string; significat: string; tipus: string; }
 

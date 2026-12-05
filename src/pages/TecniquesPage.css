@@ -1,0 +1,10 @@
+/* Cercador amb les cantonades arrodonides, com les targetes, i sense el padding lateral
+   d'Ionic perquè faci la mateixa amplada que les llistes */
+.tecniques-cercador {
+  --border-radius: 8px;
+  padding-inline: 0;
+}
+
+.tecniques-resum {
+  margin-left: 5px;
+}

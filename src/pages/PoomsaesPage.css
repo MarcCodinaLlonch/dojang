@@ -1,0 +1,32 @@
+/* Franja del cinturó més prima que a Inici (un 25 % menys: 30px → 22.5px), perquè n'hi ha 9 seguides */
+.poomsae-targeta .franja-cinturo {
+  height: 22.5px;
+}
+
+/* "La domino" i "Vídeo" en una sola fila, cadascun una mica menys de la meitat */
+.poomsae-botons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.poomsae-botons ion-button {
+  flex: 0 0 48%;
+}
+
+/* L'avís "Necessites connexió…" va a sota, a tota l'amplada */
+.poomsae-botons ion-text {
+  flex-basis: 100%;
+}
+/* ✓ de dominada centrada a l'alçada del nom, 5px a la dreta, sense fer més alt el títol */
+.poomsae-titol {
+  display: flex;
+  align-items: center;
+}
+
+.poomsae-check {
+  flex-shrink: 0;
+  margin-inline-start: 5px;
+  font-size: 1em;
+  transform: translateY(2px);
+}

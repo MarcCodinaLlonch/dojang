@@ -26,6 +26,7 @@ export interface Poomsae {
   hangul: string;
   fonetica: string;
   significat: string;
+  cinturo: number; // id del cinturó al qual pertany (franja i nom a Poomsaes)
   video: string;
 }
 

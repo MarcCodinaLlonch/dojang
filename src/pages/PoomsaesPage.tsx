@@ -19,9 +19,11 @@ import AvisConnexio from '../components/AvisConnexio';
 import BotoDomino from '../components/BotoDomino';
 import BotoVideo from '../components/BotoVideo';
 import EstatCarrega from '../components/EstatCarrega';
-import { textCorea } from '../data/dojang';
+import FranjaCinturo from '../components/FranjaCinturo';
+import { nomCinturo, textCorea } from '../data/dojang';
 import { fetchPoomsaes } from '../services/dojangService';
 import type { Poomsae } from '../types/dojang';
+import './PoomsaesPage.css';
 
 interface PoomsaesPageProps {
   online: boolean;
@@ -82,19 +84,31 @@ export default function PoomsaesPage({
           poomsaes.map((poomsae) => {
             const dominada = poomsaesDominades.includes(poomsae.id);
             const corea = textCorea(poomsae.hangul, poomsae.fonetica);
+            // El nom del cinturó també en text: la franja és només decorativa
+            const subtitol = [nomCinturo(poomsae.cinturo), corea].filter(Boolean).join(' · ');
             return (
-              <IonCard key={poomsae.id}>
+              <IonCard key={poomsae.id} className="poomsae-targeta">
+                <FranjaCinturo id={poomsae.cinturo} />
                 <IonCardHeader>
-                  {corea && <IonCardSubtitle>{corea}</IonCardSubtitle>}
-                  <IonCardTitle>
-                    {poomsae.nom}{' '}
-                    {dominada && <IonIcon icon={checkmarkCircle} color="success" aria-label="La domino" />}
+                  {subtitol && <IonCardSubtitle>{subtitol}</IonCardSubtitle>}
+                  <IonCardTitle className="poomsae-titol">
+                    {poomsae.nom}
+                    {dominada && (
+                      <IonIcon
+                        className="poomsae-check"
+                        icon={checkmarkCircle}
+                        color="success"
+                        aria-label="La domino"
+                      />
+                    )}
                   </IonCardTitle>
                 </IonCardHeader>
                 <IonCardContent>
                   {poomsae.significat && <p>{poomsae.significat}</p>}
-                  <BotoDomino dominada={dominada} onClick={() => toggleDominada(poomsae.id)} />
-                  <BotoVideo video={poomsae.video} online={online} />
+                  <div className="poomsae-botons">
+                    <BotoDomino dominada={dominada} onClick={() => toggleDominada(poomsae.id)} />
+                    <BotoVideo video={poomsae.video} online={online} />
+                  </div>
                 </IonCardContent>
               </IonCard>
             );
@@ -104,6 +118,8 @@ export default function PoomsaesPage({
           isOpen={missatgeToast !== ''}
           message={missatgeToast}
           duration={1500}
+          position="bottom"
+          positionAnchor="barra-tabs"
           onDidDismiss={() => setMissatgeToast('')}
         />
       </IonContent>

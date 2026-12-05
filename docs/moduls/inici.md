@@ -1,13 +1,15 @@
 # Mòdul: Inici (el meu examen)
 
 - Ruta: `/inici`
-- Fitxers: `src/pages/IniciPage.tsx` + `IniciPage.css`, `src/App.tsx` (cinturó objectiu i filtres), `src/components/EstatCarrega.tsx`, `src/components/FranjaCinturo.tsx` + `.css`
+- Fitxers: `src/pages/IniciPage.tsx` + `IniciPage.css` (targeta de requisits sense marge lateral, a l'amplada de les llistes), `src/App.tsx` (cinturó objectiu i filtres), `src/components/EstatCarrega.tsx`, `src/components/FranjaCinturo.tsx` + `.css`, `src/components/IndicadorRequisits.tsx` + `.css`
 - Estat: validat al navegador i a l'emulador (Fase 6, gups, Fase 8 i disseny de la Fase 9: logotip, cinturó i progrés)
 
 ## Què fa
-- Barra de títol amb el logotip "DOJANG" (`src/assets/dojang-text.svg`, `alt="Dojang"`) en lloc del text "Inici"; mida a `IniciPage.css`.
+- Barra de títol amb el logotip "DOJANG 도장" (`src/assets/dojang-header.webp`, `alt="Dojang"`; des del 04/12, abans `dojang-text.svg`) en lloc del text "Inici"; mida a `IniciPage.css`.
 - `IonSelect` "El meu proper examen" amb els cinturons de l'API. Sense cinturó triat: "Tria el teu proper examen per veure què et cal saber."
-- Targeta **Requisits** amb el cinturó dibuixat a dalt (`FranjaCinturo`: color i costures; barres daurades als Dans; colors per id amb `estilCinturo()` a `data/dojang.ts`), el nom del cinturó i els requisits (un paràgraf per cada tros separat per " · ").
+- Targeta **Requisits** amb el cinturó dibuixat a dalt (`FranjaCinturo`: color i costures; barres daurades als Dans; colors per id amb `estilCinturo()` a `data/dojang.ts`), sense capçalera des del 04/12 (ni el nom del cinturó, que ja diuen el desplegable i la franja, ni el títol "Requisits", que ja diu l'indicador), l'**indicador de requisits** i els requisits (un paràgraf per cada tros separat per " · "). Des del 04/12 només els Dans porten requisits en text; als gups el camp és buit i no surt cap paràgraf.
+- **Indicador de requisits** (`components/IndicadorRequisits.tsx` + `.css`, des del 04/12): mig cercle SVG del color del cinturó (`estilCinturo()`) amb la part dominada i "18/72 requisits" al mig. Total = tècniques + poomsaes del cinturó (`detall.tecniques` i `detall.poomsaes`); dominats = les que hi ha a `tecniquesDominades` i `poomsaesDominades`. Sense dependències: l'arc fa `pathLength="100"` i el percentatge es pinta amb `stroke-dasharray`; amb 0 dominats només es veu l'arc gris. Text alternatiu "18 de 72 requisits dominats".
+- Les llistes **Tècniques** i **Poomsaes** tenen el títol fora de la caixa, sobre el fons beix i en negreta (`<h2 className="titol-llista">`, classe global d'`App.css`, des del 04/12; abans era un `IonListHeader` dins la caixa).
 - Llista **Tècniques**: una fila per categoria amb la icona, el nom, la traducció i el progrés amb una barra (`IonProgressBar`, negra; blava si estan totes) i el text "3 de 18 dominades". Només surten les categories que té el cinturó. Tocar-ne una aplica a Tècniques la categoria i l'examen (aquest cinturó) i hi navega.
 - Llista **Poomsaes**: les del cinturó, amb ✓ si està dominada i "Obligatòria" a la que ho és.
 

@@ -1,0 +1,68 @@
+/* === Indicador === */
+/* El número va al mig del mig cercle, a sobre del dibuix */
+.indicador-requisits {
+  position: relative;
+  width: 180px;
+  margin: 8px auto 16px;
+}
+
+.indicador-requisits svg {
+  display: block;
+  width: 100%;
+}
+
+.indicador-requisits-fons,
+.indicador-requisits-arc {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.indicador-requisits-fons {
+  stroke: var(--ion-border-color);
+}
+
+.indicador-requisits-text {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  margin: 0;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.indicador-requisits-text strong {
+  display: block;
+  font-size: 1.6rem;
+  color: var(--ion-text-color);
+}
+
+.indicador-requisits-text span {
+  font-size: 0.8rem;
+  color: var(--ion-color-medium);
+}
+
+/* === Colors de l'arc (per id de cinturó, a data/dojang.ts; els mateixos que FranjaCinturo.css) === */
+.indicador-requisits-groc .indicador-requisits-arc {
+  stroke: #f2c200;
+}
+
+.indicador-requisits-taronja .indicador-requisits-arc {
+  stroke: #ee7d1a;
+}
+
+.indicador-requisits-verd .indicador-requisits-arc {
+  stroke: #2e8b3e;
+}
+
+.indicador-requisits-blau .indicador-requisits-arc {
+  stroke: var(--ion-color-secondary);
+}
+
+.indicador-requisits-vermell .indicador-requisits-arc {
+  stroke: var(--ion-color-tertiary);
+}
+
+.indicador-requisits-negre .indicador-requisits-arc {
+  stroke: var(--ion-color-primary);
+}

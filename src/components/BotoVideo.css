@@ -1,0 +1,7 @@
+/* Botó "Vídeo" (detall de tècnica i Poomsaes).
+   L'estil base és la classe global .boto-app (App.css); aquí només el que el fa diferent */
+
+/* L'únic toc de color: el logo de YouTube en vermell */
+.boto-video ion-icon {
+  color: var(--ion-color-tertiary);
+}

@@ -1,16 +1,12 @@
 import {
   IonCard,
   IonCardContent,
-  IonCardHeader,
-  IonCardSubtitle,
-  IonCardTitle,
   IonContent,
   IonHeader,
   IonIcon,
   IonItem,
   IonLabel,
   IonList,
-  IonListHeader,
   IonNote,
   IonPage,
   IonProgressBar,
@@ -23,10 +19,11 @@ import {
 import { checkmarkCircle } from 'ionicons/icons';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import logotip from '../assets/dojang-text.svg';
+import logotip from '../assets/dojang-header.webp';
 import AvisConnexio from '../components/AvisConnexio';
 import EstatCarrega from '../components/EstatCarrega';
 import FranjaCinturo from '../components/FranjaCinturo';
+import IndicadorRequisits from '../components/IndicadorRequisits';
 import { iconaCategoria } from '../data/dojang';
 import {
   fetchCategories,
@@ -129,6 +126,13 @@ export default function IniciPage({
 
   const poomsaesCinturo = detall ? poomsaes.filter((poomsae) => detall.poomsaes.includes(poomsae.id)) : [];
 
+  // Requisits del cinturó per a l'indicador: totes les seves tècniques i poomsaes, i quantes en domino
+  const totalRequisits = detall ? detall.tecniques.length + detall.poomsaes.length : 0;
+  const requisitsDominats = detall
+    ? detall.tecniques.filter((id) => tecniquesDominades.includes(id)).length +
+      detall.poomsaes.filter((id) => poomsaesDominades.includes(id)).length
+    : 0;
+
   // Sense connexió fallen les dues càrregues: un sol "Torna-ho a provar" les repeteix totes dues
   function reintentar() {
     void loadDades();
@@ -151,7 +155,7 @@ export default function IniciPage({
 
         {!loading && !error && (
           <>
-            <IonList>
+            <IonList className="llista-bloc">
               <IonItem lines="none">
                 <IonSelect
                   label="El meu proper examen"
@@ -184,24 +188,18 @@ export default function IniciPage({
 
             {cinturo !== null && !loadingDetall && !errorDetall && detall && (
               <>
-                <IonCard>
+                <IonCard className="inici-requisits">
                   <FranjaCinturo id={detall.id} />
-                  <IonCardHeader>
-                    <IonCardSubtitle>Requisits</IonCardSubtitle>
-                    <IonCardTitle>{detall.nom}</IonCardTitle>
-                  </IonCardHeader>
                   <IonCardContent>
-                    {/* A l'API els requisits són un sol text separat per " · " */}
-                    {detall.requisits.split(' · ').map((requisit) => (
-                      <p key={requisit}>{requisit}</p>
-                    ))}
+                    <IndicadorRequisits cinturo={detall.id} dominats={requisitsDominats} total={totalRequisits} />
+                    {/* A l'API els requisits són un sol text separat per " · "; als gups és buit */}
+                    {detall.requisits &&
+                      detall.requisits.split(' · ').map((requisit) => <p key={requisit}>{requisit}</p>)}
                   </IonCardContent>
                 </IonCard>
 
-                <IonList>
-                  <IonListHeader>
-                    <IonLabel>Tècniques</IonLabel>
-                  </IonListHeader>
+                <h2 className="titol-llista">Tècniques</h2>
+                <IonList className="llista-bloc">
                   {progres.map(({ categoria, total, dominades }) => (
                     <IonItem
                       key={categoria.id}
@@ -227,10 +225,8 @@ export default function IniciPage({
                   ))}
                 </IonList>
 
-                <IonList>
-                  <IonListHeader>
-                    <IonLabel>Poomsaes</IonLabel>
-                  </IonListHeader>
+                <h2 className="titol-llista">Poomsaes</h2>
+                <IonList className="llista-bloc">
                   {poomsaesCinturo.map((poomsae) => (
                     <IonItem key={poomsae.id}>
                       <IonLabel>

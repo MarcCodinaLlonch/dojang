@@ -1,0 +1,10 @@
+/* Botó "La domino" / "No la domino" (detall de tècnica i Poomsaes).
+   L'estil base és la classe global .boto-app (App.css); aquí només el que el fa diferent */
+
+/* Ja dominada: sòlid negre, el color del Dan */
+/* .boto-app.… perquè guanyi a la classe global, que es carrega després */
+.boto-app.boto-domino-feta {
+  --background: var(--ion-color-primary);
+  --border-color: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+}

@@ -1,8 +1,6 @@
 import {
   IonCard,
   IonCardContent,
-  IonCardHeader,
-  IonCardTitle,
   IonCol,
   IonContent,
   IonGrid,
@@ -26,6 +24,18 @@ import EstatCarrega from '../components/EstatCarrega';
 import { GRUPS_VOCABULARI, textCorea } from '../data/dojang';
 import { fetchNombres, fetchVocabulari } from '../services/dojangService';
 import type { Nombre, Paraula } from '../types/dojang';
+import './CoreaPage.css';
+
+// Cel·la d'un número: el hangul gran i la fonètica petita a sota; en Mode repàs, un "?" fins que es toca
+function cellaCorea(visible: boolean, hangul: string, fonetica: string): React.JSX.Element {
+  if (!visible) return <span className="corea-nombres-amagat">?</span>;
+  return (
+    <>
+      <span className="corea-nombres-hangul">{hangul}</span>
+      <span className="corea-nombres-fonetica">{fonetica}</span>
+    </>
+  );
+}
 
 interface CoreaPageProps {
   online: boolean;
@@ -101,7 +111,7 @@ export default function CoreaPage({ online }: CoreaPageProps): React.JSX.Element
 
         {!loading && !error && (
           <>
-            <IonList>
+            <IonList className="llista-bloc">
               <IonItem lines="none">
                 <IonToggle checked={modeRepas} onIonChange={(event) => canviarModeRepas(event.detail.checked)}>
                   Mode repàs
@@ -114,31 +124,23 @@ export default function CoreaPage({ online }: CoreaPageProps): React.JSX.Element
               </IonText>
             )}
 
-            <IonCard>
-              <IonCardHeader>
-                <IonCardTitle>Compta fins a 10</IonCardTitle>
-              </IonCardHeader>
-              <IonCardContent>
-                <IonGrid>
-                  <IonRow>
-                    <IonCol size="2">
-                      <strong>Nº</strong>
-                    </IonCol>
-                    <IonCol>
-                      <strong>Coreà propi</strong>
-                    </IonCol>
-                    <IonCol>
-                      <strong>Sino-coreà</strong>
-                    </IonCol>
+            <h2 className="titol-llista">Compta fins a 10</h2>
+            <IonCard className="corea-bloc">
+              <IonCardContent className="corea-nombres">
+                <IonGrid className="corea-nombres-grid">
+                  <IonRow className="corea-nombres-capcalera">
+                    <IonCol size="2">Nº</IonCol>
+                    <IonCol>Coreà propi</IonCol>
+                    <IonCol>Sino-coreà</IonCol>
                   </IonRow>
                   {nombres.map((nombre) => {
                     const clau = `nombre-${nombre.id}`;
                     const visible = esVisible(clau);
                     return (
-                      <IonRow key={nombre.id} onClick={() => toggleRevelada(clau)}>
+                      <IonRow key={nombre.id} className="corea-nombres-fila" onClick={() => toggleRevelada(clau)}>
                         <IonCol size="2">{nombre.valor}</IonCol>
-                        <IonCol>{visible ? textCorea(nombre.coreaHangul, nombre.coreaFonetica) : '?'}</IonCol>
-                        <IonCol>{visible ? textCorea(nombre.sinoHangul, nombre.sinoFonetica) : '?'}</IonCol>
+                        <IonCol>{cellaCorea(visible, nombre.coreaHangul, nombre.coreaFonetica)}</IonCol>
+                        <IonCol>{cellaCorea(visible, nombre.sinoHangul, nombre.sinoFonetica)}</IonCol>
                       </IonRow>
                     );
                   })}
@@ -146,34 +148,30 @@ export default function CoreaPage({ online }: CoreaPageProps): React.JSX.Element
               </IonCardContent>
             </IonCard>
 
-            <IonCard>
-              <IonCardHeader>
-                <IonCardTitle>Diccionari</IonCardTitle>
-              </IonCardHeader>
-              <IonList>
-                {grups.map((grup) => (
-                  <IonItemGroup key={grup.tipus}>
-                    <IonItemDivider>
-                      <IonLabel>{grup.nom}</IonLabel>
-                    </IonItemDivider>
-                    {grup.paraules.map((paraula) => {
-                      const clau = `paraula-${paraula.id}`;
-                      const visible = esVisible(clau);
-                      const corea = textCorea(paraula.hangul, paraula.fonetica);
-                      return (
-                        <IonItem key={paraula.id} button={modeRepas} onClick={() => toggleRevelada(clau)}>
-                          <IonLabel>
-                            <h2>{paraula.nom}</h2>
-                            {visible && corea && <p>{corea}</p>}
-                            {visible && paraula.significat && <p>{paraula.significat}</p>}
-                          </IonLabel>
-                        </IonItem>
-                      );
-                    })}
-                  </IonItemGroup>
-                ))}
-              </IonList>
-            </IonCard>
+            <h2 className="titol-llista">Diccionari</h2>
+            <IonList className="llista-bloc">
+              {grups.map((grup) => (
+                <IonItemGroup key={grup.tipus}>
+                  <IonItemDivider className="corea-grup">
+                    <IonLabel>{grup.nom}</IonLabel>
+                  </IonItemDivider>
+                  {grup.paraules.map((paraula) => {
+                    const clau = `paraula-${paraula.id}`;
+                    const visible = esVisible(clau);
+                    const corea = textCorea(paraula.hangul, paraula.fonetica);
+                    return (
+                      <IonItem key={paraula.id} button={modeRepas} onClick={() => toggleRevelada(clau)}>
+                        <IonLabel>
+                          <h2>{paraula.nom}</h2>
+                          {visible && corea && <p>{corea}</p>}
+                          {visible && paraula.significat && <p>{paraula.significat}</p>}
+                        </IonLabel>
+                      </IonItem>
+                    );
+                  })}
+                </IonItemGroup>
+              ))}
+            </IonList>
           </>
         )}
       </IonContent>

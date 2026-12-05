@@ -224,7 +224,7 @@ const App: React.FC = () => {
             <Route path="/corea" element={<CoreaPage online={online} />} />
             <Route path="/" element={<Navigate to="/inici" replace />} />
           </IonRouterOutlet>
-          <IonTabBar slot="bottom">
+          <IonTabBar slot="bottom" id="barra-tabs">
             <IonTabButton tab="inici" href="/inici">
               <IonIcon icon={homeOutline} />
               <IonLabel>Inici</IonLabel>

@@ -1,7 +1,7 @@
 # Mòdul: Tècniques (catàleg)
 
 - Ruta: `/tecniques`
-- Fitxers: `src/pages/TecniquesPage.tsx`, `src/components/TecnicaItem.tsx`, `src/components/EstatCarrega.tsx`, `src/data/dojang.ts`
+- Fitxers: `src/pages/TecniquesPage.tsx` + `.css` (cercador arrodonit i a l'amplada de les llistes, classe `tecniques-cercador`), `src/components/TecnicaItem.tsx`, `src/components/EstatCarrega.tsx`, `src/data/dojang.ts`
 - Estat: validat al navegador i a l'emulador (Fases 3, 4 i 6, i gups)
 
 ## Què fa
@@ -28,7 +28,7 @@
 
 ## Decisions i notes
 - Fase 6 · Categoria i Examen viuen a `App.tsx` perquè Inici els pugui aplicar (veure `inici.md`). La cerca, "no domino" i el Mode repàs es queden a la pàgina. Els filtres no es desen: en tornar a obrir l'app, "Tots".
-- Icones de categoria provisionals a `data/dojang.ts` (Sogui `accessibility`, Maki `shield`, Gong Kiok `handLeft`, Pum `sparkles`, Bal Kisul `flash`, Tuio `arrowUp`). Si arriba una categoria desconeguda, surt `helpCircleOutline`.
+- Icones de categoria d'Ionicons a `data/dojang.ts`, definitives (05/12) (Sogui `accessibility`, Maki `shield`, Gong Kiok `handLeft`, Pum `sparkles`, Bal Kisul `flash`, Tuio `arrowUp`). Si arriba una categoria desconeguda, surt `helpCircleOutline`.
 - Fase 4 · Amb el Mode repàs activat, tocar una fila només revela (decisió B-a): per obrir el detall cal desactivar-lo.
 - Fase 4 · Si una fila destapada no té coreà ni traducció, surt "Encara no hi ha la traducció" en gris, perquè l'usuari vegi que el toc ha funcionat. Ara no passa mai, perquè totes les tècniques tenen dades, però protegeix les que s'afegeixin més endavant.
 - Gups (29/11) · El filtre Examen va per la llista de tècniques de cada cinturó (opció b), no pel `grau`: així les 9 tècniques del club (85–93) surten als gups però no als Dans. El `grau` només serveix per al text del detall ("Maki · Groc"). La llista no es mostra fins que han arribat les tècniques de l'examen triat (`examenLlest`).

@@ -1,0 +1,18 @@
+/* Botons de "La meva foto". L'estil base és la classe global .boto-app (App.css);
+   amb .boto-app.… perquè aquestes regles guanyin a la global, que es carrega després */
+
+/* "Fer-me una foto" / "Canviar la foto": la mateixa forma, però fons negre i text blanc */
+.boto-app.boto-foto {
+  --background: var(--ion-color-primary);
+  --background-hover: var(--ion-color-primary-contrast);
+  --background-activated: var(--ion-color-primary-contrast);
+  --border-color: var(--ion-color-primary);
+  --color: var(--ion-color-primary-contrast);
+}
+
+/* "Esborrar la foto": text i paperera en vermell d'avís, perquè no es pot desfer */
+.boto-app.boto-foto-esborrar {
+  --background-hover: var(--ion-color-danger);
+  --background-activated: var(--ion-color-danger);
+  --color: var(--ion-color-danger);
+}

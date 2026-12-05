@@ -15,6 +15,33 @@ ion-title {
   font-weight: 700;
 }
 
+/* === Fons === */
+/* Només el fons de les pàgines; capçalera, tabs, targetes, llistes i desplegables continuen blancs */
+ion-content {
+  --background: var(--dojang-fons);
+}
+
+/* Títol d'una llista fora de la caixa, sobre el fons beix (Inici i Coreà) */
+.titol-llista {
+  margin: 24px 4px 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* Llistes com a bloc blanc amb vora i cantonades arrodonides, com les targetes (Inici, Tècniques i Coreà) */
+.llista-bloc {
+  margin-bottom: 16px;
+  border: 1px solid var(--ion-border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* L'última fila no porta la ratlla de separació: la caixa ja tanca la llista */
+.llista-bloc ion-item:last-of-type {
+  --border-width: 0;
+  --inner-border-width: 0;
+}
+
 /* === Barra de tabs === */
 /* La tab activa porta una ratlla vermella a dalt */
 ion-tab-button.tab-selected {
@@ -36,4 +63,20 @@ ion-card {
 /* === Botons === */
 ion-button {
   --border-radius: 6px;
+}
+
+/* Botons d'acció de l'app ("La domino", "Vídeo", "Fer-me una foto", "Esborrar la foto"):
+   fons blanc, vora fina com les caixes, text negre, sense ombra i extrems rodons.
+   El que els fa diferents (negre de dominada, logo vermell, paperera vermella) va al CSS de cada component */
+.boto-app {
+  --background: #ffffff;
+  --background-hover: var(--ion-color-primary);
+  --background-activated: var(--ion-color-primary);
+  --box-shadow: none;
+  --border-style: solid;
+  --border-width: 1px;
+  --border-color: var(--ion-border-color);
+  --color: var(--ion-color-primary);
+  --border-radius: 20px;
+  font-size: 12px;
 }

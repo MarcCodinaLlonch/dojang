@@ -1,6 +1,8 @@
 import { IonButton, IonIcon, IonText } from '@ionic/react';
 import { logoYoutube } from 'ionicons/icons';
 
+import './BotoVideo.css';
+
 interface BotoVideoProps {
   video?: string;
   online: boolean;
@@ -13,16 +15,15 @@ export default function BotoVideo({ video, online }: BotoVideoProps): React.JSX.
   return (
     <>
       <IonButton
-        className="ion-margin-top"
+        className="ion-margin-top boto-app boto-video"
         expand="block"
-        fill="outline"
         href={video}
         target="_blank"
         rel="noopener noreferrer"
         disabled={!online}
       >
         <IonIcon slot="start" icon={logoYoutube} />
-        Veure el vídeo
+        Vídeo
       </IonButton>
       {!online && (
         <IonText color="medium">

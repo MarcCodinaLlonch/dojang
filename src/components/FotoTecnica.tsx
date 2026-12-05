@@ -12,6 +12,8 @@ import {
 import { cameraOutline, trashOutline } from 'ionicons/icons';
 import { useState } from 'react';
 
+import './FotoTecnica.css';
+
 interface FotoTecnicaProps {
   foto?: string;
   onCanviarFoto: (foto: string | null) => boolean; // false si no s'ha pogut desar (sense espai)
@@ -70,12 +72,21 @@ export default function FotoTecnica({ foto, onCanviarFoto }: FotoTecnicaProps): 
             <p>Fes-te una foto fent la tècnica per veure com et surt.</p>
           </IonText>
         )}
-        <IonButton className="ion-margin-top" expand="block" disabled={fentFoto} onClick={() => void takePhoto()}>
+        <IonButton
+          className="ion-margin-top boto-app boto-foto"
+          expand="block"
+          disabled={fentFoto}
+          onClick={() => void takePhoto()}
+        >
           <IonIcon slot="start" icon={cameraOutline} />
           {foto ? 'Canviar la foto' : 'Fer-me una foto'}
         </IonButton>
         {foto && (
-          <IonButton expand="block" color="danger" fill="outline" onClick={() => onCanviarFoto(null)}>
+          <IonButton
+            className="ion-margin-top boto-app boto-foto-esborrar"
+            expand="block"
+            onClick={() => onCanviarFoto(null)}
+          >
             <IonIcon slot="start" icon={trashOutline} />
             Esborrar la foto
           </IonButton>
