@@ -1,6 +1,6 @@
 # Mòdul: Navegació (tabs i rutes)
 
-- Ruta: `/inici`, `/tecniques`, `/tecniques/:id`, `/poomsaes`, `/corea` (`/` → `/inici`)
+- Ruta: `/inici`, `/tecniques`, `/tecniques/:id`, `/poomsaes`, `/corea` (`/` → `/inici`; qualsevol altra ruta, `*` → `/inici`, des del 07/12)
 - Fitxers: `src/App.tsx`, `src/pages/IniciPage.tsx`, `TecniquesPage.tsx`, `TecnicaDetallPage.tsx`, `PoomsaesPage.tsx`, `CoreaPage.tsx`
 - Estat: validat al navegador i a l'emulador (Fase 2, 28/11)
 

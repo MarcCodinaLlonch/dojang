@@ -218,6 +218,8 @@ const App: React.FC = () => {
             />
             <Route path="/corea" element={<CoreaPage online={online} />} />
             <Route path="/" element={<Navigate to="/inici" replace />} />
+            {/* Qualsevol ruta desconeguda torna a Inici: mai una pantalla en blanc */}
+            <Route path="*" element={<Navigate to="/inici" replace />} />
           </IonRouterOutlet>
           <IonTabBar slot="bottom" id="barra-tabs">
             <IonTabButton tab="inici" href="/inici">

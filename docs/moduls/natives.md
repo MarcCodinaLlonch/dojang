@@ -7,7 +7,7 @@
 ## Què fa
 - **Network**: si no hi ha connexió, franja taronja (`AvisConnexio`, `IonToolbar color="warning"`) sota el títol de les 5 pàgines: "Sense connexió. Pots continuar veient el que ja s'ha carregat." Desapareix sola quan torna la connexió. La separació entre la icona i el text és a `AvisConnexio.css` (Fase 9).
 - **Vídeos** (`BotoVideo`, al detall i a Poomsaes): botó "Vídeo" (estil base `.boto-app` d'`App.css`; el logo de YouTube vermell, a `BotoVideo.css`) si hi ha `video`; sense connexió, desactivat i amb "Necessites connexió per veure el vídeo.".
-- **Haptics**: vibració curta (`ImpactStyle.Light`) en tocar "La domino" (`BotoDomino`, al detall i a Poomsaes). No vibra en tocar "Ja no la domino".
+- **Haptics**: vibració curta (`ImpactStyle.Light`) en tocar "La domino" (`BotoDomino`, al detall i a Poomsaes). No vibra en tocar "No la domino".
 
 - **Càmera** (`FotoTecnica`, al detall): targeta "La meva foto" amb la foto o el text "Fes-te una foto fent la tècnica per veure com et surt."; botó "Fer-me una foto" / "Canviar la foto" (desactivat mentre es fa) i "Esborrar la foto" (tots dos amb la forma de `.boto-app`; la foto, fons negre i text blanc, i esborrar, text vermell d'avís, a `FotoTecnica.css`).
 

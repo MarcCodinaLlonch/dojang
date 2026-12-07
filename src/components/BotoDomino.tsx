@@ -18,7 +18,7 @@ async function vibrar() {
   }
 }
 
-// Botó "La domino" / "Ja no la domino" del detall de tècnica i de les poomsaes
+// Botó "La domino" / "No la domino" del detall de tècnica i de les poomsaes
 export default function BotoDomino({ dominada, onClick }: BotoDominoProps): React.JSX.Element {
   function marcar() {
     // Només vibra en marcar-la com a dominada, no en treure-la

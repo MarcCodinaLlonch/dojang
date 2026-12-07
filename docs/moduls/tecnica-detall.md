@@ -19,8 +19,8 @@
 ## Estats de la UI
 - Loading: spinner + "Carregant la tècnica…".
 - Error: missatge en vermell + "Torna-ho a provar" + "Torna a Tècniques".
-- Id que no és un enter positiu (`/tecniques/abc`): no es crida l'API; "No s'ha pogut carregar la tècnica: no existeix."
-- Id que no existeix (`/tecniques/9999`): l'API respon 404 → el mateix missatge.
+- Id que no és un enter positiu (`/tecniques/abc`): no es crida l'API; "Aquesta tècnica no existeix." + "Torna a Tècniques", sense "Torna-ho a provar" (no serviria de res).
+- Id que no existeix (`/tecniques/9999`): l'API respon 404 → el mateix missatge i el mateix botó (07/12).
 - Imatge que no es pot carregar (p. ex. sense connexió): `onError` → "No s'ha pogut carregar la imatge." en lloc de la imatge trencada.
 
 ## Decisions i notes

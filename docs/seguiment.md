@@ -5,7 +5,7 @@
 
 ## Estat actual
 - Fase: **10 — Neteja i entrega** (Fases 0–8 tancades el 29/11; Fase 9 tancada el 05/12 sense més retocs)
-- Última sessió: 6 (05/12): Fase 9 tancada (retocs d'Inici, colors, tab) i Fase 10 feta fins al pas 10 (revisió visual, neteja, codi, docs de l'API, README, captures, clon net). Tot pujat (`fb420eb`).
+- Última sessió: 7 (07/12): revisió estricta i correccions finals (servei amb `parseXxx` i límit de 10 s, id inexistent, ruta comodí, estat buit de Poomsaes, textos). L'APK s'ha de generar després d'aquests canvis.
 - Proper pas: **09/12: Fase 10, passos 11–16** (APK, prova completa, checklist i mail). Avui (05/12) fets els passos 1–10: tot pujat a GitHub.
 
 ## Fases
@@ -195,6 +195,8 @@ Recull en un sol lloc les decisions que ara són escampades per la taula de deci
 | 05/12 | Dans: el text `requisits` de l'API surt sota el cercle amb el subtítol "Condicions de l'examen" (estil de "En progrés") i com a llista de punts (`<ul>`), amb 20px d'aire a sobre i sense separador. Abans eren paràgrafs seguits | Ho demana l'usuari. "Condicions" i no "requisits extra" perquè són edat, temps, poomsaes, Kyorugui i dobok, que no compten al cercle |
 | 05/12 | Targeta de requisits d'Inici en dues columnes: a l'esquerra "Camí al cinturó X" / "Camí al 1r Dan", estat ("En progrés" gris o "Completat ✓" verd) i "Et falten N requisits"; a la dreta, l'indicador passa de mig cercle a **cercle complet** (120px, `<circle>` girat -90° perquè comenci a dalt) amb el número i "Requisits completats" a dins. Substitueix el `top: 56px` i el `padding-bottom` de la fila de sota. El cercle porta `margin-inline-end: 16px` (a `IniciPage.css`, no al component) perquè no quedi enganxat a la vora | Ho demana l'usuari: la targeta quedava buida. Tot amb el que ja hi havia (CSS i dades del cinturó), sense components nous |
 | 05/12 | Indicador de requisits d'Inici: "Requisits completats" en lloc de "Requisits", en majúscules amb `text-transform` (el text del codi continua normal) i amb `max-width` perquè faci dues línies i no toqui els extrems de l'arc. El bloc de text va amb `top: 56px` (no `bottom: 0`), perquè el número no pugi a sobre de l'arc, i `padding-bottom: 16px` a l'indicador per a la segona línia | Ho demana l'usuari |
+| 07/12 | Correccions de la revisió final (aprovades per l'usuari): `parseXxx` al servei amb valors per defecte (substitueix "sense funció de transformació"), límit de 10 s a les peticions, error en català si la resposta no és JSON, "Aquesta tècnica no existeix." + "Torna a Tècniques" sense reintent, ruta comodí `*` → `/inici`, estat buit a Poomsaes, "les poomsaes" al README | Que cap resposta estranya de l'API deixi la pantalla en blanc o un error en anglès, i que l'usuari mai quedi atrapat |
+| 07/12 | El botó es queda **"No la domino"** (no "Ja no la domino"); s'actualitzen els docs (`05-ux.md`, `moduls/natives.md`, `moduls/poomsaes.md`) i el comentari de `BotoDomino.tsx` | Ho decideix l'usuari: "Ja no la domino" no hi cap a mitja fila de Poomsaes i fa el botó més alt |
 | 30/11 | Logotip "DOJANG" (SVG, `src/assets/dojang-text.svg`) a la barra de títol d'Inici en lloc del text "Inici"; la resta de pàgines, títol en text | Identitat a la portada sense repetir-lo a cada pàgina; SVG perquè sigui nítid a qualsevol mida |
 
 ## Pendents
@@ -212,6 +214,25 @@ Recull en un sol lloc les decisions que ara són escampades per la taula de deci
 
 ## Registre de sessions
 <!-- Afegir a dalt de tot la sessió més recent -->
+### Sessió 7 — 2026-12-07
+- Resum: **revisió estricta** de l'app (com el professor: lint, build, codi, CSS, permisos, docs) i **correccions finals** aprovades per l'usuari.
+- Fet:
+  - Revisió: lint, `tsc` i build nets; CSS sense sobrants; permisos exactes. Informe al xat (nota ≈ 8.5 sense APK).
+  - Abans d'aquesta sessió, 5 commits de retocs del README (logotip segons el tema de GitHub, espais), fins a `0d6d678`.
+  - `dojangService.ts`: `parseXxx` + valors per defecte, límit de 10 s, error si la resposta no és JSON, `TECNICA_NO_EXISTEIX`.
+  - `TecnicaDetallPage`: id inexistent → "Aquesta tècnica no existeix." + "Torna a Tècniques", sense reintent.
+  - `App.tsx`: ruta comodí `*` → `/inici`. `PoomsaesPage`: estat buit "Encara no hi ha cap poomsae.".
+  - Textos: el botó es queda "No la domino" (decisió de l'usuari) i els docs s'hi adapten; README "les poomsaes".
+  - Docs: `03-api`, `05-ux`, `07` (proves 22, 22b i 22c), `moduls/servei-api`, `tecnica-detall`, `navegacio`, `poomsaes`, `natives`.
+- Pendent:
+  - Commit d'aquests canvis (usuari) i tornar a passar el revisor.
+  - **L'APK s'ha de generar després d'aquests canvis** (pas 12), perquè sigui la mateixa versió que el codi.
+  - Passos 11–16 del pla de la Fase 10 (APK, prova completa, checklist, mail).
+- Problemes / notes:
+  - Proves 22, 22b i 22c fetes per l'usuari al navegador.
+  - Servei provat amb Node cridant `dojangService.ts` real (script a la carpeta temporal, fora del repo), 24/24 OK. API en directe: tots els endpoints, el detall de cada cinturó i el 404 de `tecniques/9999`. Amb un `fetch` simulat, sense tocar l'API (congelada): resposta HTML, camps `null` i elements sense id, llista buida (estat buit de Poomsaes), detall invàlid, sense xarxa i límit de 10 s (es talla als 10,0 s).
+  - L'APK es generarà al final, després de l'última correcció (decisió de l'usuari).
+
 ### Sessió 6 — 2026-12-05
 - Resum: **Fase 9 tancada** (últims retocs de disseny) i **Fase 10 feta fins al pas 10** (tot menys l'APK, la prova final, el checklist i el mail, que queden per al 09/12).
 - Pla aprovat: pla de la Fase 10 (secció a dalt), revisat a petició de l'usuari: tot el possible el 05/12 i només l'entrega i les proves finals el 09/12.

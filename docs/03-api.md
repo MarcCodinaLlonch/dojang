@@ -64,9 +64,10 @@ Regla: els llistats no porten camps que només es fan servir al detall (el víde
 
 ## Servei (`src/services/dojangService.ts`)
 Patró de RenfeLiveMap:
-- `getJson<T>(path)` privada: `fetch(API_URL + path)` → `if (!response.ok) throw new Error(...)` → `response.json()`.
+- `getJson(path, errorMessage, missatgeNoExisteix?)` privada, retorna `unknown`: `fetch(API_URL + path)` amb un límit de **10 s** (`AbortController`, `TEMPS_MAXIM_MS`) → 404: "…: no existeix." (o el missatge propi, p. ex. "Aquesta tècnica no existeix.") → `if (!response.ok) throw new Error(...)` → `response.json()` dins `try/catch`.
+- Funcions de transformació `parseXxx` (com `parseFeed` de classe, des del 07/12): converteixen el JSON cru als tipus de `types/`, posen valors per defecte als camps que falten (`''`, `0`, `[]`) i descarten els elements sense `id`. Al detall, un objecte invàlid és un error.
 - Una funció exportada per recurs: `fetchCategories()`, `fetchTecniques()`, `fetchTecnica(id)`, `fetchPoomsaes()`, `fetchCinturons()`, `fetchCinturo(id)`, `fetchVocabulari()`, `fetchNombres()`.
-- Errors amb missatge en català i entenedor ("No s'han pogut carregar les tècniques").
+- Errors amb missatge en català i entenedor ("No s'han pogut carregar les tècniques"): sense xarxa ("Comprova la connexió…"), temps esgotat ("l'API tarda massa a respondre"), resposta que no és JSON ("la resposta no és vàlida") i HTTP.
 
 ## Tipus (`src/types/dojang.ts`)
 ```ts
@@ -100,5 +101,6 @@ export interface Nombre { id: number; valor: number; coreaHangul: string; coreaF
 | Carregant | `IonSpinner` + text ("Carregant tècniques…") |
 | Dades | Llista o targetes |
 | Sense resultats | Text "No hi ha cap tècnica amb aquests filtres" + botó "Treure filtres" |
-| Error / sense connexió | `IonText color="danger"` + botó "Torna-ho a provar" |
+| Error / sense connexió / més de 10 s / resposta no vàlida | `IonText color="danger"` + botó "Torna-ho a provar" |
+| Tècnica que no existeix (404) | "Aquesta tècnica no existeix." + "Torna a Tècniques" (sense reintent) |
 | Camp buit (hangul, traducció…) | No es mostra la línia; mai "undefined" ni parèntesis buits |

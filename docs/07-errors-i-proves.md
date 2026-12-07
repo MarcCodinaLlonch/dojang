@@ -27,7 +27,9 @@
 | 19 | Vídeo amb connexió / sense connexió | S'obre YouTube / botó desactivat amb explicació | ☑ (F7) |
 | 20 | Tècnica sense hangul o sense vídeo | No surt ni "undefined" ni parèntesis buits ni botó trencat | ☑ (F3) |
 | 21 | Fer moltes fotos fins a omplir l'espai | Missatge clar, l'app no peta | ☑ (F7; `localStorage` omplert des de l'ordinador, veure a sota) |
-| 22 | Obrir un detall amb un id que no existeix (`/tecniques/9999`) | Missatge d'error + tornar | ☑ (F3) |
+| 22 | Obrir un detall amb un id que no existeix (`/tecniques/9999`) | "Aquesta tècnica no existeix." + "Torna a Tècniques", sense "Torna-ho a provar" | ☑ (F3; text nou provat per l'usuari el 07/12) |
+| 22b | Obrir una ruta que no existeix (`/xyz`) | Porta a Inici | ☑ (07/12, usuari) |
+| 22c | Connexió molt lenta (throttling a DevTools) | Al cap de 10 s, "…l'API tarda massa a respondre" + "Torna-ho a provar" | ☑ (07/12, usuari) |
 | 23 | Inici sense connexió amb un cinturó desat | El cinturó triat es manté; els requisits mostren l'error + "Torna-ho a provar" | ☑ (F8; amb la memòria cau buidada: error + un sol "Torna-ho a provar" ho torna a carregar tot, amb el cinturó desat) |
 | 24 | Tècniques: triar un Examen sense connexió | Error de l'examen + "Torna-ho a provar"; "Treure filtres" torna a la llista | ☑ (F8) |
 | 25 | Detall d'una tècnica amb imatge (amb connexió / sense i sense memòria cau) i d'una sense imatge | Es veu la imatge sota la traducció / "No s'ha pogut carregar la imatge." / no surt res | ☐ |

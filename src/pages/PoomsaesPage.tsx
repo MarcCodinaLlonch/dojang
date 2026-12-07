@@ -8,6 +8,7 @@ import {
   IonHeader,
   IonIcon,
   IonPage,
+  IonText,
   IonTitle,
   IonToast,
   IonToolbar,
@@ -78,6 +79,12 @@ export default function PoomsaesPage({
           textCarregant="Carregant poomsaes…"
           onRetry={() => void loadPoomsaes()}
         />
+
+        {!loading && !error && poomsaes.length === 0 && (
+          <IonText color="medium">
+            <p>Encara no hi ha cap poomsae.</p>
+          </IonText>
+        )}
 
         {!loading &&
           !error &&

@@ -10,6 +10,7 @@ import {
   IonContent,
   IonHeader,
   IonPage,
+  IonText,
   IonTitle,
   IonToast,
   IonToolbar,
@@ -23,7 +24,7 @@ import BotoVideo from '../components/BotoVideo';
 import EstatCarrega from '../components/EstatCarrega';
 import FotoTecnica from '../components/FotoTecnica';
 import { nomGrau, textCorea } from '../data/dojang';
-import { API_URL, fetchCategories, fetchTecnica } from '../services/dojangService';
+import { API_URL, TECNICA_NO_EXISTEIX, fetchCategories, fetchTecnica } from '../services/dojangService';
 import type { Categoria, Tecnica } from '../types/dojang';
 import './TecnicaDetallPage.css';
 
@@ -60,7 +61,7 @@ export default function TecnicaDetallPage({
     try {
       // Un id que no és un número enter (p. ex. /tecniques/abc) no cal demanar-lo a l'API
       if (!Number.isInteger(tecnicaId) || tecnicaId <= 0) {
-        throw new Error("No s'ha pogut carregar la tècnica: no existeix.");
+        throw new Error(TECNICA_NO_EXISTEIX);
       }
       const [dadesTecnica, dadesCategories] = await Promise.all([fetchTecnica(tecnicaId), fetchCategories()]);
       setTecnica(dadesTecnica);
@@ -78,6 +79,8 @@ export default function TecnicaDetallPage({
 
   const nomCategoria = categories.find((item) => item.id === tecnica?.categoria)?.nom ?? tecnica?.categoria;
   const corea = tecnica ? textCorea(tecnica.hangul, tecnica.fonetica) : '';
+  // Una tècnica que no existeix no es pot tornar a provar: només es pot tornar al catàleg
+  const noExisteix = error === TECNICA_NO_EXISTEIX;
 
   function toggleDominada() {
     onToggleDominada(tecnicaId);
@@ -96,12 +99,18 @@ export default function TecnicaDetallPage({
         <AvisConnexio online={online} />
       </IonHeader>
       <IonContent className="ion-padding">
-        <EstatCarrega
-          loading={loading}
-          error={error}
-          textCarregant="Carregant la tècnica…"
-          onRetry={() => void loadTecnica()}
-        />
+        {noExisteix ? (
+          <IonText color="danger">
+            <p>{error}</p>
+          </IonText>
+        ) : (
+          <EstatCarrega
+            loading={loading}
+            error={error}
+            textCarregant="Carregant la tècnica…"
+            onRetry={() => void loadTecnica()}
+          />
+        )}
 
         {/* Si falla, sempre hi ha una sortida cap al catàleg */}
         {error && (

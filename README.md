@@ -4,7 +4,7 @@
   <br><br><br>
 </p>
 
-**Dojang és la teva llibreta de taekwondo de butxaca.** Consulta les tècniques i els poomsaes del programa oficial d'examen de la RFET, aprèn què volen dir els noms en coreà i repassa el que entra al teu proper examen de gup o de Dan, fins a 2n Dan.
+**Dojang és la teva llibreta de taekwondo de butxaca.** Consulta les tècniques i les poomsaes del programa oficial d'examen de la RFET, aprèn què volen dir els noms en coreà i repassa el que entra al teu proper examen de gup o de Dan, fins a 2n Dan.
 
 Projecte final de 0489. Programació Multimèdia i Dispositius Mòbils · Ionic React + Capacitor · Android.
 
