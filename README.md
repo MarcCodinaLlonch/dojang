@@ -4,7 +4,7 @@
   <br><br><br>
 </p>
 
-**Dojang és la teva llibreta de taekwondo de butxaca.** Consulta les tècniques i les poomsaes del programa oficial d'examen de la RFET, aprèn què volen dir els noms en coreà i repassa el que entra al teu proper examen de gup o de Dan, fins a 2n Dan.
+**Dojang és la teva llibreta de taekwondo de butxaca.** Consulta les tècniques i els poomsaes del programa oficial d'examen de la RFET, aprèn què volen dir els noms en coreà i repassa el que entra al teu proper examen de gup o de Dan, fins a 2n Dan.
 
 Projecte final de 0489. Programació Multimèdia i Dispositius Mòbils · Ionic React + Capacitor · Android.
 
@@ -36,7 +36,7 @@ Qui prepara un examen de taekwondo ha de saber quines tècniques i poomsaes li d
 ## API: Dojang API (pròpia, pública i sense claus)
 - Base: `https://marccodinallonch.github.io/dojang-api/api/`
 - Repositori: https://github.com/MarcCodinaLlonch/dojang-api
-- **Per què pròpia:** no hi ha cap API pública amb el programa d'examen de taekwondo. El professor la va aprovar abans de començar.
+- **Per què pròpia:** no hi ha cap API pública amb el programa d'examen de taekwondo.
 - **Com es fa:** `db.json` (totes les dades) → `node generar.mjs` → fitxers JSON estàtics → GitHub Pages. És gratuïta, de només lectura, amb CORS obert (l'app hi accedeix amb `fetch`) i no necessita claus.
 - **Només es demana el que es mostra:** com que és estàtica, no admet `limit` ni `fields`. Per això els fitxers ja es generen a la mida de cada pantalla: els llistats no porten els camps del detall (vídeo, imatge, requisits) i el detall d'una tècnica o d'un cinturó es demana per id, només quan s'obre.
 - **Fonts:** programa oficial d'examen de Dan de la Real Federación Española de Taekwondo (RFET, WT); gups segons el programa d'un club; coreà amb el criteri del Kukkiwon; vídeos del canal oficial del Kukkiwon (només enllaçats).
