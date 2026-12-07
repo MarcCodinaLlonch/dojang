@@ -77,6 +77,7 @@ src/
 - Funció de transformació (`parseFeed`) que converteix el JSON cru al model propi de `types/`, amb `?.` i `??` per a camps que poden faltar, i descarta els elements invàlids.
 - Funció exportada `async function fetchXxx(): Promise<Model>` que és la que crida la pàgina.
 - A classe s'usa `CapacitorHttp` al mòbil i `fetch` al navegador perquè l'API de Renfe no té CORS. **Si la nostra API té CORS, n'hi ha prou amb `fetch`** (fer només el necessari).
+- **Diferència amb classe**: `getJson` talla la petició als 10 s (`AbortController` + `setTimeout`, constant `TEMPS_MAXIM_MS`) i mostra l'error amb "Torna-ho a provar". A classe no es fa, però amb mala cobertura un `fetch` pot quedar-se esperant sense fi i l'enunciat demana que l'usuari no es quedi mai amb un loading etern (decisió del 07/12, `03-api.md`).
 
 ### Càrrega a la pàgina
 ```tsx

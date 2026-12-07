@@ -5,8 +5,8 @@
 
 ## Estat actual
 - Fase: **10 — Neteja i entrega** (Fases 0–8 tancades el 29/11; Fase 9 tancada el 05/12 sense més retocs)
-- Última sessió: 7 (07/12): revisió estricta i correccions finals (servei amb `parseXxx` i límit de 10 s, id inexistent, ruta comodí, estat buit de Poomsaes, textos). L'APK s'ha de generar després d'aquests canvis.
-- Proper pas: **09/12: Fase 10, passos 11–16** (APK, prova completa, checklist i mail). Avui (05/12) fets els passos 1–10: tot pujat a GitHub.
+- Última sessió: 8 (07/12): segona revisió i correccions petites (estats buits de Coreà i Inici, `detall.id === cinturo`, docs al dia, fora els tests de plantilla d'Android). L'APK s'ha de generar després d'aquests canvis.
+- Proper pas: **09/12: Fase 10, passos 11–16** (APK, prova completa, checklist i mail). Passos 1–10 fets el 05/12: tot pujat a GitHub.
 
 ## Fases
 | # | Fase | Objectiu | Validació | Estat |
@@ -49,7 +49,7 @@ Objectiu: entregar la versió que treu la màxima nota possible **sense afegir r
 | Interacció amb les dades | Cerca, filtres Categoria/Examen, detall, "La domino", Mode repàs, progrés a Inici | Res |
 | Demanar només el que es mostra | Llistes resumides + detall per id (JSON estàtic: no hi ha `limit`/`fields`) | Explicar-ho al README |
 | ≥2 natives amb sentit (3a valorada) | Network, Haptics, Càmera | Explicar al README per què té sentit cadascuna |
-| Permisos justos i gestionats | Només `INTERNET`; la càmera fa servir l'app del sistema | Explicar-ho al mail |
+| Permisos justos i gestionats | `INTERNET` (API), `ACCESS_NETWORK_STATE` (Network) i `VIBRATE` (Haptics); la càmera fa servir l'app del sistema | Explicar-ho al mail |
 | `useState`/`useEffect`, components, routing | Arquitectura de classe (`02-arquitectura.md`) | Passada de lectura |
 | Persistència / extra (nivell alt) | `localStorage`: dominades, cinturó, fotos | Res |
 | Codi net, CSS sense sobrants | Lint net, cap classe sense ús ni `console.log` (05/12) | Repassar-ho després dels últims canvis |
@@ -214,6 +214,22 @@ Recull en un sol lloc les decisions que ara són escampades per la taula de deci
 
 ## Registre de sessions
 <!-- Afegir a dalt de tot la sessió més recent -->
+### Sessió 8 — 2026-12-07
+- Resum: **segona revisió estricta** (de l'últim commit `dbee8c4`: correcte, no trenca res) i correccions petites aprovades per l'usuari. Nota estimada ≈ 8.85 sense APK / ≈ 9.35 amb l'APK.
+- Fet:
+  - Docs: `seguiment` (permisos a la taula de la Fase 10, "Proper pas", pendent de la sessió 7), `05-ux` (línia duplicada i tallada eliminada; text de l'avís sense connexió igual que `AvisConnexio.tsx`; estats buits nous), `02-arquitectura` ("Diferència amb classe": límit de 10 s), `moduls/corea` i `moduls/inici`.
+  - `CoreaPage`: estat buit "Encara no hi ha cap número." / "Encara no hi ha cap paraula." en lloc de la taula o la llista buides.
+  - `IniciPage`: estat buit "Aquest examen no té cap tècnica." / "…cap poomsae."; els requisits només es pinten si `detall.id === cinturo` (canvi ràpid de cinturó).
+  - Esborrats `ExampleInstrumentedTest.java` i `ExampleUnitTest.java` (plantilla de Capacitor, paquet `com.getcapacitor.myapp`, sense ús).
+  - `PoomsaesPage.css`: línia en blanc entre regles.
+  - `lint:fix`, `lint`, `tsc` i `build` nets (només l'avís habitual de mida del bundle).
+- Pendent:
+  - Commit d'aquests canvis (usuari).
+  - **APK després d'aquest commit** (pas 12) i passos 11–16 de la Fase 10: prova completa amb l'APK (inclosa la 25), checklist i mail.
+- Problemes / notes:
+  - No es fa el punt 6 de la revisió (missatge "resposta no vàlida" si el cos tarda més de 10 s): fitxers petits, gairebé impossible (decisió de l'usuari).
+  - Les dependències de test d'`android/app/build.gradle` (junit, espresso) són de la plantilla de Capacitor i no s'han tocat.
+
 ### Sessió 7 — 2026-12-07
 - Resum: **revisió estricta** de l'app (com el professor: lint, build, codi, CSS, permisos, docs) i **correccions finals** aprovades per l'usuari.
 - Fet:
@@ -225,7 +241,7 @@ Recull en un sol lloc les decisions que ara són escampades per la taula de deci
   - Textos: el botó es queda "No la domino" (decisió de l'usuari) i els docs s'hi adapten; README "les poomsaes".
   - Docs: `03-api`, `05-ux`, `07` (proves 22, 22b i 22c), `moduls/servei-api`, `tecnica-detall`, `navegacio`, `poomsaes`, `natives`.
 - Pendent:
-  - Commit d'aquests canvis (usuari) i tornar a passar el revisor.
+  - ~~Commit d'aquests canvis (usuari) i tornar a passar el revisor~~ (fet: `dbee8c4` i segona revisió a la sessió 8).
   - **L'APK s'ha de generar després d'aquests canvis** (pas 12), perquè sigui la mateixa versió que el codi.
   - Passos 11–16 del pla de la Fase 10 (APK, prova completa, checklist, mail).
 - Problemes / notes:

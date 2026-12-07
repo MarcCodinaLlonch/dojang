@@ -190,7 +190,8 @@ export default function IniciPage({
               onRetry={() => void loadDetall()}
             />
 
-            {cinturo !== null && !loadingDetall && !errorDetall && detall && (
+            {/* detall.id === cinturo: si es canvia de cinturó ràpid, no es mostra la resposta de l'anterior */}
+            {cinturo !== null && !loadingDetall && !errorDetall && detall && detall.id === cinturo && (
               <>
                 <IonCard className="inici-requisits">
                   <FranjaCinturo id={detall.id} />
@@ -229,50 +230,62 @@ export default function IniciPage({
                 </IonCard>
 
                 <h2 className="titol-llista">Tècniques</h2>
-                <IonList className="llista-bloc">
-                  {progres.map(({ categoria, total, dominades }) => (
-                    <IonItem
-                      key={categoria.id}
-                      button
-                      detail
-                      routerLink="/tecniques"
-                      onClick={() => onAplicarFiltres(categoria.id, detall.id)}
-                    >
-                      <IonIcon aria-hidden="true" icon={iconaCategoria(categoria.id)} color="primary" slot="start" />
-                      <IonLabel>
-                        <h2>{categoria.nom}</h2>
-                        <p>{categoria.traduccio}</p>
-                        <IonProgressBar
-                          className="inici-progres"
-                          value={dominades / total}
-                          color={dominades === total ? 'success' : 'primary'}
-                        />
-                      </IonLabel>
-                      <IonNote slot="end" color={dominades === total ? 'success' : 'medium'}>
-                        {dominades} de {total} dominades
-                      </IonNote>
-                    </IonItem>
-                  ))}
-                </IonList>
+                {progres.length === 0 ? (
+                  <IonText color="medium">
+                    <p>Aquest examen no té cap tècnica.</p>
+                  </IonText>
+                ) : (
+                  <IonList className="llista-bloc">
+                    {progres.map(({ categoria, total, dominades }) => (
+                      <IonItem
+                        key={categoria.id}
+                        button
+                        detail
+                        routerLink="/tecniques"
+                        onClick={() => onAplicarFiltres(categoria.id, detall.id)}
+                      >
+                        <IonIcon aria-hidden="true" icon={iconaCategoria(categoria.id)} color="primary" slot="start" />
+                        <IonLabel>
+                          <h2>{categoria.nom}</h2>
+                          <p>{categoria.traduccio}</p>
+                          <IonProgressBar
+                            className="inici-progres"
+                            value={dominades / total}
+                            color={dominades === total ? 'success' : 'primary'}
+                          />
+                        </IonLabel>
+                        <IonNote slot="end" color={dominades === total ? 'success' : 'medium'}>
+                          {dominades} de {total} dominades
+                        </IonNote>
+                      </IonItem>
+                    ))}
+                  </IonList>
+                )}
 
                 <h2 className="titol-llista">Poomsaes</h2>
-                <IonList className="llista-bloc">
-                  {poomsaesCinturo.map((poomsae) => (
-                    <IonItem key={poomsae.id}>
-                      <IonLabel>
-                        <h2>{poomsae.nom}</h2>
-                        {poomsae.id === detall.poomsaeObligatoria && (
-                          <IonText color="primary">
-                            <p>Obligatòria</p>
-                          </IonText>
+                {poomsaesCinturo.length === 0 ? (
+                  <IonText color="medium">
+                    <p>Aquest examen no té cap poomsae.</p>
+                  </IonText>
+                ) : (
+                  <IonList className="llista-bloc">
+                    {poomsaesCinturo.map((poomsae) => (
+                      <IonItem key={poomsae.id}>
+                        <IonLabel>
+                          <h2>{poomsae.nom}</h2>
+                          {poomsae.id === detall.poomsaeObligatoria && (
+                            <IonText color="primary">
+                              <p>Obligatòria</p>
+                            </IonText>
+                          )}
+                        </IonLabel>
+                        {poomsaesDominades.includes(poomsae.id) && (
+                          <IonIcon icon={checkmarkCircle} color="success" slot="end" aria-label="La domino" />
                         )}
-                      </IonLabel>
-                      {poomsaesDominades.includes(poomsae.id) && (
-                        <IonIcon icon={checkmarkCircle} color="success" slot="end" aria-label="La domino" />
-                      )}
-                    </IonItem>
-                  ))}
-                </IonList>
+                      </IonItem>
+                    ))}
+                  </IonList>
+                )}
               </>
             )}
           </>

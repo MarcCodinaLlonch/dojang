@@ -23,7 +23,8 @@
 
 ## Estats de la UI
 - Loading: `EstatCarrega` "Carregant…" i, en triar cinturó, "Carregant els requisits…".
-- Buit: el text de "Tria el teu proper examen…".
+- Buit: el text de "Tria el teu proper examen…". Si el cinturó no té tècniques o poomsaes (07/12): "Aquest examen no té cap tècnica." / "…cap poomsae." sota el títol.
+- Els requisits només es pinten si `detall.id === cinturo` (07/12): si es canvia de cinturó ràpid, no surt la resposta de l'anterior.
 - Error: `EstatCarrega` amb el missatge del servei i "Torna-ho a provar" (cada càrrega té el seu). Si el cinturó desat ja no existeix: "…: no existeix." i es pot triar un altre cinturó.
 
 ## Decisions i notes

@@ -18,6 +18,7 @@
 .poomsae-botons ion-text {
   flex-basis: 100%;
 }
+
 /* ✓ de dominada centrada a l'alçada del nom, 5px a la dreta, sense fer més alt el títol */
 .poomsae-titol {
   display: flex;

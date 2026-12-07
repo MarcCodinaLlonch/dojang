@@ -20,6 +20,7 @@
 ## Estats de la UI
 - Loading: spinner + "Carregant el coreà…".
 - Error: missatge en vermell + "Torna-ho a provar".
+- Buit (07/12): sota cada títol, "Encara no hi ha cap número." / "Encara no hi ha cap paraula." en lloc de la taula o la llista buides.
 
 ## Decisions i notes
 - Fase 5 · Números amb `IonGrid` (component d'Ionic, sense CSS propi) — decisió A-a.
