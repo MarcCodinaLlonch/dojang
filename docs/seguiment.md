@@ -4,9 +4,9 @@
 > Regla: cap fase es comença sense que el seu pla estigui escrit aquí i aprovat per l'usuari.
 
 ## Estat actual
-- Fase: **10 — Neteja i entrega** (Fases 0–8 tancades el 29/11; Fase 9 tancada el 05/12 sense més retocs)
-- Última sessió: 9 (07/12): APK v1.0 generada (`apk/Dojang-v1.0.apk`) i proves manuals completades amb l'APK; checklist actualitzat.
-- Proper pas: push a GitHub (amb l'APK), comprovar l'API el dia de l'entrega i enviar el mail.
+- **Entregat (07/12)**. Fases 0–10 tancades; `checklist-entrega.md` al 100 %.
+- Última sessió: 9 (07/12): APK v1.0 generada (`apk/Dojang-v1.0.apk`), proves manuals completades amb l'APK, codi a GitHub (`5c50054`) i mail enviat.
+- Des de l'entrega fins a la nota, l'API queda congelada.
 
 ## Fases
 | # | Fase | Objectiu | Validació | Estat |
@@ -21,7 +21,7 @@
 | 7 | Natives | Network → provar al mòbil → Haptics → provar → Càmera + fotos → provar | Cada plugin provat al dispositiu | ☑ |
 | 8 | Errors i permisos | Tot `docs/07-errors-i-proves.md`, AndroidManifest | Totes les proves OK | ☑ |
 | 9 | Disseny i ajustos | Disseny a mida (primer el CSS; després, si cal, ajustos de contingut i funcionalitat) i proves de l'usuari | L'usuari valida cada pantalla | ☑ |
-| 10 | Neteja i entrega | CSS sense sobrants, comentaris, `lint:fix`, README amb captures, APK a `apk/`, checklist, mail | `checklist-entrega.md` al 100% | ☐ |
+| 10 | Neteja i entrega | CSS sense sobrants, comentaris, `lint:fix`, README amb captures, APK a `apk/`, checklist, mail | `checklist-entrega.md` al 100% | ☑ |
 
 En paral·lel durant tot el projecte (usuari): completar `../dojang-api/db.json` (hangul, fonètica, traducció, vídeos, gups) → `node generar.mjs` → push.
 
@@ -209,7 +209,7 @@ Recull en un sol lloc les decisions que ara són escampades per la taula de deci
 - [x] (05/12, Fase 9 tancada; els blocs 3 i 4 substituïts per la revisió visual del pas 2 de la Fase 10) Fase 9: ~~icona i pantalla de càrrega~~ · ~~Bloc 1 tema global~~ · ~~Bloc 2 Inici~~ · Bloc 3 Tècniques i detall · Bloc 4 Poomsaes i Coreà (trigrames prescindibles) · retocs que l'usuari vulgui fer a Inici · ajustos de contingut i funcionalitat que decideixi l'usuari.
 - [x] (05/12, README) Fase 10: al README, crèdits de Montserrat (OFL) i explicar `assets/icon-foreground.png` (origen de la icona i de la pantalla de càrrega, mides fetes a mà).
 - [x] Fase 10, pas 3 (05/12): esborrades les icones antigues de Capacitor (`drawable-v24/ic_launcher_foreground.xml`, `drawable/ic_launcher_background.xml`, sense cap referència: la icona adaptativa fa servir `@mipmap`) · `public/manifest.json` amb el nom Dojang i només `favicon.png` · `favicon.png` (era el logo d'Ionic) refet a 64×64 des d'`assets/icon-foreground.png` amb PowerShell · `package.json`: versió 1.0.0 (com l'APK) i descripció de l'app (era "An Ionic project").
-- [ ] Fase 10: ~~neteja (CSS i comentaris)~~ · ~~README amb captures~~ (05/12) · APK a `apk/` · última prova completa amb l'APK · checklist · mail (09/12).
+- [x] (07/12) Fase 10: ~~neteja (CSS i comentaris)~~ · ~~README amb captures~~ (05/12) · ~~APK a `apk/`~~ · ~~última prova completa amb l'APK~~ · ~~checklist~~ · ~~mail~~ (tot el 07/12).
 - [x] (05/12, ja al mail de l'escriptori) Observacions del mail: la càmera no demana permís (proves 8 i 10) i "Nearby devices" a Android 17 (`04`).
 - [x] Revisar la franja sense connexió a la fase de disseny: la icona queda molt enganxada al text (30/11, `AvisConnexio.css`).
 
@@ -225,10 +225,11 @@ Recull en un sol lloc les decisions que ara són escampades per la taula de deci
   - `checklist-entrega.md` marcat amb el que s'ha comprovat.
   - Programa de gups i coreà de les tècniques 85–93 revisats per l'usuari. Vídeos: només a les poomsaes, per disseny (decisió de l'usuari); README i `01-idea` diuen "enllaç al vídeo (si en té)".
 - Pendent:
-  - Commit i push a GitHub, amb l'APK (usuari).
-  - Comprovar que l'API respon el dia de l'entrega.
+  - ~~Commit i push a GitHub, amb l'APK (usuari)~~ (fet: `5c50054`).
+  - ~~Comprovar que l'API respon el dia de l'entrega~~ (fet el 07/12: els 8 fitxers JSON que demana l'app responen 200 amb JSON vàlid).
   - ~~Revisió de les dades del meu examen (usuari)~~ (fet el 07/12: l'usuari ha revisat el contingut de `db.json`).
-  - Enviar el mail (pas 16).
+  - ~~Enviar el mail (pas 16)~~ (l'usuari l'envia el 07/12, just després de l'últim commit).
+- **Entrega (07/12)**: codi a GitHub (`5c50054`), API comprovada i mail enviat. Projecte entregat.
 - Problemes / notes: cap.
 
 ### Sessió 8 — 2026-12-07

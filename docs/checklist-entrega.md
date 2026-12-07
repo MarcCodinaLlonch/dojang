@@ -10,7 +10,7 @@
 - [x] Permisos provats al dispositiu o emulador (acceptar i denegar). L'app no en demana cap; denegar el de l'app Càmera del sistema provat (8b).
 - [x] L'app funciona a Android.
 - [x] APK instal·lable generada.
-- [ ] Codi pujat a GitHub.
+- [x] Codi pujat a GitHub. (Commit `5c50054`, 07/12.)
 - [x] `node_modules` NO és al repo.
 - [x] README explica API, plugins, execució i compilació.
 - [x] L'APK correspon a l'última versió del codi. (07/12: el JS i el CSS de l'APK són idèntics als d'un build del commit `a10ffbc`.)
@@ -30,14 +30,14 @@
 - [x] `npm install` funciona en un clon net del repo. (07/12: clon del commit `a10ffbc` → `npm install` + `npm run build` correctes.)
 
 ## Dojang
-- [ ] L'API (`dojang-api` a GitHub Pages) respon el dia de l'entrega.
+- [x] L'API (`dojang-api` a GitHub Pages) respon el dia de l'entrega. (07/12/2026: els 8 fitxers que demana l'app, p. ex. `https://marccodinallonch.github.io/dojang-api/api/tecniques.json`, responen 200 amb JSON vàlid.)
 - [x] README: explica que l'API és pròpia, pública i sense claus, amb l'enllaç al repositori i la font (programa RFET).
 - [x] Cap tècnica o poomsae mostra camps buits trencats ("undefined", parèntesis buits).
 - [x] Les dades del meu examen estan revisades per mi. (07/12: contingut de `db.json` revisat per l'usuari.)
 - [x] Res del "Fora d'abast" de `01-idea.md` s'ha colat al codi.
 
 ## Mail d'entrega
-- [ ] URL del repositori GitHub
-- [ ] APK (adjunt o enllaç)
-- [ ] Observacions per provar l'app (dir-hi que la càmera no demana permís, perquè fa servir l'app de càmera del sistema, i que per això les proves de denegar-lo no hi apliquen)
-- [ ] Referència a `docs/*.md`
+- [x] URL del repositori GitHub
+- [x] APK (adjunt o enllaç)
+- [x] Observacions per provar l'app (dir-hi que la càmera no demana permís, perquè fa servir l'app de càmera del sistema, i que per això les proves de denegar-lo no hi apliquen)
+- [x] Referència a `docs/*.md`
