@@ -18,7 +18,7 @@
 | 10 | Denegar permís i tornar-ho a provar | Explica com activar-lo | — No aplica (com la 8) |
 | 11 | Tancar i reobrir l'app | Les dades desades es mantenen | ☑ (F4) |
 | 12 | Girar / pantalla petita | Res tallat | ☑ (F8; horitzontal i 720×1280 a 320 dpi amb `adb shell wm`) |
-| 13 | Revisar permisos a Ajustos d'Android | Només els necessaris | ☑ (F8: "No permissions allowed" / "No permissions denied"; "Nearby devices" el posa Android 17, veure `04`) |
+| 13 | Revisar permisos a Ajustos d'Android | Només els necessaris | ☑ (F8: "No permissions allowed" / "No permissions denied"; "Nearby devices" el posa Android 17, veure `04`. 07/12, APK v1.0, `adb shell dumpsys package cat.dojang.app`: install `INTERNET`, `ACCESS_NETWORK_STATE`, `VIBRATE` (granted); runtime `ACCESS_LOCAL_NETWORK` granted amb `REVOKE_WHEN_REQUESTED`, que no és al manifest: concessió implícita d'Android 17) |
 | 14 | Inici: triar cinturó → tocar una categoria | Tècniques amb els filtres aplicats i visibles | ☑ (F6) |
 | 15 | Treure filtres a Tècniques | Torna la llista completa | ☑ (F3) |
 | 16 | "Només les que no domino" amb tot dominat | Estat buit amb missatge | ☑ (F4) |
@@ -32,7 +32,9 @@
 | 22c | Connexió molt lenta (throttling a DevTools) | Al cap de 10 s, "…l'API tarda massa a respondre" + "Torna-ho a provar" | ☑ (07/12, usuari) |
 | 23 | Inici sense connexió amb un cinturó desat | El cinturó triat es manté; els requisits mostren l'error + "Torna-ho a provar" | ☑ (F8; amb la memòria cau buidada: error + un sol "Torna-ho a provar" ho torna a carregar tot, amb el cinturó desat) |
 | 24 | Tècniques: triar un Examen sense connexió | Error de l'examen + "Torna-ho a provar"; "Treure filtres" torna a la llista | ☑ (F8) |
-| 25 | Detall d'una tècnica amb imatge (amb connexió / sense i sense memòria cau) i d'una sense imatge | Es veu la imatge sota la traducció / "No s'ha pogut carregar la imatge." / no surt res | ☐ |
+| 25 | Detall d'una tècnica amb imatge (amb connexió / sense i sense memòria cau) i d'una sense imatge | Es veu la imatge sota la traducció / "No s'ha pogut carregar la imatge." / no surt res | ☑ (07/12, APK v1.0) |
+
+**Prova final (07/12)**: totes les proves repetides per l'usuari amb l'APK final `apk/Dojang-v1.0.apk` a l'emulador (Pixel 9, API 37), inclòs tancar i reobrir l'app des de recents: totes superades. La 8 i la 10 continuen sense aplicar (l'app no demana permís de càmera).
 
 ## Com simular errors
 - Sense internet: mode avió al mòbil; a l'emulador, botó de xarxa o `Extended controls → Cellular`.

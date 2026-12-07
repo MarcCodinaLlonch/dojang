@@ -21,7 +21,7 @@ Qui prepara un examen de taekwondo ha de saber quines tècniques i poomsaes li d
 ## Funcionalitats
 - **Inici: el meu examen.** Tries el teu proper examen i veus el camí fins al cinturó: un cercle amb els requisits dominats (tècniques + poomsaes), el progrés per categoria i les poomsaes que et demanaran. Als Dans, també les condicions de l'examen (edat, temps, Kyorugui, dobok). Tocar una categoria obre Tècniques amb aquest filtre i aquest examen ja aplicats.
 - **Tècniques: catàleg de 93 tècniques.** Cerca pel nom, el hangul, la pronunciació o la traducció. Filtres per categoria, per examen i "només les que no domino". **Mode repàs**: amaga la traducció fins que toques la fila.
-- **Detall de tècnica.** Nom, hangul, pronunciació, traducció i imatge (si en té). Botó "La domino", la teva foto fent la tècnica i enllaç al vídeo.
+- **Detall de tècnica.** Nom, hangul, pronunciació, traducció i imatge (si en té). Botó "La domino", la teva foto fent la tècnica i enllaç al vídeo (si en té).
 - **Poomsaes.** Taegeuk 1–8 i Koryo, cadascuna amb el seu cinturó, el significat, "La domino" i el vídeo oficial.
 - **Coreà.** Compta fins a 10 (coreà propi i sino-coreà) i diccionari per entendre els noms de les tècniques, també amb Mode repàs.
 - **Es guarda al mòbil** (`localStorage`): el cinturó triat, les tècniques i poomsaes dominades i les fotos.

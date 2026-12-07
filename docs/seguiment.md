@@ -5,8 +5,8 @@
 
 ## Estat actual
 - Fase: **10 — Neteja i entrega** (Fases 0–8 tancades el 29/11; Fase 9 tancada el 05/12 sense més retocs)
-- Última sessió: 8 (07/12): segona revisió i correccions petites (estats buits de Coreà i Inici, `detall.id === cinturo`, docs al dia, fora els tests de plantilla d'Android). L'APK s'ha de generar després d'aquests canvis.
-- Proper pas: **09/12: Fase 10, passos 11–16** (APK, prova completa, checklist i mail). Passos 1–10 fets el 05/12: tot pujat a GitHub.
+- Última sessió: 9 (07/12): APK v1.0 generada (`apk/Dojang-v1.0.apk`) i proves manuals completades amb l'APK; checklist actualitzat.
+- Proper pas: push a GitHub (amb l'APK), comprovar l'API el dia de l'entrega i enviar el mail.
 
 ## Fases
 | # | Fase | Objectiu | Validació | Estat |
@@ -115,7 +115,7 @@ Recull en un sol lloc les decisions que ara són escampades per la taula de deci
 ### Regles d'aquesta fase
 - **Res de nou**: ni funcionalitats, ni dependències, ni refactors. Si sorgeix un error, s'arregla amb el mínim canvi i es documenta.
 - **API**: es pot omplir contingut (imatges, vídeos, coreà) fins a l'entrega sense tornar a fer l'APK, sempre dins els camps que ja existeixen; després de cada push, obrir l'app i comprovar que carrega. **Des de l'entrega fins a la nota, l'API queda congelada.**
-- La revisió del coreà amb el professor del club i els vídeos que falten van **en paral·lel** i no bloquegen l'entrega.
+- La revisió del coreà amb el professor del club (feta el 07/12) va **en paral·lel** i no bloqueja l'entrega.
 
 ## Decisions preses
 | Data | Decisió | Motiu |
@@ -197,13 +197,14 @@ Recull en un sol lloc les decisions que ara són escampades per la taula de deci
 | 05/12 | Indicador de requisits d'Inici: "Requisits completats" en lloc de "Requisits", en majúscules amb `text-transform` (el text del codi continua normal) i amb `max-width` perquè faci dues línies i no toqui els extrems de l'arc. El bloc de text va amb `top: 56px` (no `bottom: 0`), perquè el número no pugi a sobre de l'arc, i `padding-bottom: 16px` a l'indicador per a la segona línia | Ho demana l'usuari |
 | 07/12 | Correccions de la revisió final (aprovades per l'usuari): `parseXxx` al servei amb valors per defecte (substitueix "sense funció de transformació"), límit de 10 s a les peticions, error en català si la resposta no és JSON, "Aquesta tècnica no existeix." + "Torna a Tècniques" sense reintent, ruta comodí `*` → `/inici`, estat buit a Poomsaes, "les poomsaes" al README | Que cap resposta estranya de l'API deixi la pantalla en blanc o un error en anglès, i que l'usuari mai quedi atrapat |
 | 07/12 | El botó es queda **"No la domino"** (no "Ja no la domino"); s'actualitzen els docs (`05-ux.md`, `moduls/natives.md`, `moduls/poomsaes.md`) i el comentari de `BotoDomino.tsx` | Ho decideix l'usuari: "Ja no la domino" no hi cap a mitja fila de Poomsaes i fa el botó més alt |
+| 07/12 | Només hi ha vídeos de les poomsaes; les tècniques no en tenen, per disseny | Decisió de l'usuari: no és feina pendent. Sense vídeo, el botó no surt |
 | 30/11 | Logotip "DOJANG" (SVG, `src/assets/dojang-text.svg`) a la barra de títol d'Inici en lloc del text "Inici"; la resta de pàgines, títol en text | Identitat a la portada sense repetir-lo a cada pàgina; SVG perquè sigui nítid a qualsevol mida |
 
 ## Pendents
 - [x] Correu al professor: l'API pròpia és vàlida (confirmat a la sessió 2).
-- [ ] Revisió final de contingut (fase de disseny): coreà, traduccions i noms de `db.json` (l'usuari amb el seu professor). Icones de categoria: fet (05/12, es queden les d'Ionicons). Mentrestant, l'agent omple les dades amb el criteri del Kukkiwon (p. ex. 앞굽이/뒷굽이 sense 서기).
-- [ ] Revisar amb el professor del club el programa de gups (afegit a l'API el 29/11 a partir del programa d'un altre gimnàs) i el coreà de les 9 tècniques del club (85–93, esborrany).
-- [ ] Completar els vídeos de les tècniques a `../dojang-api/db.json` (les 9 poomsaes ja en tenen, del canal oficial del Kukkiwon, des del 29/11; el coreà i la traducció de les 93 tècniques ja estan omplerts, pendents de la revisió final).
+- [x] (07/12, revisat per l'usuari) Revisió final de contingut (fase de disseny): coreà, traduccions i noms de `db.json` (l'usuari amb el seu professor). Icones de categoria: fet (05/12, es queden les d'Ionicons). Mentrestant, l'agent omple les dades amb el criteri del Kukkiwon (p. ex. 앞굽이/뒷굽이 sense 서기).
+- [x] (07/12, revisat per l'usuari) Revisar amb el professor del club el programa de gups (afegit a l'API el 29/11 a partir del programa d'un altre gimnàs) i el coreà de les 9 tècniques del club (85–93, esborrany).
+- [x] (07/12, decisió) Vídeos: només n'hi ha a les poomsaes (les 9, del canal oficial del Kukkiwon, des del 29/11). Les tècniques sense vídeo són així per disseny, no és feina pendent: el botó no surt (prova 20).
 - [x] Afegir els gups a `cinturons` (29/11).
 - [x] (05/12, Fase 9 tancada; els blocs 3 i 4 substituïts per la revisió visual del pas 2 de la Fase 10) Fase 9: ~~icona i pantalla de càrrega~~ · ~~Bloc 1 tema global~~ · ~~Bloc 2 Inici~~ · Bloc 3 Tècniques i detall · Bloc 4 Poomsaes i Coreà (trigrames prescindibles) · retocs que l'usuari vulgui fer a Inici · ajustos de contingut i funcionalitat que decideixi l'usuari.
 - [x] (05/12, README) Fase 10: al README, crèdits de Montserrat (OFL) i explicar `assets/icon-foreground.png` (origen de la icona i de la pantalla de càrrega, mides fetes a mà).
@@ -214,6 +215,22 @@ Recull en un sol lloc les decisions que ara són escampades per la taula de deci
 
 ## Registre de sessions
 <!-- Afegir a dalt de tot la sessió més recent -->
+### Sessió 9 — 2026-12-07
+- Resum: **APK v1.0 generada i proves manuals completades** (passos 12 i 13 de la Fase 10). Només docs.
+- Fet:
+  - APK `apk/Dojang-v1.0.apk` (usuari), a partir del commit `a10ffbc`. Comprovat: el JS i el CSS de l'APK són idèntics als d'un build d'aquest commit.
+  - Totes les proves de `07` repetides per l'usuari amb l'APK a l'emulador (Pixel 9, API 37), inclosa la 25 i tancar i reobrir des de recents: totes superades (la 8 i la 10 no apliquen).
+  - Permisos amb `dumpsys package`: `INTERNET`, `ACCESS_NETWORK_STATE`, `VIBRATE` i `ACCESS_LOCAL_NETWORK` implícit d'Android 17 (no és al manifest). Anotat a `04` i `07`.
+  - Clon net del repo: `npm install` + `npm run build` correctes. `npm run lint` net.
+  - `checklist-entrega.md` marcat amb el que s'ha comprovat.
+  - Programa de gups i coreà de les tècniques 85–93 revisats per l'usuari. Vídeos: només a les poomsaes, per disseny (decisió de l'usuari); README i `01-idea` diuen "enllaç al vídeo (si en té)".
+- Pendent:
+  - Commit i push a GitHub, amb l'APK (usuari).
+  - Comprovar que l'API respon el dia de l'entrega.
+  - ~~Revisió de les dades del meu examen (usuari)~~ (fet el 07/12: l'usuari ha revisat el contingut de `db.json`).
+  - Enviar el mail (pas 16).
+- Problemes / notes: cap.
+
 ### Sessió 8 — 2026-12-07
 - Resum: **segona revisió estricta** (de l'últim commit `dbee8c4`: correcte, no trenca res) i correccions petites aprovades per l'usuari. Nota estimada ≈ 8.85 sense APK / ≈ 9.35 amb l'APK.
 - Fet:

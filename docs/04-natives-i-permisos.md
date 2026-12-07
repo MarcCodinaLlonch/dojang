@@ -41,6 +41,7 @@ Prohibit: ubicació, micròfon, contactes, notificacions i qualsevol altre.
 - Manifest final (fusionat en compilar): `INTERNET`, `ACCESS_NETWORK_STATE`, `VIBRATE` i el permís intern d'`androidx`. Cap de càmera, galeria, emmagatzematge ni ubicació.
 - Ajustos → Apps → Dojang → Permisos: "No permissions allowed" i "No permissions denied" (l'usuari no ha d'acceptar ni denegar res).
 - Hi surt **"Nearby devices"** a "Allowed to keep app working": és `ACCESS_LOCAL_NETWORK`, que **no és al nostre manifest**. Android 17 el concedeix sol, per compatibilitat, a les apps amb `INTERNET` fetes per a versions anteriors (la nostra té `targetSdk` 36). En un mòbil amb Android 16 o anterior no surt.
+- En Android 17 apareix `ACCESS_LOCAL_NETWORK`: no el declara l'app; el sistema el concedeix implícitament a les apps amb `INTERNET` que apunten a SDK < 37.
 
 ## Casos d'error
 | Plugin | Cas | Comportament |
